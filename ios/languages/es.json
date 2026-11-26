@@ -1,0 +1,4 @@
+{
+  "NSCameraUsageDescription": "Global Bank usa la cámara solo para leer el código QR de un comprobante y verificarlo. No toma ni guarda fotos.",
+  "NSPhotoLibraryUsageDescription": "Global Bank abre tus fotos solo cuando eliges una imagen para subirla como soporte de ingresos de un crédito."
+}

@@ -1,0 +1,1035 @@
+{
+  "_comment": "Equivalencias: texto EXACTO en español (de shared/validation.js y de supabase/schema.sql) -> clave de traducción en locales/*.json. Los mensajes con variables van en 'patterns' (expresión regular; cada grupo es un parámetro). Lo prueba movil-comun/tests/check-i18n.mjs.",
+  "exact": {
+    "No hay un producto de crédito para ese destino. Elige otro destino o comunícate con el banco.": "errors.loanNoProductForPurpose",
+    "Por seguridad no aceptamos números con formato de SSN. Usa otro documento.": "errors.ssnNotAllowed",
+    "La cédula debe tener entre 6 y 10 dígitos.": "errors.docCC",
+    "La tarjeta de identidad debe tener 10 u 11 dígitos.": "errors.docTI",
+    "La cédula de extranjería debe tener de 6 a 12 letras o números.": "errors.docCE",
+    "El pasaporte debe tener de 5 a 20 letras o números.": "errors.docPassport",
+    "Debe tener de 4 a 20 letras, números o guiones.": "errors.docOther",
+    "El número de documento debe tener al menos 4 letras o números.": "errors.docMinAlnum",
+    "Elige tu país.": "errors.countryRequired",
+    "Primero elige tu país.": "errors.countryFirst",
+    "País no válido.": "errors.countryInvalid",
+    "Elige el tipo de documento.": "errors.docTypeRequired",
+    "Ese tipo de documento no está disponible para el país elegido.": "errors.docTypeNotForCountry",
+    "Escribe el número de documento.": "errors.docNumberRequired",
+    "Tipo o número de documento no válido para el país seleccionado.": "errors.docInvalidForCountry",
+    "La tarjeta de identidad corresponde a un menor de edad.": "errors.tiRequiresMinor",
+    "La cédula de ciudadanía corresponde a una persona mayor de edad.": "errors.ccRequiresAdult",
+    "Escribe tu nombre completo.": "errors.fullNameRequired",
+    "Escribe tu nombre completo (mínimo 3 letras).": "errors.fullNameMinLetters",
+    "El nombre puede tener máximo 80 caracteres.": "errors.fullNameTooLong",
+    "Escribe tu correo.": "errors.emailRequired",
+    "Revisa el correo escrito.": "errors.emailInvalid",
+    "Escribe una contraseña.": "errors.passwordRequired",
+    "Usa de 8 a 72 caracteres, con al menos una letra y un número.": "errors.passwordRule",
+    "El alias puede tener máximo 40 caracteres.": "errors.aliasTooLong",
+    "Categoría de cuenta no válida.": "errors.accountCategoryInvalid",
+    "Tu tipo de registro no permite abrir una cuenta de esa categoría.": "errors.accountCategoryNotAllowed",
+    "La contraseña es muy larga para los caracteres especiales que usa (tildes, ñ o emojis). Acórtala o usa menos de esos caracteres.": "errors.passwordTooLongBytes",
+    "Confirma la contraseña.": "errors.passwordConfirmRequired",
+    "Las contraseñas no coinciden.": "errors.passwordMismatch",
+    "Debes aceptar los términos y el tratamiento de datos (Ley 1581 de 2012).": "errors.termsRequired",
+    "Elige el tipo de registro.": "errors.profileTypeRequired",
+    "Tipo de registro no válido.": "errors.profileTypeInvalid",
+    "Un menor de edad no puede registrar una empresa.": "errors.minorBusiness",
+    "Escribe tu fecha de nacimiento.": "errors.birthRequired",
+    "La fecha de nacimiento no es válida (usa el formato AAAA-MM-DD).": "errors.birthInvalid",
+    "La fecha de nacimiento no puede ser futura.": "errors.birthFuture",
+    "Debes tener al menos 7 años para registrarte.": "errors.birthTooYoung",
+    "Revisa la fecha de nacimiento: la edad máxima es 120 años.": "errors.birthTooOld",
+    "Escribe tu número de celular.": "errors.phoneRequired",
+    "Escribe un celular de Colombia válido: 10 dígitos que empiezan por 3 (ej. 300 123 4567).": "errors.phoneInvalidCO",
+    "Escribe un teléfono de EE. UU. válido: 10 dígitos (ej. (202) 555-0123).": "errors.phoneInvalidUS",
+    "Elige tu departamento de la lista.": "errors.regionRequiredCO",
+    "Elige tu estado de la lista.": "errors.regionRequiredUS",
+    "Escribe tu ciudad.": "errors.cityRequired",
+    "La ciudad puede tener máximo 60 caracteres.": "errors.cityTooLong",
+    "Escribe tu dirección de residencia.": "errors.addressRequired",
+    "La dirección debe tener al menos 5 caracteres.": "errors.addressTooShort",
+    "La dirección puede tener máximo 120 caracteres.": "errors.addressTooLong",
+    "Escribe el nombre completo del acudiente del menor de edad.": "errors.guardianNameRequired",
+    "El nombre del acudiente puede tener máximo 80 caracteres.": "errors.guardianNameTooLong",
+    "Indica la relación del acudiente del menor (madre, padre o acudiente).": "errors.guardianRelationshipRequired",
+    "El acudiente debe autorizar el registro del menor de edad.": "errors.guardianAuthorizeRequired",
+    "Elige el tipo de documento del acudiente.": "errors.guardianDocTypeRequired",
+    "Ese tipo de documento no está permitido para el acudiente.": "errors.guardianDocTypeNotAllowed",
+    "El documento del acudiente no es válido.": "errors.guardianDocInvalid",
+    "El documento del acudiente no puede ser el mismo del menor de edad.": "errors.guardianDocSameAsMinor",
+    "Escribe la fecha de nacimiento del acudiente.": "errors.guardianBirthRequired",
+    "La fecha de nacimiento del acudiente no es válida.": "errors.guardianBirthInvalid",
+    "El acudiente debe ser mayor de edad.": "errors.guardianMustBeAdult",
+    "Escribe el celular del acudiente.": "errors.guardianPhoneRequired",
+    "El celular del acudiente no es válido: deben ser 10 dígitos que empiezan por 3 (ej. 300 123 4567).": "errors.guardianPhoneInvalidCO",
+    "El teléfono del acudiente no es válido: deben ser 10 dígitos (ej. (202) 555-0123).": "errors.guardianPhoneInvalidUS",
+    "Escribe el correo del acudiente.": "errors.guardianEmailRequired",
+    "Revisa el correo del acudiente.": "errors.guardianEmailInvalid",
+    "Escribe la razón social de la empresa.": "errors.legalNameRequired",
+    "Escribe la razón social de la empresa (mínimo 3 letras o números).": "errors.legalNameMin",
+    "La razón social puede tener máximo 120 caracteres.": "errors.legalNameTooLong",
+    "La razón social es demasiado larga (máximo 120 caracteres).": "errors.legalNameTooLong",
+    "Escribe el NIT con su dígito de verificación separado por guion (ej. 900123456-8).": "errors.nitFormat",
+    "El NIT no puede empezar por cero. Escríbelo sin ceros a la izquierda.": "errors.nitLeadingZero",
+    "El dígito de verificación del NIT no coincide. Revísalo.": "errors.nitCheckDigit",
+    "Por seguridad no aceptamos números con formato de SSN. Escribe el EIN de la empresa (XX-XXXXXXX).": "errors.einSsn",
+    "Escribe el EIN con el formato XX-XXXXXXX (ej. 12-3456789).": "errors.einFormat",
+    "El EIN no es válido.": "errors.einInvalid",
+    "Ese documento ya está registrado.": "errors.signupNeutral",
+    "Para cambiar tu documento, comunícate con el administrador.": "errors.docChangeAdmin",
+    "Para cambiar tu nombre, comunícate con el administrador.": "errors.nameChangeAdmin",
+    "El administrador no opera como cliente. Usa las funciones del panel.": "errors.adminNotClient",
+    "Tu usuario está inactivo. Contacta al administrador.": "errors.userInactive",
+    "Debes iniciar sesión.": "errors.sessionExpired",
+    "Solo el administrador puede hacer esta operación.": "errors.adminOnly",
+    "El banco está cerrado en este momento. Intenta más tarde.": "errors.bankClosed",
+    "Tu cuenta está bloqueada.": "errors.accountBlocked",
+    "Tu cuenta de origen está bloqueada.": "errors.sourceBlocked",
+    "Saldo insuficiente.": "errors.insufficientFunds",
+    "Cuenta no válida.": "errors.accountInvalid",
+    "Cuenta no encontrada.": "errors.accountNotFound",
+    "La cuenta no existe.": "errors.accountMissing",
+    "Tipo de cuenta no válido.": "errors.accountTypeInvalid",
+    "El número de cuenta debe tener 10 dígitos.": "errors.accountNumberFormat",
+    "Comprobante no encontrado.": "errors.receiptNotFound",
+    "La cuenta destino no existe.": "errors.destMissing",
+    "La cuenta destino no puede recibir dinero en este momento.": "errors.destCannotReceive",
+    "La cuenta de origen y la de destino son la misma.": "errors.sameAccount",
+    "La cuenta de origen no es válida.": "errors.sourceInvalid",
+    "Este identificador ya se usó en otra operación.": "errors.requestIdReused",
+    "La descripción puede tener máximo 160 caracteres.": "errors.moneyDescriptionTooLong",
+    "Hiciste demasiadas búsquedas de cuentas. Espera unos minutos e inténtalo de nuevo.": "errors.lookupRateLimited",
+    "Esa cuenta es tuya. Para moverte entre tus cuentas no necesitas inscribirla.": "errors.beneficiaryOwn",
+    "Llegaste al máximo de 50 destinatarios inscritos. Elimina alguno para inscribir otro.": "errors.beneficiaryMax",
+    "Ese destinatario no existe.": "errors.beneficiaryMissing",
+    "El monto mínimo de un retiro sin tarjeta es $ 20.000.": "errors.cardlessMin",
+    "El retiro sin tarjeta debe ser en múltiplos de $ 10.000.": "errors.cardlessMultiple",
+    "No pudimos generar el código. Intenta de nuevo.": "errors.cardlessGenerate",
+    "Ese código de retiro no existe.": "errors.cardlessMissing",
+    "Ese código de retiro ya no está vigente.": "errors.cardlessNotActive",
+    "El código de retiro tiene 6 dígitos.": "errors.cardlessCodeFormat",
+    "El código no es válido o ya venció.": "errors.cardlessInvalid",
+    "El monto mínimo de una consignación es $ 10.000.": "errors.depositMin",
+    "La consignación en efectivo debe ser en múltiplos de $ 1.000.": "errors.depositMultiple",
+    "Ya tienes 3 referencias de consignación vigentes. Úsalas o cancélalas antes de generar otra.": "errors.depositRefMaxActive",
+    "No pudimos generar la referencia. Intenta de nuevo.": "errors.depositRefGenerate",
+    "Esa referencia de consignación no existe.": "errors.depositRefMissing",
+    "Esa referencia de consignación ya no está vigente.": "errors.depositRefNotActive",
+    "La referencia de consignación tiene 8 dígitos.": "errors.depositRefFormat",
+    "La referencia no es válida o ya venció.": "errors.depositRefInvalid",
+    "Para transferir a otra persona, primero inscribe su cuenta como destinatario.": "errors.beneficiaryRequired",
+    "El retiro directo no está disponible. Usa el retiro sin tarjeta desde la app.": "errors.directWithdrawClosed",
+    "La consignación directa no está disponible. Usa la consignación con referencia desde la app.": "errors.directDepositClosed",
+    "Esta operación ya fue procesada. Revisa tu historial.": "errors.alreadyProcessed",
+    "El monto debe ser mayor que cero.": "errors.amountPositive",
+    "El monto admite máximo dos decimales.": "errors.amountDecimals",
+    "El monto es demasiado grande.": "errors.amountTooLarge",
+    "Los retiros están deshabilitados por el administrador.": "errors.withdrawDisabled",
+    "Las consignaciones están deshabilitadas por el administrador.": "errors.depositDisabled",
+    "Escribe un nombre de usuario.": "errors.usernameRequired",
+    "El nombre de usuario solo puede tener letras sin tildes (A-Z) y números, sin espacios ni símbolos.": "errors.usernameChars",
+    "El nombre de usuario debe tener de 8 a 32 caracteres.": "errors.usernameLength",
+    "El nombre de usuario debe tener al menos una letra y un número.": "errors.usernameLetterDigit",
+    "Ese nombre de usuario no está permitido (contiene una palabra reservada). Elige otro.": "errors.usernameReserved",
+    "Ese nombre de usuario ya está en uso. Elige otro.": "errors.signupNeutral",
+    "Escribe tu nombre.": "errors.firstNameRequired",
+    "Tu nombre solo puede tener letras, espacios, guion, apóstrofo o punto.": "errors.firstNameChars",
+    "Tu nombre puede tener máximo 40 caracteres.": "errors.firstNameTooLong",
+    "Tu segundo nombre solo puede tener letras, espacios, guion, apóstrofo o punto.": "errors.middleNameChars",
+    "Revisa tu segundo nombre o déjalo vacío.": "errors.middleNameInvalid",
+    "Tu segundo nombre puede tener máximo 40 caracteres.": "errors.middleNameTooLong",
+    "Escribe tu apellido.": "errors.lastNameRequired",
+    "Tus apellidos solo pueden tener letras, espacios, guion, apóstrofo o punto.": "errors.lastNameChars",
+    "Tus apellidos pueden tener máximo 40 caracteres.": "errors.lastNameTooLong",
+    "Tu nombre completo (nombres y apellidos) puede tener máximo 80 caracteres.": "errors.namesTooLong",
+    "Elige tu país de ciudadanía de la lista.": "errors.citizenshipRequired",
+    "Escribe tu código postal.": "errors.postalRequired",
+    "El código postal de Colombia debe tener 6 dígitos (ej. 110111).": "errors.postalCO",
+    "Escribe un código ZIP válido: 5 dígitos o ZIP+4 (ej. 12345 o 12345-6789).": "errors.postalUS",
+    "Elige tu ocupación de la lista.": "errors.occupationRequired",
+    "Elige tu situación laboral de la lista.": "errors.cardEmploymentRequired",
+    "Esa situación laboral no está disponible para menores de edad.": "errors.employmentMinor",
+    "Elige tu rango de ingresos anuales de la lista.": "errors.incomeRequired",
+    "Elige el origen de tus fondos de la lista.": "errors.fundsRequired",
+    "Ese origen de fondos no está disponible para menores de edad.": "errors.fundsMinor",
+    "Revisa el nombre comercial o déjalo vacío.": "errors.dbaInvalid",
+    "El nombre comercial puede tener máximo 120 caracteres.": "errors.dbaTooLong",
+    "Elige el tipo de sociedad de la lista.": "errors.entityTypeRequired",
+    "Escribe la fecha de constitución de la empresa.": "errors.formationRequired",
+    "La fecha de constitución no es válida (usa el formato AAAA-MM-DD).": "errors.formationInvalid",
+    "La fecha de constitución no puede ser futura.": "errors.formationFuture",
+    "La fecha de constitución no puede ser anterior a 1800.": "errors.formationTooOld",
+    "Elige el departamento donde se constituyó la empresa.": "errors.formationRegionCO",
+    "Elige el estado donde se constituyó la empresa.": "errors.formationRegionUS",
+    "Elige la actividad económica de la empresa de la lista.": "errors.industryRequired",
+    "Describe brevemente la actividad de la empresa (mínimo 10 caracteres).": "errors.descriptionRequired",
+    "La descripción de la empresa puede tener máximo 300 caracteres.": "errors.descriptionTooLong",
+    "Escribe el teléfono de la empresa.": "errors.bPhoneRequired",
+    "El teléfono de la empresa no es válido: deben ser 10 dígitos que empiezan por 3 (ej. 300 123 4567).": "errors.bPhoneInvalidCO",
+    "El teléfono de la empresa no es válido: deben ser 10 dígitos (ej. (202) 555-0123).": "errors.bPhoneInvalidUS",
+    "Escribe el correo de la empresa.": "errors.bEmailRequired",
+    "Revisa el correo de la empresa.": "errors.bEmailInvalid",
+    "Escribe la dirección de la empresa.": "errors.bAddressRequired",
+    "La dirección de la empresa debe tener al menos 5 caracteres.": "errors.bAddressTooShort",
+    "La dirección de la empresa puede tener máximo 120 caracteres.": "errors.bAddressTooLong",
+    "Escribe la ciudad de la empresa.": "errors.bCityRequired",
+    "La ciudad de la empresa puede tener máximo 60 caracteres.": "errors.bCityTooLong",
+    "Elige el departamento de la empresa de la lista.": "errors.bRegionCO",
+    "Elige el estado de la empresa de la lista.": "errors.bRegionUS",
+    "Escribe el código postal de la empresa.": "errors.bPostalRequired",
+    "El código postal de la empresa debe tener 6 dígitos (ej. 110111).": "errors.bPostalCO",
+    "El código ZIP de la empresa no es válido: 5 dígitos o ZIP+4 (ej. 12345 o 12345-6789).": "errors.bPostalUS",
+    "El sitio web puede tener máximo 200 caracteres.": "errors.websiteTooLong",
+    "Escribe el sitio web completo, empezando por https:// (ej. https://www.miempresa.com).": "errors.websiteInvalid",
+    "Elige el rango de ingresos anuales de la empresa de la lista.": "errors.revenueRequired",
+    "Elige tu rol en la empresa de la lista.": "errors.roleRequired",
+    "Escribe tu cargo en la empresa.": "errors.positionRequired",
+    "Tu cargo puede tener máximo 60 caracteres.": "errors.positionTooLong",
+    "Escribe tu porcentaje de participación en la empresa (de 0 a 100).": "errors.ownershipRequired",
+    "El porcentaje de participación debe ser un número de 0 a 100, con máximo 2 decimales.": "errors.ownershipInvalid",
+    "Si eres dueño de la empresa, tu participación debe ser mayor que 0 %.": "errors.ownerZero",
+    "Debes autorizar la administración de la cuenta de la empresa.": "errors.businessAuthorizeRequired",
+    "Una cuenta nueva debe iniciar con saldo 0.": "errors.internal",
+    "El saldo solo puede cambiar mediante un movimiento contable.": "errors.internal",
+    "No se puede calcular la tabla de cuotas con esos datos. Prueba otro monto, plazo o tasa.": "errors.loanScheduleImpossible",
+    "Escribe tus ingresos mensuales (mayores que cero).": "errors.loanIncomeRequired",
+    "Escribe tus gastos mensuales (cero o más).": "errors.loanExpensesRequired",
+    "Los ingresos y gastos mensuales deben ser en pesos, sin centavos.": "errors.loanIncomeNoCents",
+    "Los ingresos mensuales parecen demasiado altos. Revisa el valor.": "errors.loanIncomeTooHigh",
+    "Tus gastos mensuales deben ser menores que tus ingresos.": "errors.loanExpensesOverIncome",
+    "El monto del crédito debe ser en pesos, sin centavos.": "errors.loanAmountNoCents",
+    "El plazo del crédito debe estar entre 1 y 60 meses.": "errors.loanTermRange",
+    "Elige el destino del crédito.": "errors.loanPurposeRequired",
+    "Las solicitudes de crédito están deshabilitadas por el administrador.": "errors.loansDisabled",
+    "Los menores de edad no pueden solicitar créditos.": "errors.loanMinor",
+    "Crédito no encontrado.": "errors.loanNotFound",
+    "Solo puedes cancelar una solicitud que está en estudio.": "errors.loanCancelNotInStudy",
+    "Debes aceptar las condiciones del crédito.": "errors.loanMustAccept",
+    "La oferta de este crédito ya venció. Si todavía lo necesitas, solicita uno nuevo.": "errors.loanOfferExpired",
+    "Este crédito no tiene una oferta vigente.": "errors.loanNoOffer",
+    "Las tasas de esta oferta superan la tasa de usura vigente y ya no se puede aceptar. Pide al banco una oferta nueva.": "errors.loanOfferOverUsury",
+    "Este crédito ya está pagado.": "errors.loanAlreadyPaid",
+    "Este crédito todavía no ha sido desembolsado.": "errors.loanNotDisbursed",
+    "Este crédito no tiene cuotas por pagar.": "errors.loanNoInstallments",
+    "Falta el identificador de la operación. Actualiza la app e inténtalo de nuevo.": "errors.requestIdMissing",
+    "Elige si el abono reduce la cuota o el plazo.": "errors.prepayOptionRequired",
+    "El abono a capital debe ser en pesos, sin centavos.": "errors.prepayNoCents",
+    "Primero paga las cuotas vencidas; después puedes abonar a capital.": "errors.prepayOverdueFirst",
+    "Este crédito todavía tiene saldo pendiente.": "errors.loanNotPaidYet",
+    "Elige el tipo de problema.": "errors.claimCategoryRequired",
+    "Describe el problema (de 10 a 1000 caracteres).": "errors.claimDescription",
+    "Solo puedes reclamar movimientos de los últimos 90 días. Para uno más antiguo, comunícate con el banco.": "errors.claimTooOld",
+    "Reclamo no encontrado.": "errors.claimNotFound",
+    "Solo puedes retirar un reclamo que todavía no está en trámite.": "errors.claimCancelNotAllowed",
+    "Actualiza la app para aceptar la oferta: falta confirmar la tasa, la mora, la cuota y la versión de la oferta.": "errors.loanAcceptUpdateApp",
+    "Actualiza la app para pagar la cuota: falta el número de la cuota.": "errors.loanInstallmentUpdateApp",
+    "Ya radicaste 10 reclamos hoy. Podrás radicar otro mañana.": "errors.claimDailyLimit",
+    "Ya retiraste 10 reclamos hoy. Podrás retirar otro mañana.": "errors.claimCancelDailyLimit",
+    "La moneda de una cuenta con movimientos no se puede cambiar.": "errors.currencyLocked",
+    "El monto en COP no admite decimales: escribe pesos enteros.": "errors.copNoDecimals",
+    "Por ahora los créditos se desembolsan solo en cuentas en COP. Elige una cuenta en COP.": "errors.loanCopAccountOnly",
+    "Este crédito es en COP: págalo desde una cuenta en COP.": "errors.loanPayFromCop",
+    "Las transferencias internas están deshabilitadas por el administrador.": "errors.internalTransfersDisabled",
+    "No hay una tasa de cambio vigente. Intenta más tarde.": "errors.fxNoRate",
+    "El cambio de moneda es entre COP y USD.": "errors.fxPairInvalid",
+    "Moneda no válida. Usa COP o USD.": "errors.currencyInvalid",
+    "El cambio de moneda está deshabilitado por el administrador.": "errors.fxDisabled",
+    "Para cambiar de moneda elige una de tus cuentas.": "errors.fxOwnOnly",
+    "Los ingresos y gastos mensuales deben ser en dólares enteros, sin centavos.": "errors.loanIncomeUsdWhole",
+    "El monto del crédito debe ser en dólares enteros, sin centavos.": "errors.loanAmountUsdWhole",
+    "La APR de esta oferta supera el límite legal vigente y ya no se puede aceptar. Pide al banco una oferta nueva.": "errors.loanAprOverLegal",
+    "La refinanciación en USD es para clientes de Estados Unidos.": "errors.refiUsOnly",
+    "Solo se refinancian en USD los créditos en COP.": "errors.refiCopOnly",
+    "Este crédito no tiene saldo para refinanciar.": "errors.refiNoBalance",
+    "Ya hay una refinanciación en curso para este crédito.": "errors.refiInProgress",
+    "La refinanciación se desembolsa en una cuenta en USD: elige tu cuenta en USD.": "errors.refiUsdAccount",
+    "El crédito que se refinancia ya no tiene saldo pendiente.": "errors.refiOldPaid",
+    "Un menor de edad no puede cambiar de país desde la app: su acudiente debe hacerlo en el banco.": "errors.countryChangeMinor",
+    "El cambio de país de una empresa se hace en el banco: requiere registrar la empresa en el otro país.": "errors.countryChangeBusiness",
+    "Ya estás registrado en ese país.": "errors.countryChangeSame",
+    "Ya tienes una solicitud de cambio de país en revisión.": "errors.countryChangeOpen",
+    "Elige el departamento o estado de la lista del país de destino.": "errors.countryChangeRegion",
+    "Escribe la ciudad (de 2 a 60 caracteres).": "errors.countryChangeCity",
+    "Escribe la dirección (de 5 a 120 caracteres).": "errors.countryChangeAddress",
+    "Escribe un código postal válido del país de destino.": "errors.countryChangePostal",
+    "Escribe un celular válido del país de destino.": "errors.countryChangePhone",
+    "Elige el país de tu residencia fiscal (Colombia o Estados Unidos).": "errors.countryChangeTax",
+    "Elige tu rango de ingresos anuales en la moneda del país de destino.": "errors.countryChangeIncome",
+    "El documento no es válido en el país de destino.": "errors.countryChangeDocInvalid",
+    "Tu documento actual no sirve en el país de destino: agrega uno válido allí (por ejemplo, tu pasaporte).": "errors.countryChangeDocNeeded",
+    "Solicitud no encontrada.": "errors.requestNotFound",
+    "Esta solicitud ya fue revisada.": "errors.requestReviewed",
+    "Esta cuenta ya está cerrada.": "errors.accountClosed",
+    "Tu cuenta está bloqueada: comunícate con el banco para cerrarla.": "errors.accountCloseBlocked",
+    "Es la única cuenta abierta: no se puede cerrar.": "errors.accountCloseOnly",
+    "Esta cuenta tiene un crédito vigente o en trámite: no se puede cerrar.": "errors.accountCloseLoan",
+    "La cuenta que recibe el saldo debe ser otra cuenta tuya.": "errors.accountCloseDestOwn",
+    "La cuenta que recibe el saldo debe estar activa.": "errors.accountCloseDestActive",
+    "El motivo debe tener de 5 a 300 caracteres.": "errors.reasonLength",
+    "Escribe un correo válido.": "errors.emailInvalidServer",
+    "La consignación la confirma el banco cuando recibe el efectivo: entrega la referencia en el corresponsal y espera la confirmación.": "errors.depositBankConfirms",
+    "Los menores de edad solo pueden tener cuentas de ahorros.": "errors.minorSavingsOnly",
+    "Datos no válidos.": "errors.dataInvalid",
+    "Ese dato no se cambia desde la app: comunícate con el banco.": "errors.profileFieldLocked",
+    "Elige el departamento o estado de la lista de tu país.": "errors.profileRegionList",
+    "Escribe un código postal válido de tu país.": "errors.profilePostalInvalid",
+    "Escribe un celular válido de tu país.": "errors.profilePhoneInvalid",
+    "Un menor de edad no puede elegir esa situación laboral.": "errors.employmentMinorServer",
+    "Elige tu rango de ingresos anuales de la lista de tu país.": "errors.profileIncomeList",
+    "Un menor de edad no puede elegir ese origen de fondos.": "errors.fundsMinorServer",
+    "No tienes una empresa registrada.": "errors.businessNone",
+    "Ese dato de la empresa no se cambia desde la app: comunícate con el banco.": "errors.businessFieldLocked",
+    "El nombre comercial debe tener de 2 a 120 caracteres.": "errors.businessDbaLength",
+    "Elige la actividad de la empresa de la lista.": "errors.businessActivityList",
+    "Describe la empresa (de 10 a 300 caracteres).": "errors.businessDescriptionLength",
+    "Escribe un teléfono válido de la empresa.": "errors.businessPhoneInvalid",
+    "Escribe un correo válido de la empresa.": "errors.businessEmailInvalid",
+    "Escribe la dirección de la empresa (de 5 a 120 caracteres).": "errors.businessAddressLength",
+    "Escribe la ciudad de la empresa (de 2 a 60 caracteres).": "errors.businessCityLength",
+    "Elige el departamento o estado de la empresa de la lista.": "errors.businessRegionList",
+    "Escribe un código postal válido de la empresa.": "errors.businessPostalInvalid",
+    "Escribe la página web completa (https://…).": "errors.businessWebsiteInvalid",
+    "Elige el rango de ingresos de la empresa de la lista.": "errors.businessRevenueList",
+    "Ya tienes un código de retiro vigente. Úsalo, cancélalo o espera a que venza antes de generar otro.": "errors.cardlessOneActive",
+    "Ese número de celular ya está en uso.": "errors.phoneTaken",
+    "Demasiados intentos. Espera un minuto e inténtalo de nuevo.": "errors.loginLockedOne",
+    "Ya guardaste 30 cotizaciones de crédito hoy, el máximo diario. Vuelve a intentarlo mañana.": "errors.loanQuoteDailyMax",
+    "Cotización no encontrada.": "errors.loanQuoteNotFound",
+    "La cotización venció. Simula de nuevo para ver las condiciones de hoy.": "errors.loanQuoteExpired",
+    "La cotización no corresponde a esta solicitud (monto, plazo, destino o moneda). Simula de nuevo con los datos de la solicitud.": "errors.loanQuoteMismatch",
+    "Propuesta de reestructuración no encontrada.": "errors.restrNotFound",
+    "Indica si aceptas o rechazas la propuesta.": "errors.restrAnswerRequired",
+    "La propuesta de reestructuración venció. Pide al banco una nueva.": "errors.restrExpired",
+    "Esta propuesta ya no está vigente.": "errors.restrNotCurrent",
+    "La propuesta de reestructuración cambió: revisa la versión vigente y vuelve a responder.": "errors.restrChanged",
+    "Las condiciones de la reestructuración cambiaron: el saldo del crédito ya no es el de la propuesta. Pide al banco una propuesta nueva.": "errors.restrBalanceChanged",
+    "La tasa de la propuesta supera la tasa de usura vigente y ya no se puede aceptar. Pide al banco una propuesta nueva.": "errors.restrOverUsury",
+    "La APR de la propuesta supera el límite legal vigente y ya no se puede aceptar. Pide al banco una propuesta nueva.": "errors.restrOverLegal",
+    "Escribe tu respuesta a la aclaración (de 10 a 500 caracteres).": "errors.clarificationLength",
+    "Este crédito no tiene una aclaración pendiente.": "errors.clarificationNone",
+    "Hoy no tienes cuotas vencidas ni que venzan hoy. El pago parcial es para lo que debes hoy; para adelantar pagos usa el abono a capital o \"Pagar todo\".": "errors.partialNothingDue",
+    "Los soportes de ingresos ya no se piden para los créditos.": "errors.supportsRetired",
+    "Los menores de edad no pueden solicitar tarjetas de crédito.": "errors.cardMinor",
+    "Las solicitudes de tarjeta de crédito están deshabilitadas por el administrador.": "errors.cardsDisabled",
+    "Tarjeta no encontrada.": "errors.cardNotFound",
+    "Indica si aceptas o rechazas la oferta.": "errors.cardOfferAnswerRequired",
+    "Esta oferta ya no está vigente.": "errors.cardOfferNotCurrent",
+    "La oferta de la tarjeta venció. Solicítala de nuevo.": "errors.cardOfferExpired",
+    "Actualiza la app para aceptar la oferta: falta confirmar el cupo, la tasa y la versión de la oferta.": "errors.cardAcceptUpdateApp",
+    "La tasa de la oferta supera la tasa de usura vigente y ya no se puede aceptar. Pide al banco una oferta nueva.": "errors.cardOfferOverUsury",
+    "La APR de la oferta supera el límite legal vigente y ya no se puede aceptar. Pide al banco una oferta nueva.": "errors.cardOfferOverLegal",
+    "Solo puedes retirar una solicitud de tarjeta en estudio o con una oferta sin responder.": "errors.cardCancelRequestInvalid",
+    "Escribe el nombre del comercio (de 2 a 60 caracteres).": "errors.cardMerchantLength",
+    "Tu tarjeta está bloqueada. Comunícate con el banco.": "errors.cardBlocked",
+    "Esta tarjeta no está activa.": "errors.cardNotActive",
+    "Los avances no están habilitados para esta tarjeta.": "errors.cardAdvancesDisabled",
+    "Elige el tipo de pago: mínimo, total u otro valor.": "errors.cardPayKindRequired",
+    "Actualiza la app para pagar la tarjeta: falta el valor que viste.": "errors.cardPayUpdateApp",
+    "Tu tarjeta no tiene saldo por pagar.": "errors.cardNoBalance",
+    "No tienes un pago mínimo pendiente. Puedes pagar el total u otro valor.": "errors.cardNoMin",
+    "Solo se cancela una tarjeta activa o bloqueada.": "errors.cardCancelInvalid",
+    "Escribe el motivo (de 5 a 300 caracteres).": "errors.reasonWrite",
+    "Actualiza la app para solicitar la tarjeta: faltan el tipo de tarjeta, tus datos de contacto y tu dirección.": "errors.cardRequestUpdateApp",
+    "Elige el tipo de tarjeta: Básica, Normal o Premium.": "errors.cardTierRequired",
+    "Elige el tipo de vivienda: propia, arriendo, familiar u otra.": "errors.housingTypeRequired",
+    "El tiempo en la residencia debe ser un número entero de meses, de 0 a 1200.": "errors.residenceMonthsInvalid",
+    "Indica si la tarjeta se entrega en tu dirección de residencia o en otra.": "errors.deliverySameRequired",
+    "Escribe la ciudad de entrega.": "errors.deliveryCityRequired",
+    "La ciudad de entrega puede tener máximo 60 caracteres.": "errors.deliveryCityMax",
+    "Elige el departamento de entrega de la lista.": "errors.deliveryDepartmentRequired",
+    "Elige el estado de entrega de la lista.": "errors.deliveryStateRequired",
+    "Escribe la dirección de entrega.": "errors.deliveryAddressRequired",
+    "La dirección de entrega debe tener al menos 5 caracteres.": "errors.deliveryAddressMin",
+    "La dirección de entrega puede tener máximo 120 caracteres.": "errors.deliveryAddressMax",
+    "Escribe el código postal de entrega.": "errors.deliveryPostalRequired",
+    "Actualiza la app para aceptar la oferta: falta confirmar el tipo de tarjeta y su costo.": "errors.cardAcceptTierUpdateApp",
+    "Elige el canal del retiro: cajero Global Bank u otra red.": "errors.cardChannelRequired",
+    "Elige el tipo de transferencia: por llave, a otro banco o a otra cuenta de Global Bank.": "errors.transferTypeRequired",
+    "Elige el tipo de llave: celular, correo o documento.": "errors.brebKeyTypeRequired",
+    "Escribe la llave.": "errors.brebKeyRequired",
+    "La llave celular debe ser un celular de Colombia: 10 dígitos que empiezan por 3.": "errors.brebKeyPhone",
+    "La llave correo no es un correo válido.": "errors.brebKeyEmail",
+    "La llave documento debe tener de 5 a 15 letras o números.": "errors.brebKeyDocument",
+    "Elige el banco de la lista.": "errors.destBankRequired",
+    "Para enviar a otra cuenta de Global Bank, elige \"A otra cuenta de Global Bank\".": "errors.destBankIsGlobal",
+    "Ese banco no está disponible en este momento. Elige otro.": "errors.destBankInactive",
+    "Escribe el número de cuenta destino.": "errors.destAccountRequired",
+    "El número de cuenta destino debe tener de 6 a 20 dígitos.": "errors.destAccountFormat",
+    "Escribe el nombre del titular de la cuenta destino.": "errors.destHolderRequired",
+    "El nombre del titular debe tener al menos 3 letras.": "errors.destHolderLetters",
+    "El nombre del titular puede tener máximo 80 caracteres.": "errors.destHolderMax",
+    "Las transferencias por llave Bre-B están deshabilitadas por el administrador.": "errors.brebDisabled",
+    "Las transferencias a otros bancos están deshabilitadas por el administrador.": "errors.otherBanksDisabled",
+    "Las transferencias por llave Bre-B y a otros bancos solo se hacen desde cuentas en pesos (COP).": "errors.externalCopOnly",
+    "Elige el tipo de tarjeta: Básica, Gold o Premium.": "errors.cardTierRequired",
+    "Elige el tipo de llave: celular, correo, documento o alfanumérica.": "errors.brebKeyTypeRequired4",
+    "La llave alfanumérica empieza por @ y tiene de 3 a 20 letras, números, punto o guion bajo.": "errors.brebKeyAlnum",
+    "Elige el tipo de documento de quien recibe.": "errors.destDocTypeRequired",
+    "Escribe el documento de quien recibe.": "errors.destDocRequired",
+    "La cédula de ciudadanía de quien recibe debe tener de 5 a 10 dígitos.": "errors.destDocCC",
+    "La tarjeta de identidad de quien recibe debe tener 10 u 11 dígitos.": "errors.destDocTI",
+    "La cédula de extranjería de quien recibe debe tener de 5 a 12 letras o números.": "errors.destDocCE",
+    "El pasaporte de quien recibe debe tener de 5 a 15 letras o números.": "errors.destDocPassport",
+    "El NIT de quien recibe debe tener de 6 a 15 dígitos, sin el dígito de verificación.": "errors.destDocNit",
+    "Elige el tipo de cuenta: ahorros o corriente.": "errors.destAccountTypeRequired",
+    "Favorito no encontrado.": "errors.favoriteNotFound",
+    "Por llave Bre-B se recibe en pesos (COP).": "errors.brebOnlyCop",
+    "Elige la moneda en que recibe: COP o USD.": "errors.destCurrencyRequired",
+    "Escribe el número de ruta (routing number) del banco.": "errors.routingRequired",
+    "El número de ruta (routing number) no es válido: son 9 dígitos.": "errors.routingInvalid",
+    "En Estados Unidos el número de cuenta debe tener de 4 a 17 dígitos.": "errors.usAccountFormat",
+    "Debes autorizar el tratamiento de tus datos personales para solicitar la tarjeta.": "errors.cardAuthorizeData",
+    "Debes autorizar la consulta de tu información en centrales de riesgo para solicitar la tarjeta.": "errors.cardAuthorizeBureau",
+    "Elige tu actividad económica de la lista.": "errors.cardOccupationRequired",
+    "Escribe la empresa donde trabajas.": "errors.cardEmployerRequired",
+    "El nombre de la empresa debe tener de 2 a 80 caracteres.": "errors.cardEmployerLength",
+    "La antigüedad laboral debe ser un número entero de meses, de 0 a 720.": "errors.cardJobMonths",
+    "Escribe tus obligaciones financieras mensuales (cero o más).": "errors.cardDebtsRequired",
+    "El banco no te ha pedido información para esta solicitud.": "errors.cardNoInfoRequested",
+    "Escribe tu respuesta (de 5 a 1000 caracteres).": "errors.cardInfoReplyLength",
+    "Actualiza la app para aceptar la oferta: falta confirmar el valor del envío.": "errors.cardAcceptShippingUpdateApp",
+    "Elige la cuenta de donde se paga el envío de la tarjeta.": "errors.cardShippingAccountRequired",
+    "Saldo insuficiente para pagar el envío de la tarjeta.": "errors.cardShippingFunds",
+    "Tu identidad ya está verificada.": "errors.kycAlreadyApproved",
+    "Tu verificación de identidad ya está en revisión. Te avisaremos cuando el banco la revise.": "errors.kycInReview",
+    "La verificación no está disponible en este momento. Intenta más tarde.": "errors.kycUnavailable",
+    "Falta la foto del documento por el frente.": "errors.kycMissingFront",
+    "Falta la foto del documento por el respaldo.": "errors.kycMissingBack",
+    "Falta la selfie.": "errors.kycMissingSelfie",
+    "Las fotos deben ser imágenes JPG o PNG.": "errors.kycImageType",
+    "El tipo de una foto no coincide con su extensión (.jpg o .png). Tómala de nuevo desde la app.": "errors.kycTypeMismatch",
+    "Una foto está vacía o incompleta. Tómala de nuevo desde la app.": "errors.kycEmpty",
+    "Cada foto puede pesar máximo 5 MB.": "errors.kycTooBig",
+    "Escribe un celular válido para contactarte.": "errors.pqrPhone",
+    "Escribe un correo válido para contactarte.": "errors.pqrEmail",
+    "Describe tu solicitud (de 10 a 1000 caracteres).": "errors.pqrDescription",
+    "Tu usuario no está bloqueado.": "errors.pqrUserNotBlocked",
+    "Esa cuenta no está bloqueada.": "errors.pqrAccountNotBlocked",
+    "Escribe tu barrio.": "errors.neighborhoodRequired",
+    "El barrio puede tener máximo 60 caracteres.": "errors.neighborhoodTooLong",
+    "El código postal no corresponde al departamento elegido.": "errors.postalNotInRegion",
+    "El código postal de entrega no corresponde al departamento elegido.": "errors.deliveryPostalNotInRegion",
+    "El código ZIP no corresponde al estado elegido.": "errors.zipNotInState",
+    "El código ZIP de entrega no corresponde al estado elegido.": "errors.deliveryZipNotInState",
+    "Tu cuenta está bloqueada temporalmente por intentos fallidos de inicio de sesión. Espera unos minutos e inténtalo de nuevo.": "errors.stateTempBlocked",
+    "Cuenta bloqueada. Comuníquese con Global Bank.": "errors.stateBlocked",
+    "Tu cuenta está restringida: puedes ver tu saldo y tu historial, pero no hacer operaciones.": "errors.stateRestricted",
+    "Tu cuenta está en revisión: verifica tu identidad para volver a operar.": "errors.stateReview",
+    "Tu cuenta no puede hacer operaciones en este momento.": "errors.stateCannotOperate",
+    "Idioma no válido. Usa es o en.": "errors.emailLanguageInvalid",
+    "Consultaste esos datos muchas veces. Espera unos minutos e inténtalo de nuevo.": "errors.registryCheckLimit",
+    "Escribe tu contraseña actual.": "errors.currentPasswordRequired",
+    "La contraseña nueva debe ser distinta de la actual.": "errors.passwordSameAsCurrent",
+    "Inicia sesión para cambiar tu contraseña.": "errors.signInToChangePassword"
+  },
+  "patterns": [
+    {
+      "regex": "^Escribe el (.+) de la empresa\\.$",
+      "key": "errors.taxIdRequired",
+      "params": [
+        "kind"
+      ]
+    },
+    {
+      "regex": "^El (.+?)(?: de la empresa)? solo puede tener números y guion, sin letras\\.$",
+      "key": "errors.taxIdNoLetters",
+      "params": [
+        "kind"
+      ]
+    },
+    {
+      "regex": "^El (.+) de la empresa no es válido\\.$",
+      "key": "errors.taxIdInvalid",
+      "params": [
+        "kind"
+      ]
+    },
+    {
+      "regex": "^El (.+) (.+) ya está registrado por otra empresa\\.$",
+      "key": "errors.signupNeutral",
+      "params": []
+    },
+    {
+      "regex": "^Alcanzaste el máximo de (.+) cuentas por usuario\\.$",
+      "key": "errors.maxAccounts",
+      "params": [
+        "max"
+      ]
+    },
+    {
+      "regex": "^El monto supera el límite por transferencia \\((.+)\\)\\.$",
+      "key": "errors.limitTransfer",
+      "params": [
+        "limit"
+      ]
+    },
+    {
+      "regex": "^El monto supera el límite por retiro \\((.+)\\)\\.$",
+      "key": "errors.limitWithdraw",
+      "params": [
+        "limit"
+      ]
+    },
+    {
+      "regex": "^El monto supera el límite por consignación \\((.+)\\)\\.$",
+      "key": "errors.limitDeposit",
+      "params": [
+        "limit"
+      ]
+    },
+    {
+      "regex": "^Superas el límite diario de transferencias \\((.+)\\)\\. Hoy puedes enviar hasta (.+)\\.$",
+      "key": "errors.dailyTransfer",
+      "params": [
+        "limit",
+        "available"
+      ]
+    },
+    {
+      "regex": "^Superas el límite diario de retiros \\((.+)\\)\\. Hoy puedes retirar hasta (.+)\\.$",
+      "key": "errors.dailyWithdraw",
+      "params": [
+        "limit",
+        "available"
+      ]
+    },
+    {
+      "regex": "^Superas el límite diario de consignaciones \\((.+)\\)\\. Hoy puedes consignar hasta (.+)\\.$",
+      "key": "errors.dailyDeposit",
+      "params": [
+        "limit",
+        "available"
+      ]
+    },
+    {
+      "regex": "^Transacción descuadrada \\((.+)\\): debe tener un débito y un crédito que sumen cero\\.$",
+      "key": "errors.internal",
+      "params": []
+    },
+    {
+      "regex": "^Registro contable inalterable: no se permite (.+) en (.+)\\. Usa un reverso\\.$",
+      "key": "errors.internal",
+      "params": []
+    },
+    {
+      "regex": "^A una cuenta no inscrita, o inscrita hace menos de (.+) horas, puedes enviar máximo (.+) al día\\. Hoy te quedan (.+)\\.$",
+      "key": "errors.newBeneficiaryCap",
+      "params": [
+        "hours",
+        "limit",
+        "available"
+      ]
+    },
+    {
+      "regex": "^A una cuenta no inscrita puedes enviar máximo (.+) al día\\. Hoy te quedan (.+)\\.$",
+      "key": "errors.newBeneficiaryCapNoHours",
+      "params": [
+        "limit",
+        "available"
+      ]
+    },
+    {
+      "regex": "^El monto mínimo de un retiro sin tarjeta es (.+)\\.$",
+      "key": "errors.cardlessMinAmount",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^El monto mínimo de una consignación es (.+)\\.$",
+      "key": "errors.depositMinAmount",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^El retiro sin tarjeta debe ser en múltiplos de (.+).$",
+      "key": "errors.cardlessMultipleOf",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^La tasa supera la tasa de usura vigente: la máxima mensual permitida es (.+)\\.$",
+      "key": "errors.loanRateOverUsury",
+      "params": [
+        "max"
+      ]
+    },
+    {
+      "regex": "^(.+) debe estar entre 0,01 % y 10 % mensual \\(máximo dos decimales\\)\\.$",
+      "key": "errors.loanRateRange",
+      "params": []
+    },
+    {
+      "regex": "^El monto del crédito debe ser de al menos (.+)\\.$",
+      "key": "errors.loanAmountMin",
+      "params": [
+        "min"
+      ]
+    },
+    {
+      "regex": "^El monto del crédito debe estar entre (.+?) y (.+)\\.$",
+      "key": "errors.loanAmountRange",
+      "params": [
+        "min",
+        "max"
+      ]
+    },
+    {
+      "regex": "^El plazo del crédito debe ser de (.+) meses\\.$",
+      "key": "errors.loanTermInvalid",
+      "params": [
+        "terms"
+      ]
+    },
+    {
+      "regex": "^Ya tienes el máximo de créditos vigentes o en estudio \\((.+)\\)\\.$",
+      "key": "errors.loanMaxPerClient",
+      "params": [
+        "max"
+      ]
+    },
+    {
+      "regex": "^El valor a pagar cambió: hoy es (.+)\\. Revisa el crédito y vuelve a intentarlo\\.$",
+      "key": "errors.loanAmountChanged",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^El abono a capital mínimo es (.+)\\.$",
+      "key": "errors.prepayMin",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^El abono debe ser menor que el capital pendiente \\((.+)\\)\\. Para cancelar el crédito usa \"Pagar todo\"\\.$",
+      "key": "errors.prepayTooLarge",
+      "params": [
+        "principal"
+      ]
+    },
+    {
+      "regex": "^La nueva cuota cambió: ahora sería (.+)\\. Revisa el abono y vuelve a intentarlo\\.$",
+      "key": "errors.prepayInstallmentChanged",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^Ya tienes (.+) reclamos abiertos\\. Espera la respuesta de alguno antes de radicar otro\\.$",
+      "key": "errors.claimMaxOpen",
+      "params": [
+        "count"
+      ]
+    },
+    {
+      "regex": "^Las condiciones de la oferta cambiaron: ahora la tasa es (.+) E\\.A\\. \\(mora (.+) E\\.A\\.\\) y la cuota es (.+)\\. Revisa la oferta y vuelve a aceptarla\\.$",
+      "key": "errors.loanOfferChanged",
+      "params": [
+        "rate",
+        "late",
+        "amount"
+      ]
+    },
+    {
+      "regex": "^La cuota (.+) ya está pagada\\. Actualiza el crédito para ver la que sigue\\.$",
+      "key": "errors.loanInstallmentAlreadyPaid",
+      "params": [
+        "number"
+      ]
+    },
+    {
+      "regex": "^La cuota que sigue por pagar es la (.+)\\. Actualiza el crédito y vuelve a intentarlo\\.$",
+      "key": "errors.loanInstallmentNotNext",
+      "params": [
+        "number"
+      ]
+    },
+    {
+      "regex": "^La cuenta (.+) es en (.+) y el movimiento en (.+): un movimiento no mezcla monedas\\.$",
+      "key": "errors.internal",
+      "params": []
+    },
+    {
+      "regex": "^La cuenta destino es en (.+) y tu cuenta es en (.+): por ahora solo puedes transferir entre cuentas de la misma moneda\\.$",
+      "key": "errors.transferCurrencyMismatch",
+      "params": [
+        "to",
+        "from"
+      ]
+    },
+    {
+      "regex": "^La consignación en efectivo debe ser en múltiplos de (.+)\\.$",
+      "key": "errors.depositMultipleOf",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^La cuenta destino es en (.+) y tu cuenta es en (.+): usa la transferencia con cambio de moneda\\.$",
+      "key": "errors.transferUseFx",
+      "params": [
+        "to",
+        "from"
+      ]
+    },
+    {
+      "regex": "^La cuenta de origen ya está en (.+): elige la otra moneda\\.$",
+      "key": "errors.fxSameCurrency",
+      "params": [
+        "currency"
+      ]
+    },
+    {
+      "regex": "^Llegaste al máximo de (.+) cambios de moneda por día\\. Podrás hacer otro mañana\\.$",
+      "key": "errors.fxDailyMax",
+      "params": [
+        "max"
+      ]
+    },
+    {
+      "regex": "^La tasa de cambio cambió: ahora (.+)\\. Revisa la operación y vuelve a confirmarla\\.$",
+      "key": "errors.fxRateChanged",
+      "params": [
+        "rate"
+      ]
+    },
+    {
+      "regex": "^El monto a recibir cambió: ahora es (.+)\\. Revisa la operación y vuelve a confirmarla\\.$",
+      "key": "errors.fxAmountChanged",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^El monto mínimo de un cambio de moneda es (.+) y debe recibirse al menos (.+)\\.$",
+      "key": "errors.fxMin",
+      "params": [
+        "min",
+        "minTo"
+      ]
+    },
+    {
+      "regex": "^La cuenta destino también es en (.+): usa la transferencia normal\\.$",
+      "key": "errors.fxUseTransfer",
+      "params": [
+        "currency"
+      ]
+    },
+    {
+      "regex": "^El monto del crédito debe ser en (.+), sin centavos\\.$",
+      "key": "errors.loanAmountWholeIn",
+      "params": [
+        "unit"
+      ]
+    },
+    {
+      "regex": "^Los créditos se desembolsan en la moneda de tu país \\((.+)\\): elige una cuenta en (.+)\\.$",
+      "key": "errors.loanCountryCurrency",
+      "params": [
+        "currency",
+        "currency2"
+      ]
+    },
+    {
+      "regex": "^Este crédito es en (.+): págalo desde una cuenta en (.+)\\.$",
+      "key": "errors.loanPayFromCurrency",
+      "params": [
+        "currency",
+        "currency2"
+      ]
+    },
+    {
+      "regex": "^Las condiciones de la oferta cambiaron: ahora la APR es (.+) y la cuota es (.+)\\. Revisa la oferta y vuelve a aceptarla\\.$",
+      "key": "errors.loanOfferChangedApr",
+      "params": [
+        "apr",
+        "amount"
+      ]
+    },
+    {
+      "regex": "^El saldo del crédito equivale a (.+), fuera de los montos de crédito de EE\\. UU\\. \\(de (.+) a (.+)\\)\\.$",
+      "key": "errors.refiOutOfRange",
+      "params": [
+        "amount",
+        "min",
+        "max"
+      ]
+    },
+    {
+      "regex": "^El saldo para cancelar el crédito anterior subió: ahora se necesitan (.+)\\. Pide una refinanciación nueva\\.$",
+      "key": "errors.refiNeedIncreased",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^La cuenta que recibe el saldo debe ser en la misma moneda \\((.+)\\)\\.$",
+      "key": "errors.accountCloseDestCurrency",
+      "params": [
+        "currency"
+      ]
+    },
+    {
+      "regex": "^Elige la cuenta que recibe el saldo \\((.+)\\)\\.$",
+      "key": "errors.accountCloseChooseDest",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^Ya tienes (.+) códigos de retiro vigentes\\. Úsalos o cancélalos antes de generar otro\\.$",
+      "key": "errors.cardlessMaxActive",
+      "params": [
+        "count"
+      ]
+    },
+    {
+      "regex": "^La tasa de interés la fija el banco: hoy es (.+) mensual \\((.+) E\\.A\\.\\)\\. Simula sin indicar una tasa\\.$",
+      "key": "errors.loanRateFixed",
+      "params": [
+        "rate",
+        "ea"
+      ]
+    },
+    {
+      "regex": "^La tasa de interés la fija el banco: hoy es (.+) APR\\. Simula sin indicar una tasa\\.$",
+      "key": "errors.loanRateFixedApr",
+      "params": [
+        "apr"
+      ]
+    },
+    {
+      "regex": "^La tasa de interés cambió: ahora es (.+) mensual \\((.+) E\\.A\\.\\)\\. Revisa la simulación y vuelve a enviar la solicitud\\.$",
+      "key": "errors.loanRateChanged",
+      "params": [
+        "rate",
+        "ea"
+      ]
+    },
+    {
+      "regex": "^La tasa de interés cambió: ahora es (.+) APR\\. Revisa la simulación y vuelve a enviar la solicitud\\.$",
+      "key": "errors.loanRateChangedApr",
+      "params": [
+        "apr"
+      ]
+    },
+    {
+      "regex": "^Esta cotización ya se usó en la solicitud (.+)\\. Simula de nuevo para otra solicitud\\.$",
+      "key": "errors.loanQuoteUsed",
+      "params": [
+        "code"
+      ]
+    },
+    {
+      "regex": "^Antes de aceptar la reestructuración paga las cuotas vencidas del crédito \\(hoy (.+)\\)\\. Si no puedes, pide al banco una propuesta que condone el interés vencido y la mora\\.$",
+      "key": "errors.restrPayOverdueFirst",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^El pago parcial no puede superar lo que debes hoy \\((.+)\\)\\. Para pagar más usa \"Pagar todo\" o el abono a capital\\.$",
+      "key": "errors.partialOverDue",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^La cuota (.+) tiene un pago parcial: termina de pagarla antes de abonar a capital\\.$",
+      "key": "errors.prepayPartialFirst",
+      "params": [
+        "number"
+      ]
+    },
+    {
+      "regex": "^El cupo de la tarjeta debe ser en (.+), sin centavos\\.$",
+      "key": "errors.cardLimitWholeIn",
+      "params": [
+        "unit"
+      ]
+    },
+    {
+      "regex": "^El cupo de la tarjeta debe estar entre (.+) y (.+)\\.$",
+      "key": "errors.cardLimitRange",
+      "params": [
+        "min",
+        "max"
+      ]
+    },
+    {
+      "regex": "^Ya tienes una tarjeta de crédito en (.+) \\((.+), estado (.+)\\)\\.$",
+      "key": "errors.cardAlreadyOpen",
+      "params": [
+        "currency",
+        "code",
+        "status"
+      ]
+    },
+    {
+      "regex": "^Las condiciones de la oferta cambiaron: ahora el cupo es (.+) y la tasa es (.+) mensual \\((.+) APR\\)\\. Revisa la oferta y vuelve a aceptarla\\.$",
+      "key": "errors.cardOfferChangedApr",
+      "params": [
+        "limit",
+        "rate",
+        "apr"
+      ]
+    },
+    {
+      "regex": "^Las condiciones de la oferta cambiaron: ahora el cupo es (.+) y la tasa es (.+) mensual \\((.+?)(?: E\\.A\\.)?\\)\\. Revisa la oferta y vuelve a aceptarla\\.$",
+      "key": "errors.cardOfferChanged",
+      "params": [
+        "limit",
+        "rate",
+        "ea"
+      ]
+    },
+    {
+      "regex": "^La compra supera el cupo disponible de tu tarjeta \\(hoy (.+)\\)\\.$",
+      "key": "errors.cardPurchaseOverLimit",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^El avance supera el cupo disponible de tu tarjeta \\(hoy (.+)\\)\\.$",
+      "key": "errors.cardAdvanceOverLimit",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^El avance supera el cupo de avances de tu tarjeta en este periodo \\(hoy te quedan (.+)\\)\\.$",
+      "key": "errors.cardAdvanceOverCap",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^El avance se consigna en una cuenta en (.+) \\(la moneda de la tarjeta\\)\\.$",
+      "key": "errors.cardAdvanceCurrency",
+      "params": [
+        "currency"
+      ]
+    },
+    {
+      "regex": "^Paga la tarjeta desde una cuenta en (.+) \\(la moneda de la tarjeta\\)\\.$",
+      "key": "errors.cardPayCurrency",
+      "params": [
+        "currency"
+      ]
+    },
+    {
+      "regex": "^El valor a pagar cambió: hoy el pago mínimo es (.+)\\. Revisa la tarjeta y vuelve a intentarlo\\.$",
+      "key": "errors.cardMinChanged",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^El valor a pagar cambió: hoy el pago total es (.+)\\. Revisa la tarjeta y vuelve a intentarlo\\.$",
+      "key": "errors.cardTotalChanged",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^El pago no puede superar lo que debes en la tarjeta \\(hoy (.+)\\)\\.$",
+      "key": "errors.cardPayOverTotal",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^Para cancelar la tarjeta primero paga todo su saldo \\(hoy (.+)\\)\\.$",
+      "key": "errors.cardCancelBalance",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^Las condiciones de la oferta cambiaron: ahora la tarjeta es (.+), el cupo es (.+), la tasa es (.+) mensual \\((.+) APR\\) y el costo de la tarjeta es (.+)\\. Revisa la oferta y vuelve a aceptarla\\.$",
+      "key": "errors.cardOfferChangedTierApr",
+      "params": [
+        "tier",
+        "limit",
+        "rate",
+        "apr",
+        "fee"
+      ]
+    },
+    {
+      "regex": "^Las condiciones de la oferta cambiaron: ahora la tarjeta es (.+), el cupo es (.+), la tasa es (.+) mensual \\((.+?)(?: E\\.A\\.)?\\) y el costo de la tarjeta es (.+)\\. Revisa la oferta y vuelve a aceptarla\\.$",
+      "key": "errors.cardOfferChangedTier",
+      "params": [
+        "tier",
+        "limit",
+        "rate",
+        "ea",
+        "fee"
+      ]
+    },
+    {
+      "regex": "^Este avance tiene un cobro de (.+)\\. Revisa el cobro y vuelve a confirmar el avance\\.$",
+      "key": "errors.cardAdvanceFeeUnconfirmed",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^El cobro del avance cambió: hoy es (.+)\\. Revisa el avance y vuelve a intentarlo\\.$",
+      "key": "errors.cardAdvanceFeeChanged",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^El avance más su cobro \\((.+)\\) supera el cupo disponible de tu tarjeta \\(hoy (.+)\\)\\.$",
+      "key": "errors.cardAdvanceFeeOverLimit",
+      "params": [
+        "total",
+        "amount"
+      ]
+    },
+    {
+      "regex": "^En (.+) el número de cuenta es el celular: 10 dígitos que empiezan por 3\\.$",
+      "key": "errors.destWalletPhone",
+      "params": [
+        "wallet"
+      ]
+    },
+    {
+      "regex": "^(.+) recibe solo en (.+)\\.$",
+      "key": "errors.bankOnlyCurrency",
+      "params": [
+        "bank",
+        "currency"
+      ]
+    },
+    {
+      "regex": "^Las obligaciones financieras mensuales deben ser en (.+), sin centavos\\.$",
+      "key": "errors.cardDebtsNoCents",
+      "params": [
+        "unit"
+      ]
+    },
+    {
+      "regex": "^Las condiciones de la oferta cambiaron: ahora el valor del envío es (.+)\\. Revisa la oferta y vuelve a aceptarla\\.$",
+      "key": "errors.cardOfferChangedShipping",
+      "params": [
+        "amount"
+      ]
+    },
+    {
+      "regex": "^La cuenta para pagar el envío debe ser tuya, estar activa y ser en (.+)\\.$",
+      "key": "errors.cardShippingAccount",
+      "params": [
+        "currency"
+      ]
+    }
+  ]
+}

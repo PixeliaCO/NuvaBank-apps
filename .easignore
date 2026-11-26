@@ -1,0 +1,19 @@
+# Global Bank · lo que NO se envía a EAS Build (compilación del APK de Android).
+# Se compila desde la raíz para incluir android/, movil-comun/ y shared/.
+# OJO: movil-comun/lib/config.ts SÍ se envía (la app lo necesita; solo tiene la
+# URL y la llave publicable de Supabase).
+node_modules/
+**/node_modules/
+dist/
+android/dist/
+android/.expo/
+ios/
+web/
+legacy/
+supabase/
+.claude/
+index.html
+redirect.js
+.env
+.env.*
+*.log
