@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/session/inactivityCore.js
+// GlobitiFib · lib/session/inactivityCore.js
 // Reglas PURAS (sin React Native) del cierre por inactividad. Las usan
 // lib/session/inactivity.ts y la prueba tests/check-deeplink-inactivity.mjs.
 //

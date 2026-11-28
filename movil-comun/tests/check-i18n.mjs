@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · movil-comun/tests/check-i18n.mjs
+// GlobitiFib · movil-comun/tests/check-i18n.mjs
 // Prueba de traducciones de las apps (Node, sin dependencias):
 //   node movil-comun/tests/check-i18n.mjs     (o "npm run test:i18n" en android/ o ios/)
 //
@@ -87,7 +87,10 @@ const validationMessages = [...jsMessages].filter(looksLikeMessage);
 //     nuevo): se revisan las dos, así que los mensajes viejos siguen traducidos.
 //     Los bloques "do $$" (pasos de una migración que solo corren en el SQL
 //     Editor) cortan la función anterior y se marcan como '(do)'.
-const schema = esquemaCompleto();
+// La migración 68 cambia en la base el nombre del banco a "GlobitiFib" en todas las
+// funciones (los archivos viejos conservan "Global Bank" / "NuvaBank"): se revisa el
+// texto tal como queda en Supabase después de la 68.
+const schema = esquemaCompleto().replace(/Global Bank|NuvaBank/g, 'GlobitiFib');
 const fnRx = /create (?:or replace )?function public\.(\w+)\s*\(|^do \$\w*\$/gm;
 const fns = [...schema.matchAll(fnRx)].map((m) => ({ name: m[1] ?? '(do)', at: m.index }));
 // Formato de raise en PostgreSQL: "%%" es un "%" literal y cada "%" suelto es
@@ -237,7 +240,7 @@ const MIGRATION_MESSAGES = [
   ['solicitar_tarjeta', 'Actualiza la app para solicitar la tarjeta: faltan el tipo de tarjeta, tus datos de contacto y tu dirección.'],
   ['aceptar_oferta_tarjeta', `Las condiciones de la oferta cambiaron: ahora la tarjeta es ${SAMPLE}, el cupo es ${SAMPLE}, la tasa es ${SAMPLE} mensual (${SAMPLE}) y el costo de la tarjeta es ${SAMPLE}. Revisa la oferta y vuelve a aceptarla.`],
   ['avance_tarjeta', `El cobro del avance cambió: hoy es ${SAMPLE}. Revisa el avance y vuelve a intentarlo.`],
-  ['cotizar_avance_tarjeta', 'Elige el canal del retiro: cajero Global Bank u otra red.'],
+  ['cotizar_avance_tarjeta', 'Elige el canal del retiro: cajero GlobitiFib u otra red.'],
   ['_card_check_place', 'Escribe la ciudad de entrega.'],
   ['_card_check_place', 'La ciudad de entrega puede tener máximo 60 caracteres.'],
   ['_card_check_place', 'Elige el departamento de entrega de la lista.'],
@@ -247,7 +250,7 @@ const MIGRATION_MESSAGES = [
   ['_card_check_place', 'La dirección de entrega puede tener máximo 120 caracteres.'],
   ['_card_check_place', 'Escribe el código postal de entrega.'],
   // 45: transferencias por tipo
-  ['transferir', 'Elige el tipo de transferencia: por llave, a otro banco o a otra cuenta de Global Bank.'],
+  ['transferir', 'Elige el tipo de transferencia: por llave, a otro banco o a otra cuenta de GlobitiFib.'],
   ['transferir', `En ${SAMPLE} el número de cuenta es el celular: 10 dígitos que empiezan por 3.`],
   ['transferir', 'Las transferencias por llave Bre-B están deshabilitadas por el administrador.'],
   ['_ext_norm_key', 'La llave documento debe tener de 5 a 15 letras o números.'],

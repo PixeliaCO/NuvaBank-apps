@@ -1,6 +1,6 @@
 // =============================================================
-// NuvaBank · theme (apps de clientes)
-// Identidad NuvaBank (21 nov 2026, rediseño pedido por la clienta a partir
+// GlobitiFib · theme (apps de clientes)
+// Identidad GlobitiFib (21 nov 2026, rediseño pedido por la clienta a partir
 // de sus capturas): azul noche #0B1A2C, dorado (degradado #EED3A0 → #C9A26A)
 // y fondo crema #F5F1EA, con tarjetas blancas de esquinas muy redondeadas.
 // Los NOMBRES de los tokens se conservan (primary, action, in, out…) para que

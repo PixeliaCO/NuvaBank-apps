@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/NewPasswordScreen.tsx  (ruta "/nueva-contrasena")
+// GlobitiFib · screens/NewPasswordScreen.tsx  (ruta "/nueva-contrasena")
 // Solo existe con una sesión de recuperación (enlace del correo). Guarda
 // la contraseña nueva con supabase.auth.updateUser (vía lib/api).
 // =============================================================

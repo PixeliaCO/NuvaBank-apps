@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/cards/labels.ts  (V2.22.0 · 42, tarjeta de crédito)
+// GlobitiFib · lib/cards/labels.ts  (V2.22.0 · 42, tarjeta de crédito)
 // Textos traducidos de la tarjeta de crédito (estado, extracto, movimientos y
 // tasas). Las claves se escriben completas para que tests/check-i18n.mjs
 // verifique que existen en es.json y en.json. Solo da formato a lo que dice

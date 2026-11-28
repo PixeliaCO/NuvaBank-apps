@@ -1,7 +1,7 @@
 // =============================================================
-// Global Bank · lib/api/cardPayload.js  (V2.22.0 · 42, tarjeta de crédito)
+// GlobitiFib · lib/api/cardPayload.js  (V2.22.0 · 42, tarjeta de crédito)
 // Funciones PURAS (JavaScript estándar, sin React Native ni red) que arman
-// los argumentos EXACTOS de las RPC de la tarjeta de crédito Global Bank de
+// los argumentos EXACTOS de las RPC de la tarjeta de crédito GlobitiFib de
 // 42_tarjeta_credito.sql y convierten sus respuestas (sin confiar en la forma)
 // en objetos de la app. Los montos llegan en unidades de la moneda (numeric) y
 // la app los maneja en CENTAVOS enteros, como el resto del dinero.
@@ -32,7 +32,7 @@ export const CARD_MOVEMENT_KINDS = ['compra', 'avance', 'pago', 'interes', 'mora
 export const CARD_TIER_CODES = ['BASICA', 'GOLD', 'PREMIUM'];
 /** Tipos de cobro de un movimiento 'cargo' (44). */
 export const CARD_FEE_KINDS = ['costo_tarjeta', 'retiro', 'otra_red', 'cuota_manejo'];
-/** Canales del avance (44): cajero Global Bank (por defecto) u otra red. */
+/** Canales del avance (44): cajero GlobitiFib (por defecto) u otra red. */
 export const CARD_CHANNELS = ['cajero_global_bank', 'otra_red'];
 /** Estados de la entrega de la tarjeta (44), en orden. */
 // 49: + pendiente_emision, pendiente_despacho y en_transito (en orden)

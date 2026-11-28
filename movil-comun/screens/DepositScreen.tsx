@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/DepositScreen.tsx  (ruta "/consignar", Paso 7 · migración 20)
+// GlobitiFib · screens/DepositScreen.tsx  (ruta "/consignar", Paso 7 · migración 20)
 // Consignación con REFERENCIA, como en un banco real: el efectivo no se
 // consigna desde la app; se genera una referencia de 8 dígitos para entregar
 // el dinero en un corresponsal.

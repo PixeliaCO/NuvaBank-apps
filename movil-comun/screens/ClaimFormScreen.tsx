@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/ClaimFormScreen.tsx  (ruta "/reclamar/[code]", V2.7.0 · 27)
+// GlobitiFib · screens/ClaimFormScreen.tsx  (ruta "/reclamar/[code]", V2.7.0 · 27)
 // "¿Algún problema con este movimiento?": radicar un reclamo sobre un
 // comprobante en el que el cliente es parte (crear_reclamo). Un reclamo NO
 // mueve dinero: lo estudia y responde el banco (plazo de 15 días hábiles).

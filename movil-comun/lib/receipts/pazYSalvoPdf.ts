@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/receipts/pazYSalvoPdf.ts  (Paso 8.5)
+// GlobitiFib · lib/receipts/pazYSalvoPdf.ts  (Paso 8.5)
 // Filas del paz y salvo de un crédito (pantalla y PDF) y su HTML, con la
 // misma plantilla del comprobante (logo en SVG, todo escapado, sin red) y el
 // aviso de simulación. Lleva el nombre del titular (es su certificado), el

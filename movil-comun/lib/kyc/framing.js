@@ -1,5 +1,5 @@
 // =============================================================
-// NuvaBank · lib/kyc/framing.js  (verificación de identidad: guía de encuadre)
+// GlobitiFib · lib/kyc/framing.js  (verificación de identidad: guía de encuadre)
 // Funciones PURAS (sin React Native) que dicen si el documento está dentro del
 // recuadro y si la cara está centrada en la silueta, a partir de lo que detecta
 // Google ML Kit en una foto de prueba (texto del documento o caras).

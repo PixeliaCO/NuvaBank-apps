@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · navigation/RootLayout.tsx
+// GlobitiFib · navigation/RootLayout.tsx
 // Diseño raíz de expo-router, común a Android e iPhone. Cada app lo
 // re-exporta desde su app/_layout.tsx.
 //
@@ -45,7 +45,7 @@ import { colors } from '../theme';
 import { useAutoUpdate } from '../lib/updates/useAutoUpdate';
 
 // La pantalla de carga nativa se queda hasta saber si hay sesión y hasta que
-// cargue la tipografía Plus Jakarta Sans (NuvaBank) (licencia libre SIL OFL, de Google Fonts)
+// cargue la tipografía Plus Jakarta Sans (GlobitiFib) (licencia libre SIL OFL, de Google Fonts)
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function RootStack() {
@@ -120,12 +120,13 @@ function RootStack() {
         <Stack.Screen name="mis-datos" />
         {/* Migración 61: cambiar la contraseña con la sesión iniciada */}
         <Stack.Screen name="cambiar-contrasena" />
+        <Stack.Screen name="eliminar-cuenta" />
         {/* Paso 8.5: escáner del QR verificable de los comprobantes */}
         <Stack.Screen name="escanear" />
         {/* Migración 51: verificación de identidad (fotos del documento y selfie); mientras se
             envía no se puede salir (la pantalla maneja su propio "Atrás") */}
         <Stack.Screen name="verificar-identidad" options={{ gestureEnabled: false }} />
-        {/* Migración 52: "Contactar a Global Bank" (PQR y desbloqueo) y novedades del banco;
+        {/* Migración 52: "Contactar a GlobitiFib" (PQR y desbloqueo) y novedades del banco;
             también disponibles en "modo bloqueado" */}
         <Stack.Screen name="contactar" />
         <Stack.Screen name="novedades" />

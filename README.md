@@ -1,6 +1,6 @@
-# NuvaBank · Apps de clientes (Expo + React Native)
+# GlobitiFib · Apps de clientes (Expo + React Native)
 
-- `android/` → app Android (paquete `com.nuvabank.Maicol`). Compilar: `cd android && eas build -p android --profile production`.
+- `android/` → app Android (paquete `com.globitifib.app`). Compilar: `cd android && eas build -p android --profile production`.
 - `ios/` → app iPhone.
 - `movil-comun/` → código común de las dos apps.
 - `shared/validation.js` → reglas de validación compartidas (copia; la misma está en el repo web).

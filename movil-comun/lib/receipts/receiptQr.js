@@ -1,10 +1,10 @@
 // =============================================================
-// Global Bank · lib/receipts/receiptQr.js  (Paso 8.5)
+// GlobitiFib · lib/receipts/receiptQr.js  (Paso 8.5)
 // QR verificable de los comprobantes. Funciones PURAS (sin React Native):
 // las prueban tests/check-receipt-layout.mjs.
 //
-//  - El QR lleva SOLO el texto "globalbank://comprobante/<CÓDIGO>" (nada de
-//    montos, nombres ni cuentas): quien lo escanea con la app de Global Bank
+//  - El QR lleva SOLO el texto "globitifib://comprobante/<CÓDIGO>" (nada de
+//    montos, nombres ni cuentas): quien lo escanea con la app de GlobitiFib
 //    abre /comprobante/<código> y el servidor (get_receipt) decide; si no es
 //    una de las partes del movimiento responde "Comprobante no encontrado.".
 //  - El escáner rechaza cualquier QR que no tenga EXACTAMENTE ese formato
@@ -16,9 +16,12 @@
 //    blanco, sin texto del servidor ni enlaces (src/href).
 // =============================================================
 
-export const RECEIPT_QR_PREFIX = 'globalbank://comprobante/';
-/** Formato exacto del contenido del QR (código real de transactions.receipt_code). */
-export const RECEIPT_QR_RX = /^globalbank:\/\/comprobante\/(GB[0-9]{6}-[0-9A-F]{8})$/;
+export const RECEIPT_QR_PREFIX = 'globitifib://comprobante/';
+/**
+ * Formato exacto del contenido del QR (código real de transactions.receipt_code).
+ * También acepta "globalbank://" (comprobantes impresos antes del cambio de marca).
+ */
+export const RECEIPT_QR_RX = /^(?:globitifib|globalbank):\/\/comprobante\/(GB[0-9]{6}-[0-9A-F]{8})$/;
 
 /** Texto del QR de un comprobante, o null si el código no tiene la forma real. */
 export function receiptQrText(code) {
@@ -28,7 +31,7 @@ export function receiptQrText(code) {
 
 /**
  * Código del comprobante leído de un QR, o null si el QR no es EXACTAMENTE
- * "globalbank://comprobante/GB……-……". Largo máximo para no procesar basura.
+ * "globitifib://comprobante/GB……-……". Largo máximo para no procesar basura.
  * @param {unknown} text
  */
 export function parseReceiptQr(text) {

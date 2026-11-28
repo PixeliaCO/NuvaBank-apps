@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/ScheduleTable.tsx  (Paso 8.5)
+// GlobitiFib · components/ScheduleTable.tsx  (Paso 8.5)
 // Tabla de cuotas (simulación, oferta, abono a capital o el plan del
 // crédito). Cada fila se lee completa en el lector de pantalla. Todos los
 // valores vienen del servidor (la app no calcula cuotas ni intereses).

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/api/kycPayload.js  (verificación de identidad, migración 51)
+// GlobitiFib · lib/api/kycPayload.js  (verificación de identidad, migración 51)
 // Funciones PURAS (sin React Native ni Supabase) para la verificación de identidad:
 //  - parseKyc: respuesta de mi_verificacion() → estado para la pantalla y el aviso de Inicio.
 //  - kycPhotoPath: ruta de cada foto en el bucket PRIVADO "verificacion-identidad":

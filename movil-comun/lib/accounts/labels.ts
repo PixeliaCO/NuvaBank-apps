@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/accounts/labels.ts
+// GlobitiFib · lib/accounts/labels.ts
 // Textos traducidos de una cuenta (nombre, tipo, categoría, estado).
 // Las claves se escriben completas (sin armarlas con variables) para que
 // tests/check-i18n.mjs verifique que existen en es.json y en.json.
@@ -57,7 +57,7 @@ export function receiptKindLabel(kind: string, t: Translate): string {
 
 /**
  * Título del comprobante según el tipo y el sentido para el cliente (Paso 8.5,
- * estructura de banco real con la identidad de Global Bank): "Envío
+ * estructura de banco real con la identidad de GlobitiFib): "Envío
  * realizado", "Envío recibido", "Pago de cuota", "Retiro sin tarjeta"…
  * El retiro sin tarjeta se reconoce SOLO por la descripción que pone el
  * servidor con el tipo 'retiro' (un cliente no escribe descripciones de retiros).
@@ -102,34 +102,34 @@ export function receiptTitle(kind: string, direction: string, t: Translate, desc
 // "__proto__" no toman nada heredado del prototipo.
 
 const SYSTEM_NAMES: Record<string, string> = {
-  'Caja Global Bank (efectivo)': 'receipt.systemCash',
-  'Tesorería Global Bank': 'receipt.systemTreasury',
-  'Global Bank': 'common.appName',
+  'Caja GlobitiFib (efectivo)': 'receipt.systemCash',
+  'Tesorería GlobitiFib': 'receipt.systemTreasury',
+  'GlobitiFib': 'common.appName',
   // Retiro sin tarjeta (migración 19)
-  'Retiros sin tarjeta Global Bank': 'receipt.systemCardless',
+  'Retiros sin tarjeta GlobitiFib': 'receipt.systemCardless',
   // Créditos (migración 26): origen de los desembolsos y destino de los pagos
-  'Cartera de créditos Global Bank': 'receipt.systemLoans',
+  'Cartera de créditos GlobitiFib': 'receipt.systemLoans',
   // V2.9.0 (29): las mismas cuentas del sistema en USD
-  'Caja Global Bank USD (efectivo)': 'receipt.systemCash',
-  'Tesorería Global Bank USD': 'receipt.systemTreasury',
-  'Retiros sin tarjeta Global Bank USD': 'receipt.systemCardless',
-  'Cartera de créditos Global Bank USD': 'receipt.systemLoans',
+  'Caja GlobitiFib USD (efectivo)': 'receipt.systemCash',
+  'Tesorería GlobitiFib USD': 'receipt.systemTreasury',
+  'Retiros sin tarjeta GlobitiFib USD': 'receipt.systemCardless',
+  'Cartera de créditos GlobitiFib USD': 'receipt.systemLoans',
   // V2.10.0 (30): Posición de cambio (lado del banco en un cambio de moneda)
-  'Posición de cambio Global Bank COP': 'receipt.systemFx',
-  'Posición de cambio Global Bank USD': 'receipt.systemFx',
+  'Posición de cambio GlobitiFib COP': 'receipt.systemFx',
+  'Posición de cambio GlobitiFib USD': 'receipt.systemFx',
   // V2.22.0 (42): tarjeta de crédito (cartera y liquidación de comercios simulada)
-  'Cartera de tarjetas Global Bank': 'receipt.systemCards',
-  'Cartera de tarjetas Global Bank USD': 'receipt.systemCards',
+  'Cartera de tarjetas GlobitiFib': 'receipt.systemCards',
+  'Cartera de tarjetas GlobitiFib USD': 'receipt.systemCards',
   'Liquidación de comercios (simulada)': 'receipt.systemMerchants',
   'Liquidación de comercios USD (simulada)': 'receipt.systemMerchants',
   // V2.24.0 (44): ingresos por los cobros de la tarjeta (costo, retiros, otra red y cuota de manejo)
   'Ingresos por comisiones de tarjetas': 'receipt.systemCardFees',
   'Ingresos por comisiones de tarjetas USD': 'receipt.systemCardFees',
   // V2.25.0 (45): salidas externas simuladas (llave Bre-B y otros bancos)
-  'Salidas externas Global Bank': 'receipt.systemExternal',
-  'Salidas externas Global Bank USD': 'receipt.systemExternal',
-  'Envíos de tarjetas Global Bank': 'receipt.systemCardShipping',   // 49
-  'Envíos de tarjetas Global Bank USD': 'receipt.systemCardShipping',
+  'Salidas externas GlobitiFib': 'receipt.systemExternal',
+  'Salidas externas GlobitiFib USD': 'receipt.systemExternal',
+  'Envíos de tarjetas GlobitiFib': 'receipt.systemCardShipping',   // 49
+  'Envíos de tarjetas GlobitiFib USD': 'receipt.systemCardShipping',
 };
 
 const DEFAULT_DESCRIPTIONS: Record<string, Record<string, string>> = {
@@ -165,7 +165,9 @@ const own = (o: Record<string, string>, k: string) => (Object.prototype.hasOwnPr
 export function partyName(name: string | null, number: string | null, t: Translate): string {
   if (!name) return '';
   if (number) return name;
-  const key = own(SYSTEM_NAMES, name);
+  // Los comprobantes de antes del cambio de marca (migración 68) guardan el
+  // nombre viejo de la cuenta del sistema ("Caja Global Bank…"): se traduce igual.
+  const key = own(SYSTEM_NAMES, name.replace(/Global Bank|NuvaBank/g, 'GlobitiFib'));
   return typeof key === 'string' ? t(key) : name;
 }
 

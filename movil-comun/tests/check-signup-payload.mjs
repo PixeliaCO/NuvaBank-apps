@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · movil-comun/tests/check-signup-payload.mjs
+// GlobitiFib · movil-comun/tests/check-signup-payload.mjs
 // Prueba de punta a punta del registro V2.4.0 de las apps, SIN celular:
 //  1. Llena el formulario del registro (screens/register/form.ts) como lo
 //     haría una persona: adulto en Colombia, menor en EE. UU., empresa en

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/i18n
+// GlobitiFib · lib/i18n
 // App bilingüe español / inglés con i18n-js + expo-localization.
 //
 // - TODOS los textos de la interfaz están en locales/es.json y en.json.

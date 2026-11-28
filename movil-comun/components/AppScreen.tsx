@@ -1,6 +1,6 @@
 // =============================================================
-// NuvaBank · components/AppScreen.tsx
-// Contenedor de las pantallas INTERNAS (con sesión), estilo NuvaBank:
+// GlobitiFib · components/AppScreen.tsx
+// Contenedor de las pantallas INTERNAS (con sesión), estilo GlobitiFib:
 // encabezado azul noche con el arco decorativo y esquinas inferiores
 // redondeadas; "Atrás" como botón cuadrado translúcido con el nombre de la
 // sección al lado; título grande y subtítulo; fondo crema; "jalar para

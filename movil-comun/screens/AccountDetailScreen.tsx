@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/AccountDetailScreen.tsx  (ruta "/cuenta/[id]", Paso 6)
+// GlobitiFib · screens/AccountDetailScreen.tsx  (ruta "/cuenta/[id]", Paso 6)
 // Detalle de una cuenta propia: saldo, número (enmascarado, con opción de
 // verlo completo y de copiarlo), tipo, categoría, estado y fecha de apertura.
 // Permite cambiar el alias con la RPC set_account_alias (máximo 40

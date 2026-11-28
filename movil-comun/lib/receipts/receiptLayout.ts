@@ -1,14 +1,14 @@
 // =============================================================
-// Global Bank · lib/receipts/receiptLayout.ts  (Paso 8.5)
+// GlobitiFib · lib/receipts/receiptLayout.ts  (Paso 8.5)
 // ESTRUCTURA del comprobante, la misma para la pantalla, el PDF y el texto
 // compartido. El cliente pidió la información y el ORDEN de un comprobante
-// de banca digital colombiana, pero con la identidad propia de Global Bank
+// de banca digital colombiana, pero con la identidad propia de GlobitiFib
 // (sus colores, su logo y sus textos). Para TODOS los tipos, en este orden:
 //   1. título con ícono y color (verde entradas, rojo coral salidas);
 //   2. "Para" / "De": titular de la otra parte;
 //   3. "¿Cuánto?";
 //   4. "Cuenta destino" / "Cuenta de origen": ••••1234;
-//   5. "¿De qué banco?" (solo lo recibido): Global Bank;
+//   5. "¿De qué banco?" (solo lo recibido): GlobitiFib;
 //   6. "Fecha": "09 de noviembre de 2026 a las 2:18 p. m. (GMT-5)";
 //   7. "Referencia": el código GB…;
 //   8. "¿De dónde salió la plata?" (cuenta propia con alias y ••••1234) y, en
@@ -94,7 +94,7 @@ export type ReceiptLayout = {
   /** Monto con signo ("− $ 250.000"; entre cuentas propias, sin signo) */
   amountText: string;
   rows: ReceiptRow[];
-  /** Texto del QR ("globalbank://comprobante/GB…") o null si el código no tiene la forma real */
+  /** Texto del QR ("globitifib://comprobante/GB…") o null si el código no tiene la forma real */
   qrText: string | null;
   simulation: string;
 };

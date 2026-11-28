@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · movil-comun/tests/check-loans-rpc.mjs  (Paso 8.5)
+// GlobitiFib · movil-comun/tests/check-loans-rpc.mjs  (Paso 8.5)
 // Prueba de punta a punta de los CRÉDITOS de las apps y de la estructura de
 // los comprobantes, SIN celular. Arma los argumentos EXACTOS que envía lib/api
 // (lib/api/loanPayload.js) y llama a las funciones REALES de
@@ -423,7 +423,7 @@ expectError(await rpc(laura.id, 'aceptar_oferta_prestamo', loans.acceptArgs({ lo
 // Comprobante del desembolso
 r = await rpc(laura.id, 'get_receipt', { p_code: acc.receiptCode });
 const rcDis = money.parseReceipt(r.data);
-ok(rcDis && rcDis.kind === 'desembolso_prestamo' && rcDis.direction === 'in' && rcDis.fromName === 'Cartera de créditos Global Bank' && rcDis.fromNumber === null,
+ok(rcDis && rcDis.kind === 'desembolso_prestamo' && rcDis.direction === 'in' && rcDis.fromName === 'Cartera de créditos GlobitiFib' && rcDis.fromNumber === null,
   'comprobante del desembolso: entra desde la Cartera de créditos (cuenta del sistema, sin número)');
 
 // ---------- Pagar cuota ----------
@@ -630,12 +630,12 @@ ok(row(lo, 'party').label === 'Para' && row(lo, 'party').value === 'Pedro R. M.'
 ok(row(lo, 'source').value === `Ahorros casa · ${core.maskNumber(laura.acc.number)}` && row(lo, 'source').sub === 'Laura Gómez Díaz',
   '¿De dónde salió la plata?: su cuenta con alias y ••••1234 (y su nombre completo en pantalla)');
 ok(!lo.rows.some((x) => x.id === 'bank'), 'lo enviado no lleva "¿De qué banco?"');
-ok(row(lo, 'balance') && lo.qrText === `globalbank://comprobante/${tCode}`, 'en pantalla: saldo después y QR con el texto exacto');
+ok(row(lo, 'balance') && lo.qrText === `globitifib://comprobante/${tCode}`, 'en pantalla: saldo después y QR con el texto exacto');
 ok(/ a las /.test(row(lo, 'date').value) && /\(.+\)$/.test(row(lo, 'date').value), `fecha "${row(lo, 'date').value}"`);
 const li = layoutMod.receiptLayout(rcIn, tEs, 'es', { mode: 'screen' });
 ok(li.title === 'Envío recibido' && li.tone === 'in' && row(li, 'party').label === 'De' && row(li, 'party').value === 'Laura G. D.'
-  && row(li, 'bank')?.value === 'NuvaBank' && row(li, 'target')?.label === '¿A dónde llegó la plata?',
-  'recibido: verde, De (enmascarado), ¿De qué banco? Global Bank y ¿A dónde llegó la plata?');
+  && row(li, 'bank')?.value === 'GlobitiFib' && row(li, 'target')?.label === '¿A dónde llegó la plata?',
+  'recibido: verde, De (enmascarado), ¿De qué banco? GlobitiFib y ¿A dónde llegó la plata?');
 const sh = layoutMod.receiptShareText(rcOut, tEs, 'es', own);
 ok(!sh.includes('Laura Gómez Díaz') && sh.includes('Laura G. D.') && !sh.includes(laura.acc.number) && !sh.includes(core.formatCOP(rcOut.fromBalanceAfterCents)),
   'texto compartido (B-3): todo enmascarado, también el propio, y sin saldos');
@@ -644,8 +644,8 @@ ok(!pdfLo.rows.some((x) => x.id.startsWith('balance')), 'PDF (M-1): sin saldos')
 // Pagos de créditos
 const rcPay = money.parseReceipt((await rpc(laura.id, 'get_receipt', { p_code: p1.receiptCode })).data);
 const lp = layoutMod.receiptLayout(rcPay, tEs, 'es', { mode: 'screen', ownAccounts: own });
-ok(lp.title === 'Pago de cuota' && lp.icon === 'loan' && row(lp, 'party').value === 'Cartera de créditos NuvaBank'
-  && row(lp, 'target')?.value === `Cartera de créditos NuvaBank · Crédito ${sol.code}`,
+ok(lp.title === 'Pago de cuota' && lp.icon === 'loan' && row(lp, 'party').value === 'Cartera de créditos GlobitiFib'
+  && row(lp, 'target')?.value === `Cartera de créditos GlobitiFib · Crédito ${sol.code}`,
   `pago de cuota: "¿A dónde llegó la plata?" = Cartera · Crédito ${sol.code}`);
 ok(row(lp, 'note').value === `Pago cuota 1/12 del crédito ${sol.code}` && row(layoutMod.receiptLayout(rcPay, tEn, 'en', { mode: 'screen' }), 'note').value === `Installment 1/12 of loan ${sol.code}`,
   'descripción del servidor traducida solo con su tipo');
@@ -660,18 +660,18 @@ ok(loans.loanCodeFromDescription('Pago cuota 1/12 del crédito CR-ABCDEF12', 'tr
   'el código del crédito solo se saca de la descripción en los tipos de crédito (no de una transferencia)');
 // Títulos fijos por tipo
 const mk = (kind, direction, description = null) => layoutMod.receiptLayout({ code: 'GB261111-ABCDEF12', kind, amountCents: 100000, description, createdAt: new Date().toISOString(),
-  direction, fromNumber: null, fromName: 'Caja Global Bank (efectivo)', toNumber: laura.acc.number, toName: 'Laura Gómez Díaz',
+  direction, fromNumber: null, fromName: 'Caja GlobitiFib (efectivo)', toNumber: laura.acc.number, toName: 'Laura Gómez Díaz',
   fromBalanceAfterCents: null, toBalanceAfterCents: 5, reversalOf: null, reversedBy: null, claim: null }, tEs, 'es', { mode: 'screen' }).title;
-ok(mk('consignacion', 'in') === 'Consignación' && mk('abono_admin', 'in') === 'Abono de NuvaBank' && mk('debito_admin', 'out') === 'Débito de NuvaBank'
+ok(mk('consignacion', 'in') === 'Consignación' && mk('abono_admin', 'in') === 'Abono de GlobitiFib' && mk('debito_admin', 'out') === 'Débito de GlobitiFib'
   && mk('reverso', 'in') === 'Reverso' && mk('devolucion_retiro', 'in') === 'Devolución de retiro'
   && mk('retiro', 'out', 'Retiro sin tarjeta en cajero') === 'Retiro sin tarjeta' && mk('retiro', 'out', 'Retiro simulado') === 'Retiro',
-  'títulos por tipo: Consignación, Abono/Débito de Global Bank, Reverso, Devolución de retiro, Retiro sin tarjeta');
+  'títulos por tipo: Consignación, Abono/Débito de GlobitiFib, Reverso, Devolución de retiro, Retiro sin tarjeta');
 // V2.10.0 (30): comprobante de un envío con cambio de moneda (salida en COP, recibe en USD)
 {
   const fxRc = {
     code: 'GB261114-ABCDEF12', kind: 'transferencia', amountCents: 10000000, description: 'Transferencia con cambio a USD',
     createdAt: new Date().toISOString(), direction: 'out', fromNumber: laura.acc.number, fromName: 'Laura Gómez Díaz',
-    toNumber: null, toName: 'Posición de cambio Global Bank COP', fromBalanceAfterCents: 5, toBalanceAfterCents: null,
+    toNumber: null, toName: 'Posición de cambio GlobitiFib COP', fromBalanceAfterCents: 5, toBalanceAfterCents: null,
     reversalOf: null, reversedBy: null, claim: null, currency: 'COP',
     fx: { kind: 'transferencia', leg: 'out', fromCurrency: 'COP', toCurrency: 'USD', amountFromCents: 10000000, feeCents: 0,
       totalDebitCents: 10000000, amountToCents: 2500, rate: 4000, spreadPct: 0, feePct: 0, effectiveRate: 4000,
@@ -698,7 +698,7 @@ if (QRCode) {
   const svg = qr.qrSvgMarkup(m.size, (a, b) => !!m.get(a, b));
   ok(isQrSvg(svg), 'el SVG del QR tiene la forma exacta que acepta el PDF');
   const html = receiptPdfHtml(rcOut, tEs, 'es', { ownAccounts: own, qrSvg: svg });
-  ok(html.includes(svg) && html.includes('Escanea este QR con la app de NuvaBank para verificar el movimiento')
+  ok(html.includes(svg) && html.includes('Escanea este QR con la app de GlobitiFib para verificar el movimiento')
     && html.includes('Comprobante de simulación · Sin validez financiera') && !html.includes(laura.acc.number),
     'PDF: QR embebido como SVG, texto del QR, aviso de simulación y sin el número completo');
   const evilSvg = svg.replace('<path', '<path onload="alert(1)"');
@@ -707,16 +707,16 @@ if (QRCode) {
   ok(false, 'no se encontró la librería qrcode en el node_modules de la app (corre la prueba desde android/ o ios/)');
 }
 // Validación del QR
-const good = `globalbank://comprobante/${tCode}`;
+const good = `globitifib://comprobante/${tCode}`;
 ok(qr.parseReceiptQr(good) === tCode, 'QR válido → código');
 const bad = [
-  `${good} `, ` ${good}`, good.toLowerCase(), `GLOBALBANK://comprobante/${tCode}`, `globalbank://comprobante/${tCode}?x=1`,
-  `globalbank://comprobante/${tCode}#a`, `https://globalbank.com/comprobante/${tCode}`, `globalbank://comprobante/GB26111-ABCDEF12`,
-  `globalbank://comprobante/GB261111-ABCDEFG1`, `globalbank://comprobante/../credito/x`, 'globalbank://nueva-contrasena?code=abc',
-  tCode, '', null, 42, `globalbank://comprobante/${tCode}\n`, `exp://192.168.1.5:8081/--/comprobante/${tCode}`,
+  `${good} `, ` ${good}`, good.toLowerCase(), `GLOBALBANK://comprobante/${tCode}`, `globitifib://comprobante/${tCode}?x=1`,
+  `globitifib://comprobante/${tCode}#a`, `https://globitifib.com/comprobante/${tCode}`, `globitifib://comprobante/GB26111-ABCDEF12`,
+  `globitifib://comprobante/GB261111-ABCDEFG1`, `globitifib://comprobante/../credito/x`, 'globitifib://nueva-contrasena?code=abc',
+  tCode, '', null, 42, `globitifib://comprobante/${tCode}\n`, `exp://192.168.1.5:8081/--/comprobante/${tCode}`,
 ];
 ok(bad.every((b) => qr.parseReceiptQr(b) === null), `se rechazan ${bad.length} QR con otro formato (espacios, minúsculas, consulta, otro esquema, código mal formado…)`);
-ok(qr.receiptQrText('GB261111-ABCDEF12') === 'globalbank://comprobante/GB261111-ABCDEF12' && qr.receiptQrText('x') === null, 'receiptQrText solo con códigos reales');
+ok(qr.receiptQrText('GB261111-ABCDEF12') === 'globitifib://comprobante/GB261111-ABCDEF12' && qr.receiptQrText('x') === null, 'receiptQrText solo con códigos reales');
 
 // ---------- 6. V2.11.0 (31) · Crédito en USD con APR y divulgación TILA ----------
 console.log('\ncrédito en USD (APR, cargo por mora y TILA)');
@@ -883,7 +883,7 @@ ok(loans.loanOperationKey({ kind: 'solicitar', quoteId: 'a' }) !== loans.loanOpe
   'otra cotización → otra llave de idempotencia');
 let detQ = loans.parseLoanDetail((await rpc(ana.id, 'detalle_prestamo', { p_loan: solQ.id })).data);
 ok(detQ.quote?.id === quote.id && detQ.processStage === 'recibida' && detQ.capacity?.loanObligationsCents === 0 && detQ.capacity?.cardObligationsCents === 0,
-  'el detalle trae la cotización, la etapa "recibida" y las obligaciones con Global Bank (las suma el banco)');
+  'el detalle trae la cotización, la etapa "recibida" y las obligaciones con GlobitiFib (las suma el banco)');
 
 // 44: p_request_id en cotizar_prestamo (doble toque → la MISMA cotización)
 const qId = reqId();

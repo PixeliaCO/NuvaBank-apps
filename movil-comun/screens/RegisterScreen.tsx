@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/RegisterScreen.tsx  (ruta "/registro")
+// GlobitiFib · screens/RegisterScreen.tsx  (ruta "/registro")
 // Registro por pasos V2.4.0 con el estilo oscuro de las pantallas de acceso
 // (paleta "entry" del tema, elegida por el cliente):
 //  - Encabezado con el título del paso y "Cancelar" (pide confirmación: se
@@ -51,6 +51,7 @@ import {
   COUNTRY_DEPENDENT, EMPTY_FORM, isMinor, sectionsOf, stepsFor, stepTextKey, toSignUpInput, validateStep,
   type FieldErrors, type RegisterForm, type StepId,
 } from './register/form';
+import SimulatorNote from '../components/SimulatorNote';
 
 // Ancho máximo del contenido en pantallas grandes (igual que la entrada)
 const MAX_WIDTH = 480;
@@ -281,6 +282,7 @@ export default function RegisterScreen() {
         </View>
         <View style={[styles.inner, styles.progress]}>
           <StepSegments current={index + 1} total={steps.length} />
+          {index === 0 ? <SimulatorNote tone="dark" /> : null}
           <Text style={styles.stepOf} importantForAccessibility="no">
             {t('register.stepOf', { current: index + 1, total: steps.length })}
           </Text>

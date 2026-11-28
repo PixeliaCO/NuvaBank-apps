@@ -30,7 +30,7 @@ movil-comun/
 │                              # DepositScreen, WithdrawScreen (money/CashOperationScreen), ReceiptScreen
 │                              # y money/ (useMoneyOperation: pasos, doble envío, idempotencia; MoneyParts)
 ├── components/                # Botón, campos, selector, casilla, fecha (.android.tsx / .ios.tsx), logo, MoneyActions (Paso 7)…
-├── theme/index.ts             # Paleta y medidas de Global Bank
+├── theme/index.ts             # Paleta y medidas de GlobitiFib
 ├── locales/es.json, en.json   # TODOS los textos de la interfaz
 ├── tests/check-i18n.mjs       # Prueba de traducciones: node movil-comun/tests/check-i18n.mjs
 ├── tests/check-deeplink-inactivity.mjs # Prueba de enlaces profundos e inactividad (sin red)

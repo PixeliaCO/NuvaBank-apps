@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/TextField.tsx
+// GlobitiFib · components/TextField.tsx
 // Campo de texto nativo con etiqueta visible, ayuda y error. El error se
 // anuncia al lector de pantalla (accessibilityLiveRegion / role alert).
 // Cada letra escrita cuenta como actividad (cierre por inactividad).

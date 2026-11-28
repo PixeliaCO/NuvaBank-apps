@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/OpenAccountScreen.tsx  (ruta "/abrir-cuenta", Paso 6)
+// GlobitiFib · screens/OpenAccountScreen.tsx  (ruta "/abrir-cuenta", Paso 6)
 // Abre una cuenta nueva con la RPC open_account(p_type, p_alias, p_category,
 // p_request_id) (servidor V2.4.2, migración 13):
 //  - tipo ahorros o corriente y alias opcional (máximo 40 caracteres; el

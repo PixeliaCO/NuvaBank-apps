@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/bank/BankProvider.tsx  (Paso 6)
+// GlobitiFib · lib/bank/BankProvider.tsx  (Paso 6)
 // Datos del cliente con sesión para todas las pantallas internas:
 // perfil, cuentas y reglas públicas (máximo de cuentas, banco abierto).
 //
@@ -25,7 +25,7 @@ import { AppError } from '../errors';
 import { isExpired } from '../session/inactivity';
 import { useSession } from '../session/SessionProvider';
 
-// 52: 'blocked' = usuario BLOQUEADO por el banco: la app solo muestra su bloqueo y "Contactar a Global Bank"
+// 52: 'blocked' = usuario BLOQUEADO por el banco: la app solo muestra su bloqueo y "Contactar a GlobitiFib"
 type Status = 'idle' | 'loading' | 'ready' | 'error' | 'blocked';
 
 type Data = {

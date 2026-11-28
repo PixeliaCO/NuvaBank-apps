@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/KycScreen.tsx  (ruta "/verificar-identidad", migración 51)
+// GlobitiFib · screens/KycScreen.tsx  (ruta "/verificar-identidad", migración 51)
 // Verificación de identidad del cliente (módulo APARTE de los créditos):
 //  1. Estado: pendiente, en revisión, aprobada o rechazada (con el motivo del banco).
 //  2. Si puede enviar (pendiente o rechazada): toma con la cámara la foto del documento

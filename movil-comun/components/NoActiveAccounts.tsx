@@ -1,7 +1,7 @@
 // =============================================================
-// NuvaBank · components/NoActiveAccounts.tsx  (23 nov 2026)
+// GlobitiFib · components/NoActiveAccounts.tsx  (23 nov 2026)
 // "No tienes cuentas activas" de Transferir, Enviar a bancos, Retirar y Consignar.
-// Además de la acción de la pantalla, trae "Contactar a NuvaBank": abre /contactar
+// Además de la acción de la pantalla, trae "Contactar a GlobitiFib": abre /contactar
 // (PQR y reclamos) para que el cliente pida ayuda o el desbloqueo.
 // =============================================================
 

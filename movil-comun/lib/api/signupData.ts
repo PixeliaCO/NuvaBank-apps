@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/api/signupData.ts
+// GlobitiFib · lib/api/signupData.ts
 // Arma los metadatos del registro (options.data de supabase.auth.signUp) con
 // las claves EXACTAS que lee handle_new_user (V2.4.0, ver "Claves que el
 // cliente manda" en CLAUDE.md). Es una función pura (sin Supabase ni React

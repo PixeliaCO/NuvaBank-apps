@@ -1,6 +1,6 @@
 // =============================================================
-// NuvaBank · screens/HomeScreen.tsx  (pestaña Inicio, ruta "/" = (tabs)/index, Paso 6)
-// Inicio del cliente (rediseño NuvaBank, 21 nov 2026): encabezado azul noche
+// GlobitiFib · screens/HomeScreen.tsx  (pestaña Inicio, ruta "/" = (tabs)/index, Paso 6)
+// Inicio del cliente (rediseño GlobitiFib, 21 nov 2026): encabezado azul noche
 // con logo, novedades y "Salir"; saludo; tarjeta dorada con el saldo TOTAL
 // (con ojo para ocultarlo en pantalla y "En vivo"); accesos rápidos
 // Transferir · Consignar · Retirar · Escanear QR; "Ver movimientos"; tus
@@ -31,6 +31,7 @@ import Logo from '../components/Logo';
 import LogoutButton from '../components/LogoutButton';
 import { ACTION_LABEL, TONE } from '../components/MoneyActions';
 import Notice from '../components/Notice';
+import SimulatorNote from '../components/SimulatorNote';
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews';
 import { canOpenMore, formatMoney, greetingName, sumBalancesByCurrency } from '../lib/accounts/core.js';
 import { accountName } from '../lib/accounts/labels';
@@ -44,7 +45,11 @@ import { useSession } from '../lib/session/SessionProvider';
 import { colors, fonts, radius, shadow, spacing, TOUCH_MIN } from '../theme';
 
 export default function HomeScreen() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  // Saludo según la hora (de Colombia/EE. UU. según el celular) y la fecha de hoy, como en un banco
+  const hour = new Date().getHours();
+  const part = hour < 12 ? 'Morning' : hour < 19 ? 'Afternoon' : 'Evening';
+  const today = new Date().toLocaleDateString(lang === 'en' ? 'en-US' : 'es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
   const router = useRouter();
   const { notice, setNotice } = useSession();
   const bank = useBank();
@@ -107,9 +112,9 @@ export default function HomeScreen() {
           </View>
           {ready ? (
             <>
-              <Text style={styles.welcome}>{t('home.welcomeBack')}</Text>
+              <Text style={styles.welcome}>{t('home.todayIs', { date: today })}</Text>
               <Text style={styles.greeting} accessibilityRole="header">
-                {name ? t('home.greeting', { name }) : t('home.greetingNoName')}
+                {name ? t(`home.greet${part}`, { name }) : t(`home.greet${part}NoName`)}
               </Text>
             </>
           ) : null}
@@ -163,6 +168,7 @@ export default function HomeScreen() {
               {primary ? ` · ${accountName(primary, t)} ••••${primary.number.slice(-4)}` : ''}
             </Text>
           </View>
+          <SimulatorNote />
 
           {/* Aviso pendiente (p. ej. "Tu contraseña se cambió") */}
           {notice ? (
@@ -175,7 +181,7 @@ export default function HomeScreen() {
           {/* Migración 51: aviso AMARILLO para verificar la identidad (no bloquea el uso de la app) */}
           <AccountStateBanner refreshKey={accounts.length} />
           <KycBanner kyc={kyc} />
-          {/* Migración 52: cuenta bloqueada por el banco, con el motivo y "Contactar a NuvaBank" */}
+          {/* Migración 52: cuenta bloqueada por el banco, con el motivo y "Contactar a GlobitiFib" */}
           <BlockedAccountBanner block={block} />
 
           {/* Cumplió 18 con tarjeta de identidad: solo un aviso (sigue operando normal) */}

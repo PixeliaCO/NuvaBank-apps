@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · metro.config.js (app de iPhone)
+// GlobitiFib · metro.config.js (app de iPhone)
 // Metro (el empaquetador de Expo) debe ver, además de esta carpeta,
 // el código común de las apps (../movil-comun) y las reglas puras
 // (../shared):

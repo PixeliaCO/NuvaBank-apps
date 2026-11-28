@@ -1,6 +1,6 @@
 // =============================================================
-// Global Bank · screens/CardsScreen.tsx  (ruta "/tarjetas", V2.22.0 · 42)
-// Tarjeta de crédito Global Bank: lista de las tarjetas del cliente
+// GlobitiFib · screens/CardsScreen.tsx  (ruta "/tarjetas", V2.22.0 · 42)
+// Tarjeta de crédito GlobitiFib: lista de las tarjetas del cliente
 // (mis_tarjetas) con su estado, cupo, disponible y lo que debe; "Solicitar
 // tarjeta" si no tiene una vigente en la moneda de su país (una por moneda: lo
 // revisa el servidor). Se llega desde Inicio y desde Cuentas.

@@ -1,5 +1,5 @@
 // =============================================================
-// NuvaBank · lib/kyc/useFramingCheck.ts  (verificación de identidad: guía en vivo)
+// GlobitiFib · lib/kyc/useFramingCheck.ts  (verificación de identidad: guía en vivo)
 // Mientras la cámara está abierta, toma cada ~1 s una foto de prueba pequeña (sin
 // sonido), la revisa con Google ML Kit en el celular (texto del documento o caras)
 // y la borra enseguida. Devuelve el estado del encuadre (ver lib/kyc/framing.js).

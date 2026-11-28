@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/loans/labels.ts  (Paso 8.5)
+// GlobitiFib · lib/loans/labels.ts  (Paso 8.5)
 // Textos traducidos de créditos y reclamos (estado, destino, avisos, tipo de
 // problema). Las claves se escriben completas (sin armarlas con variables)
 // para que tests/check-i18n.mjs verifique que existen en es.json y en.json.

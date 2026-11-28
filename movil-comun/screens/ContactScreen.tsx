@@ -1,6 +1,6 @@
 // =============================================================
-// Global Bank · screens/ContactScreen.tsx  (ruta "/contactar", migración 52)
-// "Contactar a Global Bank": formulario de una PQR que queda en Reclamos.
+// GlobitiFib · screens/ContactScreen.tsx  (ruta "/contactar", migración 52)
+// "Contactar a GlobitiFib": formulario de una PQR que queda en Reclamos.
 //  - ?tipo=usuario  → solicitud de DESBLOQUEO del usuario (también en "modo bloqueado");
 //  - ?cuenta=<id>   → solicitud de DESBLOQUEO de esa cuenta;
 //  - ?tipo=pqr      → PQR general (solicitud, queja, sugerencia, ticket…): el banco la

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/session/SessionProvider.tsx
+// GlobitiFib · lib/session/SessionProvider.tsx
 // Estado de la sesión para toda la app:
 //  - session: sesión de Supabase (o null). Se guarda CIFRADA (encryptedStorage).
 //  - recovery: llegó un enlace de recuperación y falta la contraseña nueva.

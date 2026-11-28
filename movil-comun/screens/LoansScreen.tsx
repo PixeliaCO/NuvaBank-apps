@@ -1,5 +1,5 @@
 // =============================================================
-// NuvaBank · screens/LoansScreen.tsx  (pestaña "Créditos", Paso 8.5)
+// GlobitiFib · screens/LoansScreen.tsx  (pestaña "Créditos", Paso 8.5)
 // Decisión: PESTAÑA propia entre Cuentas y Perfil (no una pantalla apilada).
 // Un crédito es una obligación con fechas de pago y mora: como en la banca
 // real, el cliente debe llegar a él en un toque desde cualquier pantalla, y

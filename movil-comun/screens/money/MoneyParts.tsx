@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/money/MoneyParts.tsx  (Paso 7)
+// GlobitiFib · screens/money/MoneyParts.tsx  (Paso 7)
 // Piezas comunes de Transferir, Consignar y Retirar:
 //  - SourcePicker: elegir la cuenta de origen (solo cuentas propias ACTIVAS;
 //    el servidor igual rechaza una bloqueada);

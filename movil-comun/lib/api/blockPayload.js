@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/api/blockPayload.js  (bloqueo, novedades y PQR, migración 52)
+// GlobitiFib · lib/api/blockPayload.js  (bloqueo, novedades y PQR, migración 52)
 // Funciones PURAS (sin React Native ni red) para:
 //  - mi_bloqueo(): usuario bloqueado (motivo y fecha), cuentas bloqueadas, solicitudes
 //    de desbloqueo y novedades sin leer;

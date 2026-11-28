@@ -1,5 +1,5 @@
 // =============================================================
-// NuvaBank · lib/updates/useAutoUpdate.ts  (24 nov 2026)
+// GlobitiFib · lib/updates/useAutoUpdate.ts  (24 nov 2026)
 // Actualización automática (EAS Update): al abrir la app y cada vez que vuelve a
 // primer plano, busca una versión publicada; si hay, la descarga y recarga la app en
 // ese momento. Así no hace falta abrirla dos veces.

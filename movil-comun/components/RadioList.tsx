@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/RadioList.tsx
+// GlobitiFib · components/RadioList.tsx
 // Grupo de opciones de una sola elección para las pantallas oscuras
 // (p. ej. tipo de cuenta). Cada opción es un "radio" accesible con su
 // descripción; una opción deshabilitada se ve atenuada y se anuncia así.

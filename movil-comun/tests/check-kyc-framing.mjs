@@ -1,5 +1,5 @@
 // =============================================================
-// NuvaBank · movil-comun/tests/check-kyc-framing.mjs
+// GlobitiFib · movil-comun/tests/check-kyc-framing.mjs
 // Prueba de lib/kyc/framing.js (guía de encuadre de la verificación de identidad):
 // documento dentro/fuera del recuadro y cara centrada o no en la silueta, con
 // fotos de tamaños reales (retrato 3:4 de la cámara trasera y frontal).

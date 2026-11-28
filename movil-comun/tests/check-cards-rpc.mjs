@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · movil-comun/tests/check-cards-rpc.mjs  (V2.22.0 · 42)
+// GlobitiFib · movil-comun/tests/check-cards-rpc.mjs  (V2.22.0 · 42)
 // Prueba de punta a punta de la TARJETA DE CRÉDITO de las apps, SIN celular.
 // Arma los argumentos EXACTOS que envía lib/api (lib/api/cardPayload.js) y
 // llama a las funciones REALES de supabase/schema.sql + migraciones/ en un
@@ -713,7 +713,7 @@ await db.exec(`alter table credit_cards enable trigger user;`);
 const over = expectError(await quoteAdv(normi, nCard.id, C(10000), 'cajero_global_bank'), 'errors.cardAdvanceFeeOverLimit', 'avance + cobro por encima del disponible');
 ok(over?.params?.total === 'COP 15.000' && over.params.amount === 'COP 12.000', `el aviso trae el avance más su cobro (${over?.params?.total}) y el disponible`);
 expectError(await rpc(normi.id, 'cotizar_avance_tarjeta', { p_card: nCard.id, p_amount: 10000, p_channel: 'satelite' }), 'errors.cardChannelRequired', 'canal que no existe');
-ok(cards.quoteAdvanceArgs({ cardId: 'x', amountCents: 100, channel: 'satelite' }).p_channel === 'cajero_global_bank', 'la app solo envía canales válidos (por defecto, cajero Global Bank)');
+ok(cards.quoteAdvanceArgs({ cardId: 'x', amountCents: 100, channel: 'satelite' }).p_channel === 'cajero_global_bank', 'la app solo envía canales válidos (por defecto, cajero GlobitiFib)');
 
 console.log('\nBásica: cada retiro cobra; el banco cambia el tipo pedido');
 const basi = await newClient('BasicaCli2026', 'Beto');

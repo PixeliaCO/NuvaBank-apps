@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/api/countryPayload.js  (V2.12.0 · 32)
+// GlobitiFib · lib/api/countryPayload.js  (V2.12.0 · 32)
 // Funciones PURAS para el CAMBIO DE PAÍS: arman los argumentos de
 // solicitar_cambio_pais y leen mis_cambios_pais / cancelar_cambio_pais sin
 // confiar en la forma. Las usa lib/api/index.ts y la prueba de punta a punta.

@@ -1,6 +1,6 @@
 # android/ — App de clientes para Android
 
-App de clientes de **Global Bank para Android**, hecha con **Expo (SDK 58) +
+App de clientes de **GlobitiFib para Android**, hecha con **Expo (SDK 58) +
 React Native + expo-router** e interfaz **nativa**. La versión para iPhone va
 aparte, en [`../ios/`](../ios/). Las pantallas, la conexión con Supabase, la
 sesión, los textos (español/inglés) y los componentes son **comunes** y viven en
@@ -38,8 +38,8 @@ android/
 │   ├── retirar.tsx      # Paso 7: retiro simulado (withdraw)
 │   ├── comprobante/[code].tsx # Paso 7: comprobante (get_receipt) con compartir
 │   └── +not-found.tsx   # Rutas desconocidas → bienvenida
-├── assets/images/       # Ícono y pantalla de carga con el logo "G" de Global Bank
-├── app.json             # Nombre "Global Bank", slug globalbank-movil-android, scheme globalbank, package com.nuvabank.Maicol
+├── assets/images/       # Ícono y pantalla de carga con el logo "G" de GlobitiFib
+├── app.json             # Nombre "GlobitiFib", slug globitifib-android, scheme globitifib, package com.globitifib.app
 ├── metro.config.js      # Incluye ../movil-comun y ../shared; alias @comun/* y @shared/*
 ├── tsconfig.json        # TypeScript estricto; alias y archivos *.android.tsx
 └── package.json
@@ -53,7 +53,7 @@ android/
 
 ## Correr la app con Expo Go (terminal de VS Code en Windows)
 ```powershell
-cd C:\Users\HP\Downloads\NuvaBank\NuvaBank\android
+cd C:\Users\HP\Downloads\GlobitiFib\GlobitiFib\android
 npm install
 npx expo start
 ```
@@ -96,9 +96,9 @@ con el enlace):
   esa más `/--/nueva-contrasena`, p. ej. `exp://192.168.1.50:8081/--/nueva-contrasena`.
   Con `--tunnel` es la exacta `exp://xxxx-anonymous-8081.exp.direct/--/nueva-contrasena`.
   Si cambia la IP o el túnel, hay que registrar la nueva. **Quítala al terminar de probar.**
-- **Producción (Paso 9):** solo `globalbank://nueva-contrasena` (ideal: App Links /
+- **Producción (Paso 9):** solo `globitifib://nueva-contrasena` (ideal: App Links /
   Universal Links). Si se activa "Confirm email", también la raíz exacta de la app
-  (`globalbank://`) para el correo de confirmación.
+  (`globitifib://`) para el correo de confirmación.
 
 Si la URL no está en la lista, Supabase manda el enlace al "Site URL" (el panel web) y la app no lo recibe.
 Abre el correo **en el mismo celular** donde pediste el enlace. Si había una sesión abierta

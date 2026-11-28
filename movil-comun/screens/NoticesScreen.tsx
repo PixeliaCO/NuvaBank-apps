@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/NoticesScreen.tsx  (ruta "/novedades", migración 52)
+// GlobitiFib · screens/NoticesScreen.tsx  (ruta "/novedades", migración 52)
 // Novedades del banco para el cliente: bloqueos y desbloqueos (de usuario o de
 // cuenta, con su motivo) y PQR radicadas o respondidas. Al abrir la pantalla se
 // marcan como leídas. Funciona también en "modo bloqueado".

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/WithdrawScreen.tsx  (ruta "/retirar", Paso 7 · migraciones 19, 22 y 23)
+// GlobitiFib · screens/WithdrawScreen.tsx  (ruta "/retirar", Paso 7 · migraciones 19, 22 y 23)
 // Retiro SIN TARJETA, como en un banco real: en la app no se "saca" dinero,
 // se genera un código de 6 dígitos para un cajero.
 //  1. Formulario: cuenta, monto en la moneda de la cuenta (V2.9.0 · 29; COP en

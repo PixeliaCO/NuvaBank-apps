@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/loans/LoanParts.tsx  (Paso 8.5)
+// GlobitiFib · screens/loans/LoanParts.tsx  (Paso 8.5)
 // Piezas comunes de las pantallas de créditos:
 //  - PesosField: campo en pesos enteros con separador de miles (ingresos,
 //    gastos, abono); un valor pegado con centavos se rechaza (no se adivina);
@@ -179,7 +179,7 @@ export function CapacityBox({ capacity }: { capacity: LoanCapacity | null }) {
     <Box title={capacity.estimated ? t('loans.capacityEstimated') : t('loans.capacity')}>
       <InfoRow label={t('loans.income')} value={money(capacity.monthlyIncomeCents)} />
       <InfoRow label={t('loans.expenses')} value={money(capacity.monthlyExpensesCents)} />
-      {/* V2.23.0 (43): las obligaciones con Global Bank las suma el banco (no van en los gastos) */}
+      {/* V2.23.0 (43): las obligaciones con GlobitiFib las suma el banco (no van en los gastos) */}
       {capacity.loanObligationsCents !== null ? (
         <InfoRow label={t('loans.capLoanObligations')} value={money(capacity.loanObligationsCents)} />
       ) : null}

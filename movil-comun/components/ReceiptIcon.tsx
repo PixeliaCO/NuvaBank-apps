@@ -1,7 +1,7 @@
 // =============================================================
-// Global Bank · components/ReceiptIcon.tsx  (Paso 8.5)
+// GlobitiFib · components/ReceiptIcon.tsx  (Paso 8.5)
 // Ícono del título del comprobante, dibujado con react-native-svg (propio de
-// Global Bank, sin librerías de íconos de terceros). Verde lo que entra, rojo
+// GlobitiFib, sin librerías de íconos de terceros). Verde lo que entra, rojo
 // coral lo que sale y azul de la marca lo neutro. Decorativo: el título dice
 // el tipo en texto.
 // =============================================================

@@ -1,8 +1,8 @@
 // =============================================================
-// Global Bank · screens/ReceiptScreen.tsx  (ruta "/comprobante/[code]", Pasos 7, 8 y 8.5)
+// GlobitiFib · screens/ReceiptScreen.tsx  (ruta "/comprobante/[code]", Pasos 7, 8 y 8.5)
 // Comprobante de una operación, leído del servidor con get_receipt(p_code).
 //
-// Paso 8.5 · estructura de banco real con la identidad de Global Bank
+// Paso 8.5 · estructura de banco real con la identidad de GlobitiFib
 // (lib/receipts/receiptLayout.ts, la MISMA para la pantalla, el PDF y el
 // texto): título con ícono y color (verde entra, rojo coral sale) → Para/De →
 // ¿Cuánto? → Cuenta destino/origen (••••1234) → ¿De qué banco? (lo recibido)
@@ -11,7 +11,7 @@
 // compartir → aviso "Comprobante de simulación · Sin validez financiera".
 //  - Los terceros SIEMPRE enmascarados (así vienen del servidor); lo propio
 //    completo en la pantalla. Los saldos después solo en la pantalla.
-//  - QR: "globalbank://comprobante/<código>" (react-native-qrcode-svg). Quien
+//  - QR: "globitifib://comprobante/<código>" (react-native-qrcode-svg). Quien
 //    lo escanea con la app solo ve el comprobante si es parte del movimiento.
 //  - PDF (M-1 del Paso 8): números ••••1234 también el propio, SIN saldos, con
 //    el QR como SVG dentro del HTML; "Comprobante-<código>.pdf" en la carpeta

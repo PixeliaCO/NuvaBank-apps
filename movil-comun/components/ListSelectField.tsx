@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/ListSelectField.tsx
+// GlobitiFib · components/ListSelectField.tsx
 // Selector "tipo lista" para las pantallas oscuras del registro: etiqueta
 // arriba, línea subrayada con el valor elegido y la flecha ▾. Al tocarlo se
 // abre una hoja nativa (Modal) a pantalla completa con la lista (y un

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/TermsScreen.tsx  (ruta "/terminos")
+// GlobitiFib · screens/TermsScreen.tsx  (ruta "/terminos")
 // Términos de uso y aviso de privacidad DENTRO de la app, con el texto
 // completo de web/terminos.html (versión oficial en español). En inglés se
 // muestra una traducción marcada "Translation for convenience; the Spanish

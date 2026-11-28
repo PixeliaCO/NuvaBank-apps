@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/LanguageSwitch.tsx
+// GlobitiFib · components/LanguageSwitch.tsx
 // Selector visible de idioma (Español / English). La elección se recuerda
 // (lib/i18n la guarda en AsyncStorage).
 // =============================================================

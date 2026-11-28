@@ -1,9 +1,9 @@
 // =============================================================
-// NuvaBank · components/Button.tsx
+// GlobitiFib · components/Button.tsx
 // Botón nativo accesible: rol "button", área táctil de 48 o más, estado
 // deshabilitado/ocupado anunciado al lector de pantalla. Mientras `loading`
 // es true el botón no responde (evita el doble envío).
-// Estilo NuvaBank: principal dorado con degradado y texto azul noche;
+// Estilo GlobitiFib: principal dorado con degradado y texto azul noche;
 // "dark" azul noche con texto dorado; secundario blanco con borde crema.
 // =============================================================
 

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/ChoiceGroup.tsx
+// GlobitiFib · components/ChoiceGroup.tsx
 // Grupo de opciones (botones de radio) para listas cortas: país, tipo de
 // documento, tipo de registro, parentesco. Cada opción es una fila táctil
 // de 48 o más con rol "radio" y su estado marcado/deshabilitado.

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/api/randomValues.js
+// GlobitiFib · lib/api/randomValues.js
 // crypto.getRandomValues con el contrato de la web (Web Crypto), en
 // JavaScript puro para poder probarlo con Node (tests/check-deeplink-inactivity.mjs).
 // La fuente de bytes aleatorios la pone cryptoPolyfill.ts (expo-crypto, nativo).

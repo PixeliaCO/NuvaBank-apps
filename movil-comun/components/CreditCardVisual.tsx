@@ -1,9 +1,9 @@
 // =============================================================
-// Global Bank · components/CreditCardVisual.tsx  (pedido de diseño, 20 nov 2026)
+// GlobitiFib · components/CreditCardVisual.tsx  (pedido de diseño, 20 nov 2026)
 // Tarjeta de crédito VISUAL de Inicio (y versión compacta en Cuentas), con forma
-// de tarjeta física (proporción ~1,586:1) e identidad propia de Global Bank (la
+// de tarjeta física (proporción ~1,586:1) e identidad propia de GlobitiFib (la
 // "G" y los colores del tema; SIN logos de marcas reales de tarjetas).
-//  - Sin tarjeta vigente: gris "apagado", "Tarjeta de crédito Global Bank" y
+//  - Sin tarjeta vigente: gris "apagado", "Tarjeta de crédito GlobitiFib" y
 //    "Activar" → el formulario por pasos de la solicitud (/solicitar-tarjeta).
 //  - En estudio / con oferta / en camino / bloqueada: el tipo (color por tipo) y
 //    la etiqueta del estado → el detalle o la oferta (/tarjeta/[id]).

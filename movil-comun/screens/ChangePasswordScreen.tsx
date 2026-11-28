@@ -1,5 +1,5 @@
 // =============================================================
-// NuvaBank · screens/ChangePasswordScreen.tsx  (ruta "/cambiar-contrasena")
+// GlobitiFib · screens/ChangePasswordScreen.tsx  (ruta "/cambiar-contrasena")
 // Migración 61: el cliente cambia su contraseña con la sesión iniciada.
 // Pide la actual, la nueva y su confirmación; el servidor
 // (cambiar_mi_contrasena) verifica la actual, limita los intentos (5 en

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/DateField.ios.tsx  (solo iPhone)
+// GlobitiFib · components/DateField.ios.tsx  (solo iPhone)
 // En iOS el selector de fecha nativo (ruedas) se muestra en una hoja
 // inferior con "Cancelar" y "Listo"; la fecha solo se guarda con "Listo".
 // =============================================================

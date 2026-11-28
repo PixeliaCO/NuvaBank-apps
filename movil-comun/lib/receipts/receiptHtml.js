@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/receipts/receiptHtml.js  (Paso 8)
+// GlobitiFib · lib/receipts/receiptHtml.js  (Paso 8)
 // Arma el HTML del comprobante en PDF (lo imprime expo-print en
 // screens/ReceiptScreen.tsx). Funciones PURAS (JavaScript estándar, sin
 // React Native): se prueban con tests/check-history.mjs.
@@ -17,7 +17,7 @@
 //    "Laura G. D.").
 // =============================================================
 
-// Colores de la identidad NuvaBank (los mismos de theme/index.ts)
+// Colores de la identidad GlobitiFib (los mismos de theme/index.ts)
 const C = {
   primary: '#0B1A2C',
   logoAccent: '#E8CB93',
@@ -51,11 +51,11 @@ export function escapeHtml(value) {
     .replace(/`/g, '&#96;');
 }
 
-/** Logo de NuvaBank: la "N" azul noche sobre dorado (mismo dibujo de components/Logo.tsx). */
+/** Logo de GlobitiFib: la "G" azul noche sobre dorado (mismo dibujo de components/Logo.tsx). */
 function logoSvg() {
   return `<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">`
     + `<rect width="40" height="40" rx="11" fill="${C.gold}"/>`
-    + `<path d="M13 28V12.5h.4L26.6 27.5h.4V12" fill="none" stroke="${C.primary}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`
+    + `<path d="M27.1 14.4A9 9 0 1 0 29 20.5H20.8" fill="none" stroke="${C.primary}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`
     + `</svg>`;
 }
 
@@ -163,7 +163,7 @@ export function isQrSvg(svg) {
   return /^<svg width="\d{1,4}" height="\d{1,4}" viewBox="0 0 \d{1,3} \d{1,3}" xmlns="http:\/\/www\.w3\.org\/2000\/svg" shape-rendering="crispEdges" aria-hidden="true"><rect width="\d{1,3}" height="\d{1,3}" fill="#FFFFFF"\/><path d="[Mhvz0-9 -]*" fill="#000000"\/><\/svg>$/.test(svg);
 }
 
-/** "Global Bank": la primera palabra en el color del texto y el resto en azul (como el logo de la app). */
+/** "GlobitiFib": la primera palabra en el color del texto y el resto en azul (como el logo de la app). */
 function brandName(name) {
   const [first, ...rest] = String(name ?? '').split(' ');
   return escapeHtml(first) + (rest.length ? ` <span>${escapeHtml(rest.join(' '))}</span>` : '');

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · shared/validation.js
+// GlobitiFib · shared/validation.js
 // Reglas de validación PURAS (sin DOM, sin React Native): documento,
 // menores de edad y acudiente, nombre completo, correo, contraseña,
 // tipo de registro, datos de empresa (razón social, NIT y EIN) y, desde
@@ -634,7 +634,7 @@ export const codesOf = (list) => list.map((o) => o.code);
 
 // Palabras que no puede contener un nombre de usuario (igual que _list('USERNAME_RESERVED'))
 export const RESERVED_USERNAME_WORDS = Object.freeze([
-  'admin', 'globalbank', 'soporte', 'support', 'root', 'sistema', 'system',
+  'admin', 'globitifib', 'globalbank', 'soporte', 'support', 'root', 'sistema', 'system',
   'tesoreria', 'treasury', 'oficial', 'official', 'moderador', 'moderator', 'superuser',
 ]);
 
@@ -1524,7 +1524,7 @@ export function validateDeliveryPostalCode(country, value) {
 export const TRANSFER_TYPES = options([
   ['llave', 'Por llave Bre-B', 'By Bre-B key'],
   ['otro_banco', 'A otro banco', 'To another bank'],
-  ['interna', 'A otra cuenta de Global Bank', 'To another Global Bank account'],
+  ['interna', 'A otra cuenta de GlobitiFib', 'To another GlobitiFib account'],
 ]);
 
 /** Tipos de llave Bre-B. */
@@ -1553,7 +1553,7 @@ export const DEST_ACCOUNT_TYPES = options([
 /** Tipo de transferencia: uno de TRANSFER_TYPES. */
 export function validateTransferType(value) {
   return codesOf(TRANSFER_TYPES).includes(trimWs(value).toLowerCase()) ? ''
-    : 'Elige el tipo de transferencia: por llave, a otro banco o a otra cuenta de Global Bank.';
+    : 'Elige el tipo de transferencia: por llave, a otro banco o a otra cuenta de GlobitiFib.';
 }
 
 /** Llave Bre-B normalizada como el servidor ('' si no es válida). */
@@ -1658,12 +1658,12 @@ export function validateDestAccountType(value, isWallet) {
 
 /**
  * Banco destino: el código debe estar en la lista de bancos_destino() (codes).
- * "Global Bank" no es otro banco.
+ * "GlobitiFib" no es otro banco.
  */
 export function validateDestBank(value, codes) {
   const v = trimWs(value);
-  if (v.replace(/[ _-]/g, '').toLowerCase() === 'globalbank') {
-    return 'Para enviar a otra cuenta de Global Bank, elige "A otra cuenta de Global Bank".';
+  if (v.replace(/[ _-]/g, '').toLowerCase().match(/^(globitifib|globalbank)$/)) {
+    return 'Para enviar a otra cuenta de GlobitiFib, elige "A otra cuenta de GlobitiFib".';
   }
   return v && Array.isArray(codes) && codes.includes(v.toUpperCase()) ? '' : 'Elige el banco de la lista.';
 }

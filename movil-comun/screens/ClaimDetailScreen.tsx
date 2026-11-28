@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/ClaimDetailScreen.tsx  (ruta "/reclamo/[id]", V2.7.0 · 27)
+// GlobitiFib · screens/ClaimDetailScreen.tsx  (ruta "/reclamo/[id]", V2.7.0 · 27)
 // Detalle de un reclamo propio (detalle_reclamo): radicado, estado, plazo de
 // respuesta, comprobante ligado (enlace), descripción, respuesta del banco,
 // comprobante de la corrección (enlace, si lo hay) y "Retirar reclamo"

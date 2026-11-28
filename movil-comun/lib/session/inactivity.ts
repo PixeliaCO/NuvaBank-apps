@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/session/inactivity.ts
+// GlobitiFib · lib/session/inactivity.ts
 // Cierre de sesión automático tras 15 minutos sin actividad (CLAUDE.md, V1).
 //
 // - Cada toque en la pantalla o cada letra escrita llama a touchActivity().

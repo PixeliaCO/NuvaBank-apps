@@ -1,4 +1,4 @@
 {
-  "NSCameraUsageDescription": "Global Bank uses the camera only to read a receipt's QR code and verify it. It doesn't take or save photos.",
-  "NSPhotoLibraryUsageDescription": "Global Bank opens your photos only when you choose an image to upload as proof of income for a loan."
+  "NSCameraUsageDescription": "GlobitiFib uses the camera only to read a receipt's QR code and verify it. It doesn't take or save photos.",
+  "NSPhotoLibraryUsageDescription": "GlobitiFib opens your photos only when you choose an image to upload as proof of income for a loan."
 }

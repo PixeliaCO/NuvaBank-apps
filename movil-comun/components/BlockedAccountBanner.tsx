@@ -1,7 +1,7 @@
 // =============================================================
-// Global Bank · components/BlockedAccountBanner.tsx  (migración 52)
+// GlobitiFib · components/BlockedAccountBanner.tsx  (migración 52)
 // Aviso ROJO de una cuenta bloqueada por el banco: el MOTIVO, la fecha y
-// "Contactar a Global Bank" (solicitud de desbloqueo de esa cuenta). Si ya hay
+// "Contactar a GlobitiFib" (solicitud de desbloqueo de esa cuenta). Si ya hay
 // una solicitud abierta, lo dice en vez del botón.
 // =============================================================
 

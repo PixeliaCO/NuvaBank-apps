@@ -344,15 +344,15 @@
     "La dirección de entrega puede tener máximo 120 caracteres.": "errors.deliveryAddressMax",
     "Escribe el código postal de entrega.": "errors.deliveryPostalRequired",
     "Actualiza la app para aceptar la oferta: falta confirmar el tipo de tarjeta y su costo.": "errors.cardAcceptTierUpdateApp",
-    "Elige el canal del retiro: cajero Global Bank u otra red.": "errors.cardChannelRequired",
-    "Elige el tipo de transferencia: por llave, a otro banco o a otra cuenta de Global Bank.": "errors.transferTypeRequired",
+    "Elige el canal del retiro: cajero GlobitiFib u otra red.": "errors.cardChannelRequired",
+    "Elige el tipo de transferencia: por llave, a otro banco o a otra cuenta de GlobitiFib.": "errors.transferTypeRequired",
     "Elige el tipo de llave: celular, correo o documento.": "errors.brebKeyTypeRequired",
     "Escribe la llave.": "errors.brebKeyRequired",
     "La llave celular debe ser un celular de Colombia: 10 dígitos que empiezan por 3.": "errors.brebKeyPhone",
     "La llave correo no es un correo válido.": "errors.brebKeyEmail",
     "La llave documento debe tener de 5 a 15 letras o números.": "errors.brebKeyDocument",
     "Elige el banco de la lista.": "errors.destBankRequired",
-    "Para enviar a otra cuenta de Global Bank, elige \"A otra cuenta de Global Bank\".": "errors.destBankIsGlobal",
+    "Para enviar a otra cuenta de GlobitiFib, elige \"A otra cuenta de GlobitiFib\".": "errors.destBankIsGlobal",
     "Ese banco no está disponible en este momento. Elige otro.": "errors.destBankInactive",
     "Escribe el número de cuenta destino.": "errors.destAccountRequired",
     "El número de cuenta destino debe tener de 6 a 20 dígitos.": "errors.destAccountFormat",
@@ -413,7 +413,7 @@
     "El código ZIP no corresponde al estado elegido.": "errors.zipNotInState",
     "El código ZIP de entrega no corresponde al estado elegido.": "errors.deliveryZipNotInState",
     "Tu cuenta está bloqueada temporalmente por intentos fallidos de inicio de sesión. Espera unos minutos e inténtalo de nuevo.": "errors.stateTempBlocked",
-    "Cuenta bloqueada. Comuníquese con Global Bank.": "errors.stateBlocked",
+    "Cuenta bloqueada. Comuníquese con GlobitiFib.": "errors.stateBlocked",
     "Tu cuenta está restringida: puedes ver tu saldo y tu historial, pero no hacer operaciones.": "errors.stateRestricted",
     "Tu cuenta está en revisión: verifica tu identidad para volver a operar.": "errors.stateReview",
     "Tu cuenta no puede hacer operaciones en este momento.": "errors.stateCannotOperate",
@@ -421,7 +421,9 @@
     "Consultaste esos datos muchas veces. Espera unos minutos e inténtalo de nuevo.": "errors.registryCheckLimit",
     "Escribe tu contraseña actual.": "errors.currentPasswordRequired",
     "La contraseña nueva debe ser distinta de la actual.": "errors.passwordSameAsCurrent",
-    "Inicia sesión para cambiar tu contraseña.": "errors.signInToChangePassword"
+    "Inicia sesión para cambiar tu contraseña.": "errors.signInToChangePassword",
+    "El motivo puede tener máximo 300 caracteres.": "errors.deletionReasonLong",
+    "No tienes una solicitud de eliminación pendiente.": "errors.deletionNoPending"
   },
   "patterns": [
     {

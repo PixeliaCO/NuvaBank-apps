@@ -1,5 +1,5 @@
 // =============================================================
-// NuvaBank · components/AccountStateBanner.tsx  (seguridad y bloqueos, migración 55)
+// GlobitiFib · components/AccountStateBanner.tsx  (seguridad y bloqueos, migración 55)
 // Aviso de Inicio cuando la cuenta NO puede operar:
 //  - restringida: ve saldo e historial, no opera (p. ej. crédito en mora);
 //  - en revisión: identidad por verificar;

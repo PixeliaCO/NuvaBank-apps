@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/ForgotPasswordScreen.tsx  (ruta "/recuperar")
+// GlobitiFib · screens/ForgotPasswordScreen.tsx  (ruta "/recuperar")
 // Pide el correo y envía el enlace de recuperación (Supabase Auth). El
 // enlace vuelve a la app (nueva-contrasena). El mensaje de "enviado" es
 // neutro: no confirma si el correo está registrado.

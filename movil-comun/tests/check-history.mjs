@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · movil-comun/tests/check-history.mjs  (Paso 8)
+// GlobitiFib · movil-comun/tests/check-history.mjs  (Paso 8)
 // Prueba del historial de movimientos y del comprobante en PDF, SIN celular:
 //  1. Funciones puras: movementsArgs, parseMovement, mergeMovements,
 //     matchesKindFilter, shouldAutoLoadMore (lib/api/moneyPayload.js),
@@ -108,10 +108,10 @@ ok(auto({}) && !auto({ visible: 30 }) && !auto({ exhausted: true }) && !auto({ p
   'shouldAutoLoadMore: sigue hasta llenar la página, sin pasar de 5 páginas ni del final');
 
 console.log('\nTextos del servidor solo en su contexto (B-2)');
-ok(partyName('Tesorería Global Bank', null, tEn) === 'NuvaBank Treasury' && partyName('Caja Global Bank (efectivo)', null, tEn) === 'NuvaBank Cash (cash desk)'
-  && partyName('Retiros sin tarjeta Global Bank', null, tEn) === 'NuvaBank cardless withdrawals' && partyName('Global Bank', null, tEn) === 'NuvaBank',
+ok(partyName('Tesorería GlobitiFib', null, tEn) === 'GlobitiFib Treasury' && partyName('Caja GlobitiFib (efectivo)', null, tEn) === 'GlobitiFib Cash (cash desk)'
+  && partyName('Retiros sin tarjeta GlobitiFib', null, tEn) === 'GlobitiFib cardless withdrawals' && partyName('GlobitiFib', null, tEn) === 'GlobitiFib',
   'cuentas del sistema (sin número) traducidas al inglés');
-ok(partyName('Tesorería Global Bank', '••••1234', tEn) === 'Tesorería Global Bank' && partyName('Global Bank', '1234567890', tEn) === 'Global Bank',
+ok(partyName('Tesorería GlobitiFib', '••••1234', tEn) === 'Tesorería GlobitiFib' && partyName('GlobitiFib', '1234567890', tEn) === 'GlobitiFib',
   'un lado CON número (una persona) nunca se traduce como cuenta del sistema');
 ok(partyName('Pedro R. M.', '••••5678', tEn) === 'Pedro R. M.' && partyName('constructor', null, tEn) === 'constructor',
   'nombres de personas y claves del prototipo quedan igual');
@@ -128,7 +128,7 @@ ok(descriptionText('Consignación en corresponsal (referencia 12345678)', 'consi
 ok(descriptionText('Reverso de GB261111-ABCDEF12: Error de digitación', 'reverso', tEn) === 'Reversal of GB261111-ABCDEF12: Error de digitación',
   'reverso: se traduce el comienzo y el motivo queda tal cual');
 const fakes = ['Reverso de GB261111-ABCDEF12: x', 'Asignación del administrador', 'Ajuste del administrador', 'Consignación simulada',
-  'Retiro simulado', 'Consignación en corresponsal (referencia 12345678)', 'Devolución de retiro sin tarjeta vencido', 'Tesorería Global Bank'];
+  'Retiro simulado', 'Consignación en corresponsal (referencia 12345678)', 'Devolución de retiro sin tarjeta vencido', 'Tesorería GlobitiFib'];
 ok(fakes.every((d) => descriptionText(d, 'transferencia', tEn) === d && descriptionText(d, 'transferencia', tEs) === d),
   'en una TRANSFERENCIA esos textos (escritos por el cliente) se muestran tal cual, también en inglés');
 ok(descriptionText('Asignación del administrador', 'debito_admin', tEn) === 'Asignación del administrador'
@@ -148,7 +148,7 @@ ok(escapeHtml(null) === '' && escapeHtml(undefined) === '' && escapeHtml(12) ===
 
 const evil = '<script>alert(1)</script><img src="https://malo.example/x.png" onerror=alert(2)></td></tr><a href="javascript:x">';
 const html = buildReceiptHtml({
-  lang: 'es" onload="x', appName: 'Global Bank', kindLabel: 'Transferencia', title: 'Transferencia enviada',
+  lang: 'es" onload="x', appName: 'GlobitiFib', kindLabel: 'Transferencia', title: 'Transferencia enviada',
   amountText: '− $ 250.000', direction: 'out', date: '11 de noviembre de 2026, 10:00 a. m. GMT-5',
   rows: [
     { label: 'Desde', value: 'Laura Gómez Díaz', sub: '1234 5678 90' },
@@ -170,9 +170,9 @@ ok(html.includes("default-src 'none'") && !/<[a-z][^>]*\s(?:src|href)\s*=/i.test
 ok(html.includes('Comprobante de simulación · Sin validez financiera'), 'aviso exacto "Comprobante de simulación · Sin validez financiera"');
 ok(html.includes('••••5678') && html.includes('Pedro R. M.') && html.includes('GB261111-ABCDEF12') && html.includes('− $ 250.000'),
   'lleva contraparte enmascarada, código y monto');
-ok(html.includes('<svg') && html.includes('M13 28V12.5h.4L26.6 27.5h.4V12'), 'logo de NuvaBank (la "N") dibujado en SVG');
+ok(html.includes('<svg') && html.includes('M27.1 14.4A9 9 0 1 0 29 20.5H20.8'), 'logo de GlobitiFib (la "G") dibujado en SVG');
 const htmlEn = buildReceiptHtml({
-  lang: 'en', appName: 'Global Bank', kindLabel: 'Deposit', title: 'Deposit', amountText: '+ $ 10.000', direction: 'in',
+  lang: 'en', appName: 'GlobitiFib', kindLabel: 'Deposit', title: 'Deposit', amountText: '+ $ 10.000', direction: 'in',
   rows: [{ label: 'To', value: 'Laura', sub: null }, { label: 'Empty', value: '' }], codeLabel: 'Code', code: 'GB261111-00000000',
   simulation: tEn('receipt.simulation'),
 });
@@ -336,11 +336,11 @@ ok(rev && rev.kind === 'reverso' && rev.direction === 'in' && rev.reversed === f
 const fromPedro = all.find((x) => x.receiptCode === c6);
 ok(fromPedro && fromPedro.direction === 'in' && fromPedro.counterpartyName === 'Pedro R. M.', 'entrada desde Pedro con su nombre enmascarado');
 const credit = all.find((x) => x.receiptCode === c1);
-ok(credit && credit.kind === 'abono_admin' && credit.counterpartyNumber === null && credit.counterpartyName === 'Tesorería Global Bank'
-  && partyName(credit.counterpartyName, credit.counterpartyNumber, tEn) === 'NuvaBank Treasury', 'abono: cuenta del sistema sin número y con su nombre (traducible)');
+ok(credit && credit.kind === 'abono_admin' && credit.counterpartyNumber === null && credit.counterpartyName === 'Tesorería GlobitiFib'
+  && partyName(credit.counterpartyName, credit.counterpartyNumber, tEn) === 'GlobitiFib Treasury', 'abono: cuenta del sistema sin número y con su nombre (traducible)');
 const dep = all.find((x) => x.receiptCode === c4);
 const wd = all.find((x) => x.receiptCode === c5);
-ok(dep && dep.direction === 'in' && dep.counterpartyName === 'Caja Global Bank (efectivo)' && descriptionText(dep.description, dep.kind, tEn) === 'Simulated deposit',
+ok(dep && dep.direction === 'in' && dep.counterpartyName === 'Caja GlobitiFib (efectivo)' && descriptionText(dep.description, dep.kind, tEn) === 'Simulated deposit',
   'consignación: entrada desde la Caja, descripción por defecto traducible');
 ok(wd && wd.direction === 'out' && wd.accountNumber === laura2.number && wd.counterpartyNumber === null, 'retiro desde la segunda cuenta');
 const own = all.filter((x) => x.receiptCode === c3);

@@ -1,11 +1,11 @@
 // =============================================================
-// Global Bank · components/CardTierShowcase.tsx  (pedido de diseño, 21 nov 2026)
+// GlobitiFib · components/CardTierShowcase.tsx  (pedido de diseño, 21 nov 2026)
 // Debajo de las cuentas de Inicio, cuando el cliente NO tiene tarjeta: "Elige tu tarjeta"
 // con las TRES tarjetas (Básica, Gold y Premium) en un carrusel horizontal. Cada una con su
 // color, su nombre, sus beneficios principales (cuota de manejo, retiros y cupo máximo, de
 // condiciones_tarjeta(): nada se codifica aquí) y "Pedir tarjeta" → la solicitud por pasos
 // con ese tipo ya elegido (/solicitar-tarjeta?tipo=GOLD).
-// Identidad propia de Global Bank (la "G"), sin logos de marcas reales de tarjetas.
+// Identidad propia de GlobitiFib (la "G"), sin logos de marcas reales de tarjetas.
 // =============================================================
 
 import { useRouter } from 'expo-router';

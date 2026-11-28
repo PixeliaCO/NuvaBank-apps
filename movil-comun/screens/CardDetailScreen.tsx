@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/CardDetailScreen.tsx  (ruta "/tarjeta/[id]", V2.22.0 · 42)
+// GlobitiFib · screens/CardDetailScreen.tsx  (ruta "/tarjeta/[id]", V2.22.0 · 42)
 // Detalle de una tarjeta de crédito propia (detalle_tarjeta). Según el estado:
 //  - en_estudio: aviso y "Retirar solicitud" (con confirmación);
 //  - aprobada: la OFERTA con su versión (cupo, tasa mensual + E.A. o APR, mora,

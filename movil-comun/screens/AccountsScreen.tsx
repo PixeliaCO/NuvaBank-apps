@@ -1,5 +1,5 @@
 // =============================================================
-// NuvaBank · screens/AccountsScreen.tsx  (pestaña "/cuentas", Paso 6)
+// GlobitiFib · screens/AccountsScreen.tsx  (pestaña "/cuentas", Paso 6)
 // Lista de cuentas del cliente, cuántas tiene frente al máximo permitido
 // (settings.max_accounts_per_user) y botón para abrir una cuenta nueva.
 // El límite lo exige el servidor (open_account); aquí solo se avisa y se
@@ -62,7 +62,7 @@ export default function AccountsScreen() {
             />
           ) : (
             <>
-              {/* La primera cuenta (la principal) va en dorado, como en el diseño NuvaBank */}
+              {/* La primera cuenta (la principal) va en dorado, como en el diseño GlobitiFib */}
               {accounts.map((a, i) => (
                 <View key={a.id}>
                   <AccountCard

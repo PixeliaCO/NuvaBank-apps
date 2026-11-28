@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/api (apps de clientes Android e iPhone)
+// GlobitiFib · lib/api (apps de clientes Android e iPhone)
 // ÚNICO módulo de las apps que habla con Supabase. Ningún otro archivo
 // importa supabase-js: las pantallas solo usan las funciones de aquí.
 //
@@ -416,6 +416,42 @@ export async function changeMyPassword(current: string, next: string): Promise<C
   if (r?.status === 'locked') return { status: 'locked', retryAfterSeconds: Math.max(1, Number(r.retry_after_seconds) || 900) };
   if (r?.status === 'wrong_current') return { status: 'wrong_current', attemptsLeft: Math.max(0, Number(r.attempts_left) || 0) };
   throw new AppError('errors.generic');
+}
+
+// ---------- Migración 69: eliminar la cuenta (lo aprueba el administrador) ----------
+export type DeletionStatus = 'pendiente' | 'aprobada' | 'rechazada' | 'cancelada';
+export type DeletionRequest = {
+  id: string; status: DeletionStatus; reason: string | null; requestedAt: string; resolvedAt: string | null; note: string | null;
+};
+
+function parseDeletion(r: unknown): DeletionRequest | null {
+  const o = r as Record<string, unknown> | null;
+  if (!o || typeof o.id !== 'string') return null;
+  const st = ['pendiente', 'aprobada', 'rechazada', 'cancelada'].includes(String(o.status)) ? (o.status as DeletionStatus) : 'pendiente';
+  return {
+    id: o.id, status: st, reason: typeof o.reason === 'string' ? o.reason : null,
+    requestedAt: String(o.requested_at ?? ''), resolvedAt: typeof o.resolved_at === 'string' ? o.resolved_at : null,
+    note: typeof o.note === 'string' ? o.note : null,
+  };
+}
+
+/** La última solicitud de eliminación del cliente (o null si nunca pidió una). */
+export async function getMyDeletionRequest(): Promise<DeletionRequest | null> {
+  return parseDeletion(await callRpc('mi_solicitud_eliminacion', {}));
+}
+
+/** Pide eliminar la cuenta (si ya hay una pendiente, devuelve la misma). */
+export async function requestAccountDeletion(reason: string): Promise<DeletionRequest> {
+  const r = parseDeletion(await callRpc('solicitar_eliminacion_cuenta', { p_reason: reason.trim() || null }));
+  if (!r) throw new AppError('errors.generic');
+  return r;
+}
+
+/** Retira la solicitud pendiente. */
+export async function cancelAccountDeletion(): Promise<DeletionRequest> {
+  const r = parseDeletion(await callRpc('cancelar_solicitud_eliminacion', {}));
+  if (!r) throw new AppError('errors.generic');
+  return r;
 }
 
 /** SHA-256 (hex) de un texto: se guarda el hash del enlace, nunca el enlace. */
@@ -1657,7 +1693,7 @@ export type LoanCapacity = {
   debtRatio: number | null; freeIncomeCents: number | null; maxDebtRatio: number | null; overCapacity: boolean; estimated: boolean;
   /** V2.11.0 (31): moneda de los ingresos y la cuota (la del crédito) */
   currency: 'COP' | 'USD';
-  /** V2.23.0 (43): obligaciones con Global Bank que el banco ya suma (otros créditos y tarjetas) */
+  /** V2.23.0 (43): obligaciones con GlobitiFib que el banco ya suma (otros créditos y tarjetas) */
   loanObligationsCents: number | null; cardObligationsCents: number | null; totalObligationsCents: number | null;
   availableIncomeCents: number | null;
 };
@@ -2199,7 +2235,7 @@ export async function getClaim(id: string): Promise<Claim> {
 }
 
 // =============================================================
-// Tarjeta de crédito Global Bank (V2.22.0, 42_tarjeta_credito.sql)
+// Tarjeta de crédito GlobitiFib (V2.22.0, 42_tarjeta_credito.sql)
 // Producto SIN número de tarjeta real: identificador "TC-…". Una tarjeta vigente
 // por cliente y moneda (la de su país). Las operaciones que mueven dinero
 // (compra simulada, avance y pago) y aceptar la oferta llevan p_request_id

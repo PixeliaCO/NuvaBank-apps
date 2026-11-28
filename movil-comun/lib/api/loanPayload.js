@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/api/loanPayload.js  (Paso 8.5 · créditos)
+// GlobitiFib · lib/api/loanPayload.js  (Paso 8.5 · créditos)
 // Funciones PURAS (JavaScript estándar, sin React Native ni red) que arman
 // los argumentos EXACTOS de las RPC de créditos de 26_prestamos.sql y
 // convierten sus respuestas (sin confiar en la forma) en objetos de la app.
@@ -437,7 +437,7 @@ export function parseCapacity(v) {
     estimated: bool(d.estimated),
     currency: curOf(d.currency),
     /**
-     * V2.23.0 (43): obligaciones con Global Bank que el BANCO ya suma (cuotas de
+     * V2.23.0 (43): obligaciones con GlobitiFib que el BANCO ya suma (cuotas de
      * otros créditos de la misma moneda y el pago mínimo de las tarjetas), el
      * total y el ingreso disponible. null si el servidor no las manda.
      */

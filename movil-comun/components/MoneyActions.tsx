@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/MoneyActions.tsx  (Paso 7)
+// GlobitiFib · components/MoneyActions.tsx  (Paso 7)
 // Accesos rápidos "Transferir · Consignar · Retirar" (Inicio y detalle de
 // cuenta). Con `fromId` la pantalla abre con esa cuenta elegida (el
 // parámetro solo preselecciona: la pantalla revisa que sea propia y activa).
@@ -55,7 +55,7 @@ export const ACTION_LABEL = {
   fontSize: 13, lineHeight: 17, fontFamily: fonts.semibold, color: colors.text, textAlign: 'center',
 } as const;
 
-// Colores de cada acción (como en el diseño NuvaBank)
+// Colores de cada acción (como en el diseño GlobitiFib)
 export const TONE = {
   transfer: { box: { backgroundColor: colors.primary }, fg: colors.goldLight },
   down: { box: { backgroundColor: colors.inBg }, fg: colors.inText },

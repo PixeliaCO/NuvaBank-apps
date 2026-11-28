@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/errors
+// GlobitiFib · lib/errors
 // Traducción de errores al idioma elegido.
 //
 // - Las funciones de lib/api lanzan AppError con una CLAVE de traducción

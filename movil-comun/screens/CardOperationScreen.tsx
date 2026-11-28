@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/CardOperationScreen.tsx
+// GlobitiFib · screens/CardOperationScreen.tsx
 // (ruta "/operar-tarjeta?id=<tarjeta>&op=aceptar|compra|avance|pago", V2.22.0 · 42)
 // Las operaciones de la tarjeta de crédito, cada una con su confirmación:
 //  - aceptar: activa la tarjeta con la oferta que se muestra (versión, tasa y
@@ -8,7 +8,7 @@
 //    volver a marcar la casilla (nunca se reenvía sola);
 //  - compra: compra SIMULADA en un comercio (nombre de 2 a 60 caracteres);
 //  - avance: a una cuenta propia activa de la MISMA moneda de la tarjeta, por
-//    el canal elegido (cajero Global Bank u otra red). V2.24.0 (44): antes de
+//    el canal elegido (cajero GlobitiFib u otra red). V2.24.0 (44): antes de
 //    confirmar se cotiza (cotizar_avance_tarjeta) y se muestran el cobro, los
 //    retiros gratis que quedan y el total; confirmar envía ese cobro
 //    (p_expected_fee): si cambió, no se mueve dinero, se avisa y se re-cotiza;

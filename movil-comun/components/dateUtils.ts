@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/dateUtils.ts
+// GlobitiFib · components/dateUtils.ts
 // Conversión entre la fecha del selector nativo (Date en hora local) y el
 // texto 'AAAA-MM-DD' que espera el servidor (birth_date).
 // =============================================================

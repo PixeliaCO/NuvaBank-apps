@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · movil-comun/tests/check-deeplink-inactivity.mjs
+// GlobitiFib · movil-comun/tests/check-deeplink-inactivity.mjs
 // Prueba (Node, sin red ni React Native) de dos reglas de seguridad del Paso 5:
 //   node movil-comun/tests/check-deeplink-inactivity.mjs   (o "npm run test:security" en android/ o ios/)
 //
@@ -33,7 +33,7 @@ function check(name, actual, expected) {
 // ---------- 1. Enlaces profundos ----------
 // Direcciones propias como las arma Linking.createURL en Expo Go y en la app compilada
 const EXPO = { recovery: 'exp://192.168.1.50:8081/--/nueva-contrasena', confirm: 'exp://192.168.1.50:8081/--/' };
-const APP = { recovery: 'globalbank://nueva-contrasena', confirm: 'globalbank://' };
+const APP = { recovery: 'globitifib://nueva-contrasena', confirm: 'globitifib://' };
 const CODE = '3f1c2a9e-1b2c-4d5e-8f90-123456789abc';
 const OK_REC = { kind: 'recovery', code: CODE, flowId: null };
 const OK_CONF = { kind: 'confirm', code: CODE, flowId: null };
@@ -42,9 +42,9 @@ const EXPIRED = { kind: 'error', reason: 'expired' };
 
 // Aceptados
 check('Expo Go: recuperación con code', parseAuthLink(`${EXPO.recovery}?code=${CODE}`, EXPO), OK_REC);
-check('App: recuperación con code', parseAuthLink(`globalbank://nueva-contrasena?code=${CODE}`, APP), OK_REC);
-check('App: barra final tolerada', parseAuthLink(`globalbank://nueva-contrasena/?code=${CODE}`, APP), OK_REC);
-check('App: confirmación en la raíz', parseAuthLink(`globalbank://?code=${CODE}`, APP), OK_CONF);
+check('App: recuperación con code', parseAuthLink(`globitifib://nueva-contrasena?code=${CODE}`, APP), OK_REC);
+check('App: barra final tolerada', parseAuthLink(`globitifib://nueva-contrasena/?code=${CODE}`, APP), OK_REC);
+check('App: confirmación en la raíz', parseAuthLink(`globitifib://?code=${CODE}`, APP), OK_CONF);
 check('Expo Go: confirmación en la raíz', parseAuthLink(`exp://192.168.1.50:8081/--/?code=${CODE}`, EXPO), OK_CONF);
 check('Con sb_flow_id válido', parseAuthLink(`${APP.recovery}?code=${CODE}&sb_flow_id=abcdef0123456789`, APP),
   { kind: 'recovery', code: CODE, flowId: 'abcdef0123456789' });
@@ -53,11 +53,11 @@ check('Con sb_flow_id válido', parseAuthLink(`${APP.recovery}?code=${CODE}&sb_f
 check('Otro esquema', parseAuthLink(`https://evil.example/nueva-contrasena?code=${CODE}`, APP), null);
 check('Otro esquema con la misma ruta', parseAuthLink(`otraapp://nueva-contrasena?code=${CODE}`, APP), null);
 check('Otro host en Expo Go', parseAuthLink(`exp://10.0.0.9:8081/--/nueva-contrasena?code=${CODE}`, EXPO), null);
-check('Otra ruta', parseAuthLink(`globalbank://inicio?code=${CODE}`, APP), null);
-check('Ruta parecida', parseAuthLink(`globalbank://nueva-contrasena-x?code=${CODE}`, APP), null);
-check('Subruta', parseAuthLink(`globalbank://nueva-contrasena/otra?code=${CODE}`, APP), null);
-check('Mayúsculas en la ruta', parseAuthLink(`globalbank://NUEVA-CONTRASENA?code=${CODE}`, APP), null);
-check('Abrir la raíz sin parámetros', parseAuthLink('globalbank://', APP), null);
+check('Otra ruta', parseAuthLink(`globitifib://inicio?code=${CODE}`, APP), null);
+check('Ruta parecida', parseAuthLink(`globitifib://nueva-contrasena-x?code=${CODE}`, APP), null);
+check('Subruta', parseAuthLink(`globitifib://nueva-contrasena/otra?code=${CODE}`, APP), null);
+check('Mayúsculas en la ruta', parseAuthLink(`globitifib://NUEVA-CONTRASENA?code=${CODE}`, APP), null);
+check('Abrir la raíz sin parámetros', parseAuthLink('globitifib://', APP), null);
 check('URL inicial de Expo Go', parseAuthLink('exp://192.168.1.50:8081', EXPO), null);
 check('Vacío / nulo', [parseAuthLink('', APP), parseAuthLink(null, APP), parseAuthLink(undefined, APP)], [null, null, null]);
 

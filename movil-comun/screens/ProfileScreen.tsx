@@ -1,5 +1,5 @@
 // =============================================================
-// NuvaBank · screens/ProfileScreen.tsx  (pestaña "/mi-perfil", Paso 6)
+// GlobitiFib · screens/ProfileScreen.tsx  (pestaña "/mi-perfil", Paso 6)
 // Datos básicos del cliente (nombre, usuario, tipo de registro), idioma,
 // enlaces a términos y accesibilidad, y "Cerrar sesión" con confirmación
 // (diálogo nativo). El nombre lo cambia solo el administrador (V2.5.0 · 25,
@@ -82,7 +82,9 @@ export default function ProfileScreen() {
             {/* V2.12.0 (32): cambio de país (lo revisa el banco) */}
             <LinkRow icon="globe" tone="green" label={t('country.open')} onPress={() => router.push('/cambiar-pais')} />
             <LinkRow icon="doc" tone="gold" label={t('entry.termsOfUse')} onPress={() => router.push('/terminos')} />
-            <LinkRow icon="access" tone="navy" label={t('entry.accessibility')} onPress={() => router.push('/accesibilidad')} last />
+            <LinkRow icon="access" tone="navy" label={t('entry.accessibility')} onPress={() => router.push('/accesibilidad')} />
+            {/* Migración 69: eliminar la cuenta (lo exigen Google Play y el App Store) */}
+            <LinkRow icon="trash" tone="red" label={t('deleteAccount.open')} onPress={() => router.push('/eliminar-cuenta')} last />
           </View>
 
           <LogoutButton />

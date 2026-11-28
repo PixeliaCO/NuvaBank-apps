@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/session/encryptedStorage.ts
+// GlobitiFib · lib/session/encryptedStorage.ts
 // Almacenamiento CIFRADO de la sesión de Supabase.
 //
 // Por qué así: expo-secure-store (Keychain en iPhone, Keystore en Android)

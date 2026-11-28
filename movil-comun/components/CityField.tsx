@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/CityField.tsx
+// GlobitiFib · components/CityField.tsx
 // Ciudad del registro (pedido del cliente, 16 nov 2026): primero se elige el
 // departamento/estado y aquí salen sus ciudades (shared/cities.js). Si la
 // ciudad no está, "Otra ciudad" abre un campo para escribirla. El valor que se

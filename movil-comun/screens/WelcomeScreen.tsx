@@ -1,10 +1,10 @@
 // =============================================================
-// NuvaBank · screens/WelcomeScreen.tsx  (ruta "/ingresar", pantalla de entrada)
+// GlobitiFib · screens/WelcomeScreen.tsx  (ruta "/ingresar", pantalla de entrada)
 // Bienvenida e inicio de sesión en una sola pantalla, con identidad PROPIA
-// de Global Bank (logo "G", paleta del proyecto, textos en locales/).
+// de GlobitiFib (logo "G", paleta del proyecto, textos en locales/).
 // Composición:
 //  - Fondo en dos bloques: arriba azul #255CB1 (logo "G" blanco y debajo
-//    "GLOBAL BANK", centrados) y abajo negro azulado #080911.
+//    "GLOBITIFIB", centrados) y abajo negro azulado #080911.
 //  - Recuadro #101222 (esquinas casi rectas, contorno #565D70) montado sobre la
 //    división: nombre de usuario (con ícono de biometría DESHABILITADO a la derecha de la
 //    línea), contraseña con "Mostrar / Ocultar", "Recuérdame" (solo el usuario,
@@ -28,12 +28,11 @@ import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import {
-  KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View, type TextInputInstance,
+  KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, View, type TextInputInstance,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { looksLikeUsername, normUsername } from '../../shared/validation.js';
-import BiometricIcon from '../components/BiometricIcon';
 import Button from '../components/Button';
 import Checkbox from '../components/Checkbox';
 import Logo from '../components/Logo';
@@ -46,6 +45,7 @@ import { useI18n } from '../lib/i18n';
 import { forgetUser, loadRememberedUser, rememberUser } from '../lib/session/rememberUser';
 import { useSession } from '../lib/session/SessionProvider';
 import { colors, entry, entryType, font, fonts, spacing, TOUCH_MIN } from '../theme';
+import SimulatorNote from '../components/SimulatorNote';
 
 // Paleta de las pantallas de acceso (elegida por el cliente; ver theme/index.ts, "entry")
 const TOP_BG = entry.topBg;          // fondo superior #255CB1
@@ -172,8 +172,6 @@ export default function WelcomeScreen() {
 
   // Errores de validation.js (en español) o propios con "@clave"
   const show = (msg?: string) => (!msg ? '' : msg.startsWith('@') ? t(msg.slice(1)) : translateMessage(msg, t));
-  const biometricLabel = Platform.OS === 'ios' ? t('entry.biometricIos') : t('entry.biometricAndroid');
-  const biometricIconLabel = Platform.OS === 'ios' ? t('entry.biometricIconIos') : t('entry.biometricIconAndroid');
 
   return (
     <View style={styles.root}>
@@ -203,9 +201,10 @@ export default function WelcomeScreen() {
             >
               <Logo size={58} showName={false} inverted />
               <Text style={styles.brandText} importantForAccessibility="no">
-                Nuva<Text style={styles.brandGold}>Bank</Text>
+                Globiti<Text style={styles.brandGold}>Fib</Text>
               </Text>
               <Text style={styles.tagline} importantForAccessibility="no">{t('entry.tagline')}</Text>
+              <View style={styles.simWrap}><SimulatorNote tone="dark" /></View>
             </View>
           </View>
 
@@ -239,15 +238,6 @@ export default function WelcomeScreen() {
                 returnKeyType="next"
                 onSubmitEditing={() => passwordRef.current?.focus()}
                 maxLength={32}
-                trailing={
-                  // Biometría: solo el ícono, DESHABILITADO (aún no se implementa)
-                  <BiometricIcon
-                    color={DARK.link}
-                    label={biometricIconLabel}
-                    title={biometricLabel}
-                    message={t('entry.comingSoon')}
-                  />
-                }
               />
               <UnderlineField
                 ref={passwordRef}
@@ -271,15 +261,8 @@ export default function WelcomeScreen() {
                 checked={remember}
                 onChange={setRemember}
               />
-              {/* Biometría: todavía NO se implementa (requiere un diseño de seguridad aprobado) */}
-              <Checkbox
-                tone="dark"
-                label={biometricLabel}
-                note={t('entry.comingSoon')}
-                checked={false}
-                onChange={() => {}}
-                disabled
-              />
+              {/* La huella / Face ID llegará en una versión nueva de la tienda (necesita un módulo nativo);
+                  no se muestra deshabilitada: las tiendas rechazan funciones "próximamente". */}
 
               <View style={styles.actions}>
                 <Button square label={t('entry.submit')} loadingLabel={t('entry.submitting')} loading={busy} onPress={submit} />
@@ -349,6 +332,7 @@ const styles = StyleSheet.create({
   brandText: { color: colors.onNavy, fontFamily: fonts.heavy, fontSize: 32, letterSpacing: -0.6, textAlign: 'center', marginTop: spacing.xs },
   brandGold: { color: colors.goldLight },
   tagline: { color: entry.info, fontFamily: fonts.regular, fontSize: 15, textAlign: 'center' },
+  simWrap: { marginTop: spacing.md, alignSelf: 'stretch' },
   // El recuadro sube OVERLAP puntos sobre el bloque azul
   cardWrap: { marginTop: -OVERLAP, maxWidth: CARD_MAX + 20, paddingHorizontal: 20 },
   card: {

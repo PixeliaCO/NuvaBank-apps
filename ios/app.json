@@ -1,17 +1,17 @@
 {
   "expo": {
-    "name": "NuvaBank",
-    "slug": "globalbank-movil-ios",
+    "name": "GlobitiFib",
+    "slug": "globitifib-ios",
     "version": "1.0.0",
     "platforms": [
       "ios"
     ],
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "globalbank",
+    "scheme": "globitifib",
     "userInterfaceStyle": "light",
     "ios": {
-      "bundleIdentifier": "com.globalbank.movil",
+      "bundleIdentifier": "com.globitifib.app",
       "supportsTablet": false,
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true
@@ -35,7 +35,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Global Bank usa la cámara para leer el código QR de un comprobante y para tomar las fotos de tu documento y tu selfie al verificar tu identidad (solo se envían al banco cuando tú lo confirmas).",
+          "cameraPermission": "GlobitiFib usa la cámara para leer el código QR de un comprobante y para tomar las fotos de tu documento y tu selfie al verificar tu identidad (solo se envían al banco cuando tú lo confirmas).",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
@@ -57,13 +57,13 @@
         }
       },
       "eas": {
-        "projectId": "6912ab7f-4faa-4549-9e23-c63c071d10bd"
+        "projectId": "9f61a65f-a96e-4b23-a429-12f0e0ded695"
       }
     },
     "owner": "alejandra18murcia",
     "runtimeVersion": "exposdk:58.0.0",
     "updates": {
-      "url": "https://u.expo.dev/6912ab7f-4faa-4549-9e23-c63c071d10bd"
+      "url": "https://u.expo.dev/9f61a65f-a96e-4b23-a429-12f0e0ded695"
     }
   }
 }

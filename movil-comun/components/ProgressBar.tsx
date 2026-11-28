@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/ProgressBar.tsx
+// GlobitiFib · components/ProgressBar.tsx
 // Barra de progreso del registro por pasos ("Paso 2 de 5").
 // =============================================================
 

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/api/rpcTimeout.js  (Paso 7 · T2)
+// GlobitiFib · lib/api/rpcTimeout.js  (Paso 7 · T2)
 // Tiempo máximo de las llamadas RPC. El fetch de React Native no tiene
 // tiempo máximo: una petición colgada dejaba la pantalla de dinero bloqueada
 // (Atrás deshabilitado mientras se envía) y la persona terminaba cerrando la

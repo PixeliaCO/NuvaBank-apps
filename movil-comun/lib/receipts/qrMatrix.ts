@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/receipts/qrMatrix.ts  (Paso 8.5)
+// GlobitiFib · lib/receipts/qrMatrix.ts  (Paso 8.5)
 // Matriz del QR con la librería "qrcode" (la misma que usa por dentro
 // react-native-qrcode-svg para dibujarlo en pantalla). Con ella el PDF lleva
 // el MISMO QR dibujado como SVG (receiptQr.js → qrSvgMarkup).

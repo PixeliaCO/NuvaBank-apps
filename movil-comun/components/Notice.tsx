@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/Notice.tsx
+// GlobitiFib · components/Notice.tsx
 // Aviso en caja de color (error, información, éxito). Los errores se
 // anuncian al lector de pantalla en cuanto aparecen.
 // =============================================================

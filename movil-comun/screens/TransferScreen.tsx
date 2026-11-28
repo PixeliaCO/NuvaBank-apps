@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/TransferScreen.tsx  (ruta "/transferir", Pasos 7 y 18)
+// GlobitiFib · screens/TransferScreen.tsx  (ruta "/transferir", Pasos 7 y 18)
 // Dos operaciones distintas, como en un banco real:
 //  A. "Entre mis cuentas": cuenta de origen y cuenta destino propias
 //     (activas). No se busca nada ni hay tope de cuentas nuevas. Desde la
@@ -37,6 +37,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 
 import AppScreen from '../components/AppScreen';
+import SimulatorNote from '../components/SimulatorNote';
 import Button from '../components/Button';
 import Checkbox from '../components/Checkbox';
 import ChoiceGroup from '../components/ChoiceGroup';
@@ -85,7 +86,7 @@ type Dest = {
 /** Qué monto escribe la persona en un envío con cambio de moneda */
 type AmountMode = 'send' | 'receive';
 
-/** A otra cuenta de Global Bank (y entre cuentas propias): el flujo de siempre. */
+/** A otra cuenta de GlobitiFib (y entre cuentas propias): el flujo de siempre. */
 function InternalTransferScreen({ onChangeType }: { onChangeType: () => void }) {
   const { t, lang } = useI18n();
   const params = useLocalSearchParams<{ desde?: string }>();
@@ -696,6 +697,7 @@ function InternalTransferScreen({ onChangeType }: { onChangeType: () => void }) 
       title={op.step === 'confirm' ? t('money.confirmTitle') : t('transfers.whoInternal')}
       onBack={op.submitting ? undefined : op.step === 'form' ? onChangeType : op.back}
     >
+      <SimulatorNote detail="transfer" />
       {body}
     </AppScreen>
   );
@@ -703,7 +705,7 @@ function InternalTransferScreen({ onChangeType }: { onChangeType: () => void }) 
 
 /**
  * V2.25.0 (45): "/transferir" empieza por el TIPO: por llave Bre-B, a otro banco o a
- * otra cuenta de Global Bank (esta última, la pantalla de siempre). Simulación: no hay
+ * otra cuenta de GlobitiFib (esta última, la pantalla de siempre). Simulación: no hay
  * conexión real con Bre-B ni con otros bancos.
  */
 export default function TransferScreen() {

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · movil-comun/tests/check-claims-rpc.mjs  (V2.7.0 · reclamos)
+// GlobitiFib · movil-comun/tests/check-claims-rpc.mjs  (V2.7.0 · reclamos)
 // Prueba de punta a punta de los RECLAMOS de las apps, SIN celular: arma los
 // argumentos EXACTOS de lib/api (lib/api/claimPayload.js) y llama a las
 // funciones REALES de supabase/schema.sql (V2.7.0) en PGlite, como el rol

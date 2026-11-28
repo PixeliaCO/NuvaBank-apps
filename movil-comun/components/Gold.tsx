@@ -1,6 +1,6 @@
 // =============================================================
-// NuvaBank · components/Gold.tsx
-// Fondos de la identidad NuvaBank, dibujados con react-native-svg:
+// GlobitiFib · components/Gold.tsx
+// Fondos de la identidad GlobitiFib, dibujados con react-native-svg:
 //  - GoldFill: degradado dorado (#EFD6A6 → #C9A26A), con arco decorativo opcional.
 //  - NavyArc: el arco tenue que adorna los encabezados azul noche.
 // Se ponen como primer hijo de una vista con overflow 'hidden'.
@@ -11,7 +11,7 @@ import { StyleSheet, View } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 export function GoldFill({ arc = true, dark = false }: { arc?: boolean; dark?: boolean }) {
-  const id = `nuvaGold${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  const id = `gfGold${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none" importantForAccessibility="no-hide-descendants">
       <Svg width="100%" height="100%" preserveAspectRatio="none">

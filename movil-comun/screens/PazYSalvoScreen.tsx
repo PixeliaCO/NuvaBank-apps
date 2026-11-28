@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/PazYSalvoScreen.tsx  (ruta "/paz-y-salvo/[id]", Paso 8.5)
+// GlobitiFib · screens/PazYSalvoScreen.tsx  (ruta "/paz-y-salvo/[id]", Paso 8.5)
 // Paz y salvo de un crédito pagado (paz_y_salvo_prestamo): titular, documento
 // enmascarado, crédito, fechas, total pagado, intereses, último comprobante y
 // código de verificación del servidor. "Guardar o compartir PDF" con

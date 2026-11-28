@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · movil-comun/tests/check-transfers-rpc.mjs  (V2.25.0 · 45)
+// GlobitiFib · movil-comun/tests/check-transfers-rpc.mjs  (V2.25.0 · 45)
 // Prueba de punta a punta de las TRANSFERENCIAS POR TIPO de las apps, SIN
 // celular: arma los argumentos EXACTOS de lib/api (moneyPayload.js:
 // transferirArgs, transferirKey) y llama a transferir / bancos_destino /
@@ -9,7 +9,7 @@
 //  2. por llave Bre-B (celular, correo, documento) válidas e inválidas, con el
 //     MISMO mensaje que shared/validation.js;
 //  3. a otro banco (banco y billetera) válidas e inválidas;
-//  4. a otra cuenta de Global Bank (flujo interno de siempre);
+//  4. a otra cuenta de GlobitiFib (flujo interno de siempre);
 //  5. duplicado (mismo id) y mismo id con otros datos; canal apagado;
 //     solo COP; límite por transferencia y límite diario (uno solo);
 //  6. comprobante con get_receipt.transfer enmascarado (pantalla, PDF y texto,
@@ -199,7 +199,7 @@ const res1 = money.parseOperationResult(r.data);
 ok(res1 && core.isReceiptCode(res1.receiptCode) && res1.duplicate === false && r.data.transfer_type === 'llave' && (await balance(ana.acc.id)) === balA0 - 120000,
   `llave celular: sale de la cuenta (${res1?.receiptCode})${r.error ? ' — ' + r.error : ''}`);
 const ext = (await db.query(`select balance from accounts where number = '0000000009'`)).rows[0];
-ok(Number(ext.balance) === 120000, 'el dinero llega a la cuenta del sistema "Salidas externas Global Bank" (0000000009)');
+ok(Number(ext.balance) === 120000, 'el dinero llega a la cuenta del sistema "Salidas externas GlobitiFib" (0000000009)');
 r = await rpc(ana.id, 'transferir', money.transferirArgs({ fromId: ana.acc.id, requestId: id1, ...op1 }));
 ok(money.parseOperationResult(r.data)?.duplicate === true && money.parseOperationResult(r.data)?.receiptCode === res1.receiptCode
   && (await balance(ana.acc.id)) === balA0 - 120000, 'reintento con el mismo id: el MISMO comprobante (duplicate), sin cobrar dos veces');
@@ -239,7 +239,7 @@ ok(missing && tEn('errors.requestIdMissing').length > 10 && (await balance(ana.a
 const noIdBank = { ...money.transferirArgs({ fromId: ana.acc.id, requestId: 'x', type: 'otro_banco', cents: C(10000), bank: 'NEQUI', accountNumber: '3105550101', holder: 'Pedro Pérez' }) };
 delete noIdBank.p_request_id;
 expectError(await rpc(ana.id, 'transferir', noIdBank), 'errors.requestIdMissing', 'a otro banco sin p_request_id');
-ok(shared.validateTransferType('cheque') === 'Elige el tipo de transferencia: por llave, a otro banco o a otra cuenta de Global Bank.'
+ok(shared.validateTransferType('cheque') === 'Elige el tipo de transferencia: por llave, a otro banco o a otra cuenta de GlobitiFib.'
   && shared.validateTransferType('llave') === '', 'shared valida el tipo con el mismo mensaje');
 
 // ---------- 3. A otro banco ----------
@@ -252,7 +252,7 @@ const resNequi = money.parseOperationResult(r.data);
 ok(resNequi && shared.validateDestAccount('+57 310 555 0101', 'Nequi') === '', `a Nequi: la cuenta es el celular (acepta +57)${r.error ? ' — ' + r.error : ''}`);
 const badBank = [
   [{ bank: 'Banco Inventado' }, () => shared.validateDestBank('Banco Inventado', codes), 'errors.destBankRequired'],
-  [{ bank: 'Global Bank' }, () => shared.validateDestBank('Global Bank', codes), 'errors.destBankIsGlobal'],
+  [{ bank: 'GlobitiFib' }, () => shared.validateDestBank('GlobitiFib', codes), 'errors.destBankIsGlobal'],
   [{ accountNumber: '' }, () => shared.validateDestAccount('', ''), 'errors.destAccountRequired'],
   [{ accountNumber: '12345' }, () => shared.validateDestAccount('12345', ''), 'errors.destAccountFormat'],
   [{ bank: 'NEQUI', accountNumber: '12345678' }, () => shared.validateDestAccount('12345678', 'Nequi'), 'errors.destWalletPhone'],
@@ -267,15 +267,15 @@ for (const [change, sh, key] of badBank) {
 }
 ok(tEn('errors.destWalletPhone', { wallet: 'Nequi' }) === 'In Nequi the account number is the mobile phone: 10 digits starting with 3.', 'el mensaje de la billetera trae su nombre (en)');
 
-// ---------- 4. A otra cuenta de Global Bank ----------
-console.log('\na otra cuenta de Global Bank (flujo interno de siempre)');
+// ---------- 4. A otra cuenta de GlobitiFib ----------
+console.log('\na otra cuenta de GlobitiFib (flujo interno de siempre)');
 await rpc(ana.id, 'add_beneficiary', { p_number: beto.acc.number, p_alias: 'Beto' });
 const balB0 = await balance(beto.acc.id);
 r = await send(ana, { type: 'interna', cents: C(25000), toNumber: beto.acc.number, holder: 'ignorado', key: 'ignorada' });
 const resInt = money.parseOperationResult(r.data);
 ok(resInt && r.data.transfer_type === 'interna' && (await balance(beto.acc.id)) === balB0 + 25000
   && money.transferirArgs({ fromId: 'a', type: 'interna', cents: 100, toNumber: '40 1234 5678', holder: 'x', requestId: 'i' }).p_holder === null,
-`interna: Beto recibe en Global Bank (los datos de otros tipos no se envían)${r.error ? ' — ' + r.error : ''}`);
+`interna: Beto recibe en GlobitiFib (los datos de otros tipos no se envían)${r.error ? ' — ' + r.error : ''}`);
 
 // ---------- 5. Reglas: canal, COP, límites ----------
 console.log('\ncanal apagado, solo COP, límite por transferencia y límite diario (uno solo)');
@@ -353,7 +353,7 @@ await db.query(`update settings set max_transfer = 5000000, daily_transfer_limit
 console.log('\ncomprobante (get_receipt.transfer, enmascarado) y movimientos');
 let rec = money.parseReceipt((await rpc(ana.id, 'get_receipt', { p_code: res1.receiptCode })).data);
 ok(rec?.transfer?.type === 'llave' && rec.transfer.keyType === 'celular' && rec.transfer.key === '••••4321' && rec.transfer.holder === 'Laura G. D.'
-  && rec.transfer.bankName === null && rec.toName === 'Salidas externas Global Bank' && rec.toNumber === null,
+  && rec.transfer.bankName === null && rec.toName === 'Salidas externas GlobitiFib' && rec.toNumber === null,
   `llave: tipo, llave ${rec?.transfer?.key} y titular ${rec?.transfer?.holder} enmascarados por el servidor`);
 for (const [tt, lg] of [[tEs, 'es'], [tEn, 'en']]) {
   for (const mode of ['screen', 'pdf', 'share']) {
@@ -378,12 +378,12 @@ ok(rec?.transfer?.type === 'otro_banco' && rec.transfer.bankName === 'Bancolombi
   'otro banco: banco por nombre, cuenta ••••8901 y el tipo en el comprobante');
 expectError(await rpc(beto.id, 'get_receipt', { p_code: resBank.receiptCode }), 'errors.receiptNotFound', 'otro cliente no ve el comprobante');
 rec = money.parseReceipt((await rpc(ana.id, 'get_receipt', { p_code: resInt.receiptCode })).data);
-ok(rec?.transfer?.type === 'interna' && rec.transfer.bankName === 'Global Bank'
+ok(rec?.transfer?.type === 'interna' && rec.transfer.bankName === 'GlobitiFib'
   && !layoutMod.receiptLayout(rec, tEn, 'en', { mode: 'screen', ownAccounts: [ana.acc] }).rows.some((y) => y.id === 'transferType')
-  && layoutMod.transferTypeLabel('interna', tEn) === 'To another NuvaBank account',
+  && layoutMod.transferTypeLabel('interna', tEn) === 'To another GlobitiFib account',
   'interna: transfer.type "interna" y el comprobante de siempre (sin filas nuevas)');
-ok(labels.partyName('Salidas externas Global Bank', null, tEn) === 'NuvaBank external transfers'
-  && labels.partyName('Salidas externas Global Bank USD', null, tEs) === 'Salidas externas NuvaBank', 'cuentas del sistema 0000000009 / 0000000019 traducidas');
+ok(labels.partyName('Salidas externas GlobitiFib', null, tEn) === 'GlobitiFib external transfers'
+  && labels.partyName('Salidas externas GlobitiFib USD', null, tEs) === 'Salidas externas GlobitiFib', 'cuentas del sistema 0000000009 / 0000000019 traducidas');
 const movs = await movements(ana.id, ana.acc.id);
 const mNequi = movs.find((m) => m.receiptCode === resNequi.receiptCode);
 const mKey = movs.find((m) => m.receiptCode === res1.receiptCode);

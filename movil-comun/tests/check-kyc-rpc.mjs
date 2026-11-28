@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · movil-comun/tests/check-kyc-rpc.mjs  (verificación de identidad, migración 51)
+// GlobitiFib · movil-comun/tests/check-kyc-rpc.mjs  (verificación de identidad, migración 51)
 // Prueba de punta a punta de la VERIFICACIÓN DE IDENTIDAD de las apps, SIN celular:
 // usa las funciones puras de lib/api/kycPayload.js (parseKyc, kycPhotoPath,
 // kycNeedsAction, isAlreadyUploaded) y llama a mi_verificacion / enviar_verificacion /

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/kyc/useKyc.ts  (verificación de identidad, migración 51)
+// GlobitiFib · lib/kyc/useKyc.ts  (verificación de identidad, migración 51)
 // Estado de la verificación del cliente, recargado cada vez que la pantalla
 // vuelve a quedar al frente (p. ej. al regresar de enviar las fotos).
 // Si el servidor aún no tiene la 51, kyc queda en null y no se muestra nada.

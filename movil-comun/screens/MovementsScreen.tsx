@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/MovementsScreen.tsx  (ruta "/movimientos", Paso 8)
+// GlobitiFib · screens/MovementsScreen.tsx  (ruta "/movimientos", Paso 8)
 // Historial de movimientos del cliente, leído del servidor con
 // my_movements(p_account, p_limit, p_offset): más recientes primero, en
 // páginas de 30 con "Cargar más".
@@ -293,8 +293,12 @@ export default function MovementsScreen() {
           ) : (
             <View style={styles.list}>
               {visible.map((m, i) => (
+                <View key={movementKey(m)}>
+                {/* Agrupados por día, como en un banco: "Hoy", "Ayer" o la fecha */}
+                {i === 0 || dayKey(visible[i - 1].createdAt) !== dayKey(m.createdAt) ? (
+                  <Text style={styles.dayHeader} accessibilityRole="header">{dayLabel(m.createdAt, lang, t)}</Text>
+                ) : null}
                 <MovementRow
-                  key={movementKey(m)}
                   m={m}
                   // V2.9.0 (29): la moneda del movimiento es la de la cuenta propia
                   currency={m.currency ?? bank.accounts.find((a) => a.number === m.accountNumber)?.currency ?? 'COP'}
@@ -307,6 +311,7 @@ export default function MovementsScreen() {
                     router.push({ pathname: '/comprobante/[code]', params: { code: m.receiptCode } });
                   }}
                 />
+                </View>
               ))}
             </View>
           )}
@@ -423,9 +428,32 @@ function MovementRow({
   );
 }
 
+/** Día local (AAAA-MM-DD) de un movimiento, para agruparlos. */
+function dayKey(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "" : `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+}
+
+/** Título del grupo: "Hoy", "Ayer" o la fecha ("viernes 28 de noviembre"). */
+function dayLabel(iso: string, lang: string, t: (k: string) => string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  const today = new Date();
+  const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+  if (dayKey(iso) === dayKey(today.toISOString())) return t("history.today");
+  if (dayKey(iso) === dayKey(yesterday.toISOString())) return t("history.yesterday");
+  return d.toLocaleDateString(lang === "en" ? "en-US" : "es-CO", {
+    weekday: "long", day: "numeric", month: "long", ...(d.getFullYear() !== today.getFullYear() ? { year: "numeric" } : {}),
+  });
+}
+
 const styles = StyleSheet.create({
   note: { fontSize: font.tiny, fontFamily: fonts.regular, color: colors.muted, marginBottom: spacing.md, lineHeight: 18 },
   newBox: { marginBottom: spacing.sm },
+  dayHeader: {
+    fontSize: 13, fontFamily: fonts.semibold, color: colors.muted, textTransform: 'uppercase', letterSpacing: 0.6,
+    paddingHorizontal: spacing.md, paddingTop: spacing.md, paddingBottom: spacing.xs, backgroundColor: colors.surface2,
+  },
   list: {
     backgroundColor: colors.surface, borderRadius: radius.lg, borderWidth: 1, borderColor: colors.border,
     marginBottom: spacing.lg, overflow: 'hidden',

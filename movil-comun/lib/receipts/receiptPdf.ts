@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/receipts/receiptPdf.ts  (Pasos 8 y 8.5)
+// GlobitiFib · lib/receipts/receiptPdf.ts  (Pasos 8 y 8.5)
 // Datos del comprobante que SALEN del celular (PDF y texto compartido).
 //
 // M-1 (revisión del Paso 8), misma regla que "Compartir como texto" (B-3 del

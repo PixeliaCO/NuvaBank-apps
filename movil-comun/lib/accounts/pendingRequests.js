@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/accounts/pendingRequests.js  (Paso 7 · T2)
+// GlobitiFib · lib/accounts/pendingRequests.js  (Paso 7 · T2)
 // Operaciones con RESULTADO EN DUDA (se cortó la red, el servidor no
 // respondió a tiempo o respondió con un error desconocido, y no se sabe si
 // alcanzó a hacerlas). Regla de banco: una operación en duda nunca se vuelve

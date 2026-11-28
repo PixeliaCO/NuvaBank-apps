@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/api/cryptoPolyfill.ts
+// GlobitiFib · lib/api/cryptoPolyfill.ts
 // React Native (Hermes) no trae el objeto global "crypto" de la web. Sin él,
 // supabase-js generaría el verificador PKCE con Math.random (NO seguro) y
 // mandaría el desafío en modo "plain". Aquí se completa con expo-crypto

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/Checkbox.tsx
+// GlobitiFib · components/Checkbox.tsx
 // Casilla nativa accesible (rol "checkbox"). Toda la fila es táctil.
 // disabled: se ve atenuada, no responde y el lector la anuncia como deshabilitada.
 // tone="dark": para fondos oscuros (texto blanco grande, nota gris claro,

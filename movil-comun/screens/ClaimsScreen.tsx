@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/ClaimsScreen.tsx  (ruta "/reclamos", V2.7.0 · 27)
+// GlobitiFib · screens/ClaimsScreen.tsx  (ruta "/reclamos", V2.7.0 · 27)
 // Mis reclamos (mis_reclamos): estado, radicado, fecha y plazo de respuesta
 // ("Te respondemos a más tardar el …", "Quedan N días hábiles"). Se llega
 // desde Perfil y desde el comprobante. Cargando, vacío, error y "jalar para

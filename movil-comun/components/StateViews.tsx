@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/StateViews.tsx  (Paso 6)
+// GlobitiFib · components/StateViews.tsx  (Paso 6)
 // Estados comunes de las pantallas internas: cargando, error (con
 // reintentar) y vacío. Se anuncian al lector de pantalla.
 // =============================================================

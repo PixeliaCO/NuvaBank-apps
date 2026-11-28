@@ -1,5 +1,5 @@
 // =============================================================
-// NuvaBank · components/AccountCard.tsx  (Paso 6; rediseño NuvaBank 21 nov 2026)
+// GlobitiFib · components/AccountCard.tsx  (Paso 6; rediseño GlobitiFib 21 nov 2026)
 // Tarjeta de una cuenta: alias, tipo, categoría, saldo, estado y número
 // enmascarado (••••1234) con botón para ver el número completo.
 //

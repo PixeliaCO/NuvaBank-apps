@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/receipts/pdfFiles.ts  (Paso 8, B-1 de la revisión)
+// GlobitiFib · lib/receipts/pdfFiles.ts  (Paso 8, B-1 de la revisión)
 // Archivos PDF de los comprobantes en el celular.
 //  - expo-print deja el PDF con un nombre al azar en el caché. Aquí se mueve
 //    a una carpeta PROPIA del caché ("gb-comprobantes") con un nombre fijo

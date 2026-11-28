@@ -35,3 +35,6 @@ movil-comun/lib/config.ts
 
 # Configuración local de Claude Code
 .claude/settings.local.json
+
+# Enlace local al backend para correr las pruebas (no se sube)
+/supabase

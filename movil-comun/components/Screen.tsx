@@ -1,5 +1,5 @@
 // =============================================================
-// NuvaBank · components/Screen.tsx
+// GlobitiFib · components/Screen.tsx
 // Contenedor de las pantallas de acceso claras (recuperar, contraseña nueva,
 // términos, accesibilidad): franja azul noche arriba con "Atrás", el logo y
 // el selector de idioma; contenido sobre fondo crema. Respeta las zonas

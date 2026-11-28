@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/api/moneyPayload.js  (Paso 7)
+// GlobitiFib · lib/api/moneyPayload.js  (Paso 7)
 // Funciones PURAS (JavaScript estándar, sin React Native ni supabase-js)
 // que arman los ARGUMENTOS de las RPC de dinero y leen sus RESPUESTAS sin
 // confiar en la forma. Las usa lib/api/index.ts (el único módulo que llama a

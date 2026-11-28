@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/StatusChip.tsx  (Paso 8.5)
+// GlobitiFib · components/StatusChip.tsx  (Paso 8.5)
 // Chip de estado (créditos y reclamos). El color solo acompaña: el estado
 // también se dice en texto. Contraste AA con las variantes oscuras del tema.
 // =============================================================

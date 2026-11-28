@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/accounts/pendingStore.ts  (Paso 7 · T2)
+// GlobitiFib · lib/accounts/pendingStore.ts  (Paso 7 · T2)
 // Almacén ÚNICO de la app para las operaciones de dinero en duda
 // (lib/accounts/pendingRequests.js), guardado CIFRADO:
 //  - cada usuario tiene su propio valor en lib/session/encryptedStorage

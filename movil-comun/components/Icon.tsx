@@ -1,6 +1,6 @@
 // =============================================================
-// NuvaBank · components/Icon.tsx
-// Íconos de trazo fino de la identidad NuvaBank, dibujados con
+// GlobitiFib · components/Icon.tsx
+// Íconos de trazo fino de la identidad GlobitiFib, dibujados con
 // react-native-svg (sin librerías de íconos de terceros). Son decorativos:
 // el texto que los acompaña es el que lee el lector de pantalla.
 // =============================================================

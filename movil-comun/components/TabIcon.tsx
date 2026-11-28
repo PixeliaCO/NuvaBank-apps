@@ -1,7 +1,7 @@
 // =============================================================
-// NuvaBank · components/TabIcon.tsx
+// GlobitiFib · components/TabIcon.tsx
 // Ícono de la barra de pestañas. La pestaña activa va dentro de una
-// "píldora" azul noche con el ícono dorado (estilo NuvaBank). Decorativo:
+// "píldora" azul noche con el ícono dorado (estilo GlobitiFib). Decorativo:
 // el nombre de la pestaña lo lee el lector de pantalla.
 // =============================================================
 

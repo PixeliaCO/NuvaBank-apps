@@ -1,5 +1,5 @@
 // =============================================================
-// NuvaBank · components/OperationError.tsx  (23 nov 2026)
+// GlobitiFib · components/OperationError.tsx  (23 nov 2026)
 // Error de una operación (transferir, retirar, consignar, tarjetas, créditos…).
 // Si el motivo es que la cuenta está EN REVISIÓN por la verificación de identidad,
 // además del aviso muestra el botón "Verificar mi identidad" (→ /verificar-identidad).

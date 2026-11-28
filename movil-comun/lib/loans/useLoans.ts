@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/loans/useLoans.ts  (Paso 8.5)
+// GlobitiFib · lib/loans/useLoans.ts  (Paso 8.5)
 // Carga de los créditos y de sus avisos para las pantallas (pestaña
 // Créditos e Inicio). Se recarga cada vez que la pantalla vuelve a verse
 // (useFocusEffect) y con "jalar para actualizar". Una secuencia descarta

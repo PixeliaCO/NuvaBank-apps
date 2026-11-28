@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/CountryChangeScreen.tsx  (ruta "/cambiar-pais", V2.12.0 · 32)
+// GlobitiFib · screens/CountryChangeScreen.tsx  (ruta "/cambiar-pais", V2.12.0 · 32)
 // Cambio de país CON cuentas, como en un banco real: el cliente pide el
 // cambio con su dirección, celular y código postal del país de destino, su
 // residencia fiscal, su rango de ingresos en la moneda de allá y, si su

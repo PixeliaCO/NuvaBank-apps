@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/LoanDetailScreen.tsx  (ruta "/credito/[id]", Paso 8.5)
+// GlobitiFib · screens/LoanDetailScreen.tsx  (ruta "/credito/[id]", Paso 8.5)
 // Detalle de un crédito propio (detalle_prestamo): condiciones (tasa mensual
 // y E.A., tasa de mora y E.A., cuota, plazo, destino, cuenta), tabla de
 // cuotas con su estado y la mora de hoy, abonos hechos y cuánto falta.

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/FilterChips.tsx  (Paso 8)
+// GlobitiFib · components/FilterChips.tsx  (Paso 8)
 // Fila de opciones de filtro ("chips") con desplazamiento horizontal.
 // Se comporta como un grupo de opciones (radio): una sola elegida, que se
 // anuncia al lector de pantalla como "Cuenta: Todas, seleccionado".

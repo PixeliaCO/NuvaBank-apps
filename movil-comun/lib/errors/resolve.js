@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/errors/resolve.js
+// GlobitiFib · lib/errors/resolve.js
 // Función PURA (JavaScript estándar, sin React Native) que busca la clave
 // de traducción de un mensaje en español. La usan lib/errors/index.ts y
 // la prueba tests/check-i18n.mjs (por eso no es TypeScript).

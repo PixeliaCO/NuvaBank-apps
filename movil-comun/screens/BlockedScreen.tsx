@@ -1,10 +1,10 @@
 // =============================================================
-// NuvaBank · screens/BlockedScreen.tsx  (usuario bloqueado, migración 52)
+// GlobitiFib · screens/BlockedScreen.tsx  (usuario bloqueado, migración 52)
 // "Modo bloqueado": reemplaza las pestañas cuando el banco bloqueó al usuario
 // (BankProvider status 'blocked'). Muestra:
 //  - que el usuario está bloqueado, el MOTIVO y la fecha;
 //  - sus solicitudes de desbloqueo (estado y respuesta del banco);
-//  - "Contactar a Global Bank" → formulario de la solicitud de desbloqueo (PQR);
+//  - "Contactar a GlobitiFib" → formulario de la solicitud de desbloqueo (PQR);
 //  - las novedades del banco y "Salir".
 // Nada más: el servidor cierra todo lo demás para un usuario bloqueado.
 // =============================================================

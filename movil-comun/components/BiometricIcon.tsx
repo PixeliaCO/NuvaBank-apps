@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/BiometricIcon.tsx
+// GlobitiFib · components/BiometricIcon.tsx
 // Ícono propio de biometría (dibujado con react-native-svg): un marco de
 // cuatro esquinas con una carita simple. Va a la derecha de la línea del
 // correo en la pantalla de entrada, en azul claro.

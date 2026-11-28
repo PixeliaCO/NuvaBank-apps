@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/StepSegments.tsx
+// GlobitiFib · components/StepSegments.tsx
 // Barra de progreso del registro en segmentos: un segmento por paso; el
 // paso actual en el azul de acción (entry.action) y los demás en gris
 // lavanda (entry.line). Para el lector de pantalla es una barra de progreso

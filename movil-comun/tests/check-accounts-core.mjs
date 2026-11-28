@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · movil-comun/tests/check-accounts-core.mjs
+// GlobitiFib · movil-comun/tests/check-accounts-core.mjs
 // Prueba (Node, sin red ni React Native) de las funciones puras de los
 // Pasos 6 y 7 (lib/accounts/core.js):
 //   node movil-comun/tests/check-accounts-core.mjs   (o "npm run test:accounts" en android/ o ios/)

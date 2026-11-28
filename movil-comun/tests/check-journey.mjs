@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · movil-comun/tests/check-journey.mjs
+// GlobitiFib · movil-comun/tests/check-journey.mjs
 // RECORRIDO COMPLETO de un cliente real, de punta a punta, con las 3
 // personalidades del registro (Personal, Negocio, Personal y negocio) y un
 // menor de edad. Usa lo MISMO que la app (formulario de registro, armado de

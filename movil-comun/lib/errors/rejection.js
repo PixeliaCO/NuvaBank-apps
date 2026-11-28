@@ -1,5 +1,5 @@
 // =============================================================
-// NuvaBank · lib/errors/rejection.js  (23 nov 2026)
+// GlobitiFib · lib/errors/rejection.js  (23 nov 2026)
 // Función PURA: ¿un error de una RPC que la app no tiene traducido es un RECHAZO
 // DEFINITIVO de la base de datos?
 //  - Trae un código SQLSTATE de PostgreSQL (5 caracteres; p. ej. P0001 = raise

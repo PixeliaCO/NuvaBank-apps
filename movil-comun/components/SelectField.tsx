@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/SelectField.tsx
+// GlobitiFib · components/SelectField.tsx
 // Selector de una lista larga (departamento / estado) en una ventana
 // nativa (Modal) con buscador. Cada opción tiene rol "button" y estado
 // "seleccionado"; el campo cerrado se comporta como un botón.

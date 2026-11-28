@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/LoanLiquidationScreen.tsx
+// GlobitiFib · screens/LoanLiquidationScreen.tsx
 // (ruta "/liquidacion/[id]", V2.21.0 · 41) "¿Cómo se calculó?"
 // La liquidación del crédito (liquidacion_prestamo) en lenguaje claro: un
 // bloque por evento (desembolso, pago de cuota, pago total, pago parcial, abono

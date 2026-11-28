@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/KycBanner.tsx  (verificación de identidad, migración 51)
+// GlobitiFib · components/KycBanner.tsx  (verificación de identidad, migración 51)
 // Aviso AMARILLO de Inicio, justo debajo del saludo, mientras el cliente no haya
 // verificado su identidad (pedido del 21 nov 2026):
 //  - pendiente o rechazada: "Verifica tu identidad" + botón para subir las fotos

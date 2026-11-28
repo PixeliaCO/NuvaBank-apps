@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/LogoutButton.tsx  (Paso 6)
+// GlobitiFib · components/LogoutButton.tsx  (Paso 6)
 // Botón "Cerrar sesión" con confirmación (diálogo nativo). Se usa en:
 //  - Inicio, arriba a la derecha (compact): siempre visible, aunque los
 //    datos estén cargando o haya error;

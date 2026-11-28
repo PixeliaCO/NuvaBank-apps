@@ -1,5 +1,5 @@
 // =============================================================
-// NuvaBank · navigation/TabsLayout.tsx  (Paso 6)
+// GlobitiFib · navigation/TabsLayout.tsx  (Paso 6)
 // Barra de pestañas inferior de la app con sesión: Inicio, Cuentas y
 // Perfil. Cada app la re-exporta desde app/(tabs)/_layout.tsx. Las rutas
 // de acceso (bienvenida, registro, recuperar, términos) siguen fuera, en
@@ -32,7 +32,7 @@ export default function TabsLayout() {
   const { t } = useI18n();
   const insets = useSafeAreaInsets();
   const bank = useBank();
-  // Migración 52: usuario BLOQUEADO → solo su bloqueo, sus solicitudes y "Contactar a NuvaBank"
+  // Migración 52: usuario BLOQUEADO → solo su bloqueo, sus solicitudes y "Contactar a GlobitiFib"
   if (bank.status === 'blocked') return <BlockedScreen />;
   return (
     <Tabs
@@ -40,7 +40,7 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: colors.text,
         tabBarInactiveTintColor: colors.muted,
-        // Barra blanca con esquinas superiores redondeadas (estilo NuvaBank)
+        // Barra blanca con esquinas superiores redondeadas (estilo GlobitiFib)
         tabBarStyle: {
           backgroundColor: colors.surface,
           borderTopWidth: 0,

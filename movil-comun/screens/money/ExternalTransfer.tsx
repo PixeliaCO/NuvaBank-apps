@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/money/ExternalTransfer.tsx  (V2.28.0 · 48)
+// GlobitiFib · screens/money/ExternalTransfer.tsx  (V2.28.0 · 48)
 // "/transferir" empieza por el TIPO (TransferTypePicker, tarjetas con emoji):
 //  - Bre-B: UNA sola casilla para la llave; la app detecta si es celular, correo,
 //    documento o alfanumérica (@usuario) con detectBrebKeyType (shared) y la muestra;
@@ -7,7 +7,7 @@
 //  - Envía a bancos: nombre de quien recibe, tipo y número de documento, banco,
 //    tipo de cuenta (no en billeteras), número de cuenta y ¿Cuánto?;
 //  - en los dos: "Recordar en favoritos" y la lista de favoritos para llenar el formulario;
-//  - A otra cuenta de Global Bank: la pantalla de siempre (TransferScreen).
+//  - A otra cuenta de GlobitiFib: la pantalla de siempre (TransferScreen).
 // 48: bancos de Colombia (COP), de EE. UU. (USD, con routing number y sin documento) e
 // internacionales (COP o USD). Desde cualquier cuenta: si su moneda y la que recibe el destino
 // son distintas, al continuar se cotiza (simular_conversion) con la tasa vigente y se confirma con
@@ -24,6 +24,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
 import AppScreen from '../../components/AppScreen';
+import SimulatorNote from '../../components/SimulatorNote';
 import Button from '../../components/Button';
 import Notice from '../../components/Notice';
 import SelectField from '../../components/SelectField';
@@ -557,6 +558,7 @@ export function ExternalTransferScreen({ type, onChangeType }: { type: 'llave' |
       title={op.step === 'confirm' ? t('money.confirmTitle') : type === 'llave' ? t('transfers.brebTitle') : t('transfers.bankTitle')}
       onBack={op.submitting ? undefined : op.step === 'form' ? onChangeType : op.back}
     >
+      <SimulatorNote detail="transfer" />
       {body}
       <Modal visible={favOpen} animationType="slide" onRequestClose={() => setFavOpen(false)} presentationStyle="pageSheet">
         <View style={styles.modal}>

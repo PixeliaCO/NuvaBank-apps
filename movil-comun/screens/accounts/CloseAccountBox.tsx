@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/accounts/CloseAccountBox.tsx  (V2.13.0 · 33, A3)
+// GlobitiFib · screens/accounts/CloseAccountBox.tsx  (V2.13.0 · 33, A3)
 // "Cerrar esta cuenta", como en un banco real:
 //  - Si tiene saldo, pasa a OTRA cuenta propia ACTIVA de la MISMA moneda (la
 //    elige el cliente); si era la principal, esa queda como principal.

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/api/authLink.js
+// GlobitiFib · lib/api/authLink.js
 // Validación PURA (JavaScript estándar, sin React Native ni red) de los
 // enlaces profundos que abren la app desde un correo de Supabase Auth.
 // La usan lib/api/index.ts y la prueba tests/check-deeplink-inactivity.mjs.

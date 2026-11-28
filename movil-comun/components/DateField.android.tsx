@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/DateField.android.tsx  (solo Android)
+// GlobitiFib · components/DateField.android.tsx  (solo Android)
 // En Android el selector de fecha es un diálogo nativo del sistema
 // (DateTimePickerAndroid.open): no ocupa espacio en la pantalla.
 // =============================================================

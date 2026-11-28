@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · movil-comun/tests/check-block-rpc.mjs  (bloqueo, novedades y PQR, migración 52)
+// GlobitiFib · movil-comun/tests/check-block-rpc.mjs  (bloqueo, novedades y PQR, migración 52)
 // Prueba de punta a punta del BLOQUEO de la app, SIN celular: funciones puras de
 // lib/api/blockPayload.js, claimPayload.js y loginLookup.js contra mi_bloqueo,
 // mis_novedades, crear_solicitud_desbloqueo, crear_pqr y login_lookup REALES (PGlite).
@@ -156,7 +156,7 @@ ok(b && !b.userBlocked && b.accounts.length === 1 && b.accounts[0].id === ana.ac
   && b.accounts[0].number === '••••' + ana.acc.number.slice(-4) && b.unreadNotices === 1 && b.contact.email === 'ana.blq@correo.co',
   'parseBlock: la cuenta bloqueada con su motivo (enmascarada) y 1 novedad');
 ok(noMissing('block.accountTitle', { number: b.accounts[0].number }) && tEs('block.accountTitle', { number: '••••1234' }) === 'Tu cuenta ••••1234 está bloqueada'
-  && tEs('block.contact') === 'Contactar a NuvaBank', 'textos del aviso: "Tu cuenta ••••1234 está bloqueada" y "Contactar a Global Bank" (es y en, sin marcadores sueltos)');
+  && tEs('block.contact') === 'Contactar a GlobitiFib', 'textos del aviso: "Tu cuenta ••••1234 está bloqueada" y "Contactar a GlobitiFib" (es y en, sin marcadores sueltos)');
 const ns = blockP.parseNotices((await rpc(ana.id, 'mis_novedades', { p_limit: 100 })).data);
 ok(ns.length === 1 && ns[0].kind === 'cuenta_bloqueada' && /Revisión de seguridad/.test(ns[0].message), 'parseNotices: la novedad del bloqueo con su motivo');
 const args = blockP.unblockArgs({ accountId: ana.acc.id, phone: ' 300 123 4567 ', email: 'ANA.blq@correo.co ', description: '  Los movimientos son míos,\n por favor desbloquéenla. ', requestId: reqId() });
@@ -191,7 +191,7 @@ ok(lkFlip.status === 'inactive' && lkFlip.flipped === true && login.flipFirstLet
 b = blockP.parseBlock((await rpc(beto.id, 'mi_bloqueo')).data);
 ok(b.userBlocked && b.userReason === 'Documento pendiente de verificación', 'modo bloqueado: ve que está bloqueado y el motivo');
 expectError(await rpc(beto.id, 'lookup_account', { p_number: '0000000001' }), 'errors.userInactive', 'lo demás sigue cerrado');
-ok(/Contactar a NuvaBank/.test(tEs('errors.userInactive')), 'el aviso de usuario inactivo ahora dice "Contactar a Global Bank"');
+ok(/Contactar a GlobitiFib/.test(tEs('errors.userInactive')), 'el aviso de usuario inactivo ahora dice "Contactar a GlobitiFib"');
 const s2 = claimP.parseClaim((await rpc(beto.id, 'crear_solicitud_desbloqueo', blockP.unblockArgs({ accountId: null, phone: '3105550102', email: 'beto.blq@correo.co',
   description: 'Ya entregué mi documento en la oficina.', requestId: reqId() }))).data);
 ok(s2 && s2.topic === 'DESBLOQUEO_USUARIO' && s2.pqrType === 'SOLICITUD', 'el usuario bloqueado radica su solicitud de desbloqueo');

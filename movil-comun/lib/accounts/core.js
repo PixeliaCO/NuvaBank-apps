@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/accounts/core.js
+// GlobitiFib · lib/accounts/core.js
 // Funciones PURAS (JavaScript estándar, sin React Native) para MOSTRAR
 // cuentas y saldos. Las usan lib/api, las pantallas y la prueba
 // tests/check-accounts-core.mjs (por eso no es TypeScript).

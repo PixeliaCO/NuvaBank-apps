@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · shared/cities.js  (ARCHIVO GENERADO: no editar a mano)
+// GlobitiFib · shared/cities.js  (ARCHIVO GENERADO: no editar a mano)
 // Ciudades de cada departamento (Colombia, 1103 municipios) y estado
 // (EE. UU., 29761 ciudades y poblaciones) para que en el registro primero se
 // elija el departamento/estado y luego la ciudad (pedido del cliente, 16 nov 2026).

@@ -1,7 +1,7 @@
 // =============================================================
-// Global Bank · screens/ScanScreen.tsx  (ruta "/escanear", Paso 8.5)
+// GlobitiFib · screens/ScanScreen.tsx  (ruta "/escanear", Paso 8.5)
 // Escáner del QR verificable de los comprobantes (expo-camera).
-//  - Solo se aceptan QR con EXACTAMENTE "globalbank://comprobante/<código>"
+//  - Solo se aceptan QR con EXACTAMENTE "globitifib://comprobante/<código>"
 //    (parseReceiptQr). Cualquier otro (una página web, un texto, otro
 //    esquema) se rechaza con un aviso y NUNCA se abre.
 //  - Con uno válido se abre /comprobante/<código>: el servidor (get_receipt)

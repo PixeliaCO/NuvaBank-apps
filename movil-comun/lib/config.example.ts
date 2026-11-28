@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/config.example.ts (plantilla, SIN valores reales)
+// GlobitiFib · lib/config.example.ts (plantilla, SIN valores reales)
 //
 // Copia este archivo como config.ts (en esta misma carpeta) y llena
 // los dos valores con los de tu proyecto Supabase:

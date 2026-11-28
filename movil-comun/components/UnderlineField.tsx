@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/UnderlineField.tsx
+// GlobitiFib · components/UnderlineField.tsx
 // Campo "subrayado" para fondos oscuros (recuadro de la pantalla de entrada):
 // arriba el texto guía en gris claro (y, en contraseñas, el enlace
 // "Mostrar / Ocultar" a la derecha); debajo una línea fina donde se escribe

@@ -1,6 +1,6 @@
 // =============================================================
-// Global Bank · screens/CardRequestScreen.tsx  (ruta "/solicitar-tarjeta", V2.29.0 · 49)
-// Solicitar la tarjeta de crédito Global Bank por pasos, como en un banco real:
+// GlobitiFib · screens/CardRequestScreen.tsx  (ruta "/solicitar-tarjeta", V2.29.0 · 49)
+// Solicitar la tarjeta de crédito GlobitiFib por pasos, como en un banco real:
 //  1. Tipo: Básica, Gold o Premium, y las CONDICIONES del tipo elegido (rango de cupo
 //     INFORMATIVO, tasas, mora, cuota de manejo, costo, cobros por retiro, corte y pago
 //     mínimo), todo de condiciones_tarjeta() (aquí no se calcula ni se codifica nada).
@@ -20,6 +20,7 @@ import { useCallback, useEffect, useRef, useState, type ComponentProps } from 'r
 import { StyleSheet, Text, View } from 'react-native';
 
 import AppScreen from '../components/AppScreen';
+import SimulatorNote from '../components/SimulatorNote';
 import Button from '../components/Button';
 import Checkbox from '../components/Checkbox';
 import ChoiceGroup from '../components/ChoiceGroup';
@@ -439,6 +440,7 @@ export default function CardRequestScreen() {
 
   return (
     <AppScreen title={op.step === 'confirm' ? t('cards.confirmTitle') : t('cards.requestTitle')} onBack={op.submitting ? undefined : goBack}>
+      <SimulatorNote detail="card" />
       {body}
     </AppScreen>
   );

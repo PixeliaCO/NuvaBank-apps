@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/block/useBlock.ts  (bloqueo y novedades, migración 52)
+// GlobitiFib · lib/block/useBlock.ts  (bloqueo y novedades, migración 52)
 // Estado del bloqueo (mi_bloqueo): usuario bloqueado, cuentas bloqueadas con su
 // motivo, solicitudes de desbloqueo y novedades sin leer. Se recarga cada vez que
 // la pantalla vuelve a quedar al frente. Sin la 52 en el servidor: null (no se

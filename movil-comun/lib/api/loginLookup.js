@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/api/loginLookup.js  (V2.5.0 · migración 25, A4)
+// GlobitiFib · lib/api/loginLookup.js  (V2.5.0 · migración 25, A4)
 // Funciones PURAS (JavaScript estándar, sin React Native) para el primer paso
 // del inicio de sesión con usuario. Las usa lib/api/index.ts (signIn) y las
 // prueba tests/check-money-rpc.mjs contra la login_lookup REAL de schema.sql.

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/register/form.ts
+// GlobitiFib · screens/register/form.ts
 // Estado del registro por pasos (V2.4.0) y validación de CADA paso con las
 // reglas de shared/validation.js (las mismas que aplica handle_new_user en el
 // servidor). Aquí no se reescribe ninguna regla: solo se llaman.

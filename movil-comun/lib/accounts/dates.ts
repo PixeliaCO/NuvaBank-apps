@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/accounts/dates.ts
+// GlobitiFib · lib/accounts/dates.ts
 // Fechas en la zona horaria del celular, indicando la zona (CLAUDE.md:
 // se guardan en UTC y se muestran en la hora local con su zona).
 // =============================================================

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/DateFieldButton.tsx
+// GlobitiFib · components/DateFieldButton.tsx
 // Parte visible (común a Android e iPhone) del campo de fecha: etiqueta,
 // botón con la fecha elegida, ayuda y error. El selector nativo lo abre
 // cada plataforma (DateField.android.tsx / DateField.ios.tsx).

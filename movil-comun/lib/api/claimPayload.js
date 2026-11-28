@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/api/claimPayload.js  (reclamos, V2.7.0 · 27_reclamos.sql)
+// GlobitiFib · lib/api/claimPayload.js  (reclamos, V2.7.0 · 27_reclamos.sql)
 // Funciones PURAS (sin React Native ni red): argumentos de crear_reclamo y
 // lectura del objeto reclamo (_claim_json) sin confiar en su forma. Las prueba
 // tests/check-claims-rpc.mjs contra el esquema real.

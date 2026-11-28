@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/LoanOperationScreen.tsx
+// GlobitiFib · screens/LoanOperationScreen.tsx
 // (ruta "/operar-credito?id=<crédito>&op=aceptar|cuota|parcial|total|abono", Paso 8.5)
 // Las operaciones de crédito que MUEVEN DINERO, cada una con su confirmación:
 //  - aceptar: acepta la oferta y recibe el desembolso en la cuenta del crédito

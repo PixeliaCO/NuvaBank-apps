@@ -1,18 +1,18 @@
 {
   "expo": {
-    "name": "NuvaBank",
-    "slug": "globalbank-movil-android",
+    "name": "GlobitiFib",
+    "slug": "globitifib-android",
     "version": "1.0.0",
     "platforms": [
       "android"
     ],
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "globalbank",
+    "scheme": "globitifib",
     "userInterfaceStyle": "light",
     "android": {
-      "package": "com.nuvabank.Maicol",
-      "versionCode": 3,
+      "package": "com.globitifib.app",
+      "versionCode": 4,
       "adaptiveIcon": {
         "backgroundColor": "#0B1A2C",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -47,7 +47,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Global Bank usa la cámara para leer el código QR de un comprobante y para tomar las fotos de tu documento y tu selfie al verificar tu identidad (solo se envían al banco cuando tú lo confirmas). / Global Bank uses the camera to read a receipt's QR code and to take the photos of your ID and your selfie when you verify your identity (they're only sent to the bank when you confirm).",
+          "cameraPermission": "GlobitiFib usa la cámara para leer el código QR de un comprobante y para tomar las fotos de tu documento y tu selfie al verificar tu identidad (solo se envían al banco cuando tú lo confirmas). / GlobitiFib uses the camera to read a receipt's QR code and to take the photos of your ID and your selfie when you verify your identity (they're only sent to the bank when you confirm).",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
@@ -65,13 +65,13 @@
         }
       },
       "eas": {
-        "projectId": "a7a2f0c3-19ab-4c0e-a91f-dd8a7495e7e7"
+        "projectId": "e1f4c57a-7832-4740-9980-3b0c40dbac9d"
       }
     },
     "owner": "alejandra18murcia",
     "runtimeVersion": "exposdk:58.0.0",
     "updates": {
-      "url": "https://u.expo.dev/a7a2f0c3-19ab-4c0e-a91f-dd8a7495e7e7"
+      "url": "https://u.expo.dev/e1f4c57a-7832-4740-9980-3b0c40dbac9d"
     }
   }
 }

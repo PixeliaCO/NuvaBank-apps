@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/api/profilePayload.js  (V2.13.0 · 33 y V2.15.0 · 35)
+// GlobitiFib · lib/api/profilePayload.js  (V2.13.0 · 33 y V2.15.0 · 35)
 // Funciones PURAS del perfil y las cuentas que usa el paso 8.4:
 //  - "Mis datos" (actualizar_mis_datos / actualizar_datos_empresa, 35): el
 //    cliente cambia su contacto y perfil financiero y el contacto de su

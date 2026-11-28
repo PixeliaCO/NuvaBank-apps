@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/MyDetailsScreen.tsx  (ruta "/mis-datos", V2.15.0 · 35)
+// GlobitiFib · screens/MyDetailsScreen.tsx  (ruta "/mis-datos", V2.15.0 · 35)
 // "Mis datos": el cliente actualiza, como en un banco real,
 //  - su contacto: dirección, ciudad, departamento o estado, código postal y
 //    celular (de su país);

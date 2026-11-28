@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/money/useMoneyOperation.ts  (Paso 7)
+// GlobitiFib · screens/money/useMoneyOperation.ts  (Paso 7)
 // Lógica común de Transferir, Consignar y Retirar (sin reglas de dinero):
 //  - pasos "form" (datos) → "confirm" (resumen) dentro de la misma pantalla;
 //  - SIN doble envío: bloqueo con useRef (aunque se toque dos veces antes de

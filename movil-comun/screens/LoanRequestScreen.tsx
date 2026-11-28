@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/LoanRequestScreen.tsx  (ruta "/solicitar-credito", Paso 8.5)
+// GlobitiFib · screens/LoanRequestScreen.tsx  (ruta "/solicitar-credito", Paso 8.5)
 // Solicitar un crédito, como en un banco real:
 //  1. Formulario: cuenta propia activa (recibe el desembolso), monto en pesos
 //     enteros (rango de settings), plazo (chips de settings.loan_terms),
@@ -50,6 +50,7 @@ import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import AppScreen from '../components/AppScreen';
+import SimulatorNote from '../components/SimulatorNote';
 import Button from '../components/Button';
 import ChoiceGroup from '../components/ChoiceGroup';
 import FilterChips from '../components/FilterChips';
@@ -595,6 +596,7 @@ export default function LoanRequestScreen() {
       title={op.step === 'confirm' ? t('loans.confirmTitle') : (refiParam ? t('loans.refiScreenTitle') : t('loans.requestTitle'))}
       onBack={op.submitting ? undefined : (op.step === 'form' && phase === 'details' && !refi ? () => setPhase('sim') : op.back)}
     >
+      <SimulatorNote detail="loan" />
       {body}
     </AppScreen>
   );

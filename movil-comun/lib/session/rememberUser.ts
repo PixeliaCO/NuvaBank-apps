@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · lib/session/rememberUser.ts
+// GlobitiFib · lib/session/rememberUser.ts
 // Casilla "Recuérdame" de la pantalla de entrada: guarda SOLO el nombre de
 // usuario (nunca la contraseña) en expo-secure-store (Keychain / Keystore,
 // solo en este dispositivo). Si se entra con la casilla desmarcada, se borra.

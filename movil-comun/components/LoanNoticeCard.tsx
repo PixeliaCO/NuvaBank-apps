@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/LoanNoticeCard.tsx  (Paso 8.5)
+// GlobitiFib · components/LoanNoticeCard.tsx  (Paso 8.5)
 // Aviso de cobro de un crédito (mis_avisos_prestamos): oferta disponible o por
 // vencer, cuota por vencer o vencida. Se muestra arriba de la pestaña
 // Créditos y como tarjeta en Inicio; tocarlo abre el detalle del crédito.

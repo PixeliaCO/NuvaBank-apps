@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · components/EntryNotice.tsx
+// GlobitiFib · components/EntryNotice.tsx
 // Aviso para las pantallas oscuras (registro): franja de color a la
 // izquierda y texto claro. Los errores se anuncian al lector de pantalla.
 // Contraste sobre #101222: texto #EDEEF6 16,9:1.

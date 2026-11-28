@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · movil-comun/tests/check-money-rpc.mjs  (Paso 7)
+// GlobitiFib · movil-comun/tests/check-money-rpc.mjs  (Paso 7)
 // Prueba de punta a punta de las operaciones de dinero de las apps, SIN
 // celular: arma los argumentos EXACTOS que envía lib/api (moneyPayload.js)
 // y llama a las funciones REALES de supabase/schema.sql en un PostgreSQL 17
@@ -278,7 +278,7 @@ ok(dep && !dep.duplicate && (await balance(laura.acc.id)) === 850000, 'consignac
 r = await rpc(laura.id, 'deposit', money.cashArgs(d1));
 ok(money.parseOperationResult(r.data)?.duplicate === true && (await balance(laura.acc.id)) === 850000, 'reintento: duplicate = true y no consigna dos veces');
 rc = money.parseReceipt((await rpc(laura.id, 'get_receipt', { p_code: dep.receiptCode })).data);
-ok(rc && rc.kind === 'consignacion' && rc.direction === 'in' && rc.fromNumber === null && rc.fromName === 'Caja Global Bank (efectivo)'
+ok(rc && rc.kind === 'consignacion' && rc.direction === 'in' && rc.fromNumber === null && rc.fromName === 'Caja GlobitiFib (efectivo)'
   && rc.description === 'Consignación simulada' && rc.toNumber === laura.acc.number,
   'comprobante: la Caja sin número y descripción por defecto (la app las traduce)');
 
@@ -382,8 +382,8 @@ const red = (await rpc(ana.id, 'redeem_withdrawal_code', { p_code: wc.code })).d
 ok(red && Number(red.amount) === 50000 && core.isReceiptCode(red.receipt_code) && await balance(ana.acc.id) === balAna0 - 50000,
   'cajero: el código correcto entrega $ 50.000 y AHÍ se descuenta, con comprobante');
 const rcW = money.parseReceipt((await rpc(ana.id, 'get_receipt', { p_code: red.receipt_code })).data);
-ok(rcW && rcW.kind === 'retiro' && rcW.toName === 'Retiros sin tarjeta Global Bank' && rcW.description === 'Retiro sin tarjeta en cajero',
-  'el comprobante es un retiro "Retiro sin tarjeta en cajero" hacia "Retiros sin tarjeta Global Bank"');
+ok(rcW && rcW.kind === 'retiro' && rcW.toName === 'Retiros sin tarjeta GlobitiFib' && rcW.description === 'Retiro sin tarjeta en cajero',
+  'el comprobante es un retiro "Retiro sin tarjeta en cajero" hacia "Retiros sin tarjeta GlobitiFib"');
 const wc2 = money.parseWithdrawalCode((await rpc(ana.id, 'create_withdrawal_code', { p_account: ana.acc.id, p_amount: 20000, p_request_id: reqId() })).data);
 // 39: un solo código vigente a la vez (settings.withdrawal_max_active = 1)
 expectError(await rpc(ana.id, 'create_withdrawal_code', { p_account: ana.acc.id, p_amount: 20000, p_request_id: reqId() }),

@@ -1,5 +1,5 @@
 // =============================================================
-// Global Bank · screens/AccessibilityScreen.tsx  (ruta "/accesibilidad")
+// GlobitiFib · screens/AccessibilityScreen.tsx  (ruta "/accesibilidad")
 // Compromiso de accesibilidad de la app (texto propio, en locales/).
 // Disponible con o sin sesión. Al principio, la sección "Idioma / Language"
 // con el selector de idioma (se movió aquí desde la pantalla de entrada).
