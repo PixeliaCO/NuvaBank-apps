@@ -32,7 +32,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { looksLikeUsername, normUsername } from '../../shared/validation.js';
+import { looksLikeUsername, normUsername, validateEmail } from '../../shared/validation.js';
 import Button from '../components/Button';
 import Checkbox from '../components/Checkbox';
 import Logo from '../components/Logo';
@@ -146,7 +146,10 @@ export default function WelcomeScreen() {
   // entra, el mensaje es siempre el mismo (no dice si el usuario existe).
   const submit = async () => {
     if (sending.current) return;
+    // Usuario o correo (30 nov 2026): con "@" se revisa como correo
+    const isEmail = username.includes('@');
     const eUser = !normUsername(username) ? '@login.usernameRequired'
+      : isEmail ? (validateEmail(username) ? '@login.emailInvalid' : '')
       : looksLikeUsername(username) ? '' : '@login.usernameInvalid';
     const ePass = password ? '' : '@login.passwordRequired';
     setErrors({ username: eUser, password: ePass });
@@ -162,6 +165,13 @@ export default function WelcomeScreen() {
       if (remember) await rememberUser(username); else await forgetUser();
       // Con la sesión abierta, Stack.Protected cambia a "inicio"
     } catch (err) {
+      // Correo sin verificar: a la pantalla del código (se reenvía uno nuevo allí)
+      if (err instanceof AppError && err.key === 'errors.emailNotConfirmed' && err.params?.email) {
+        setBusy(false);
+        sending.current = false;
+        router.push({ pathname: '/verificar-correo', params: { correo: err.params.email, reenviar: '1' } });
+        return;
+      }
       const secs = err instanceof AppError && /^errors\.loginLocked/.test(err.key) ? Number(err.params?.seconds) : NaN;
       setLockUntil(Number.isFinite(secs) && secs > 0 ? Date.now() + secs * 1000 : null);
       setFormError(err);
@@ -235,9 +245,10 @@ export default function WelcomeScreen() {
                 autoCorrect={false}
                 autoComplete="username"
                 textContentType="username"
+                keyboardType="email-address"
                 returnKeyType="next"
                 onSubmitEditing={() => passwordRef.current?.focus()}
-                maxLength={32}
+                maxLength={254}
               />
               <UnderlineField
                 ref={passwordRef}

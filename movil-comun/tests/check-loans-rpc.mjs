@@ -31,7 +31,7 @@
 //
 // Uso (Node 22.18+ o 23.6+, que leen TypeScript sin compilar):
 //   cd supabase/tests && npm install   (solo la primera vez: trae PGlite)
-//   npm run test:loans   (en android/ o ios/; necesita qrcode en su node_modules)
+//   npm run test:loans   (en movil/; necesita qrcode en su node_modules)
 // =============================================================
 
 import fs from 'node:fs';
@@ -704,7 +704,7 @@ if (QRCode) {
   const evilSvg = svg.replace('<path', '<path onload="alert(1)"');
   ok(!receiptPdfHtml(rcOut, tEs, 'es', { qrSvg: evilSvg }).includes('onload'), 'un SVG que no es del generador NO entra al PDF');
 } else {
-  ok(false, 'no se encontró la librería qrcode en el node_modules de la app (corre la prueba desde android/ o ios/)');
+  ok(false, 'no se encontró la librería qrcode en el node_modules de la app (corre la prueba desde movil/)');
 }
 // Validación del QR
 const good = `globitifib://comprobante/${tCode}`;

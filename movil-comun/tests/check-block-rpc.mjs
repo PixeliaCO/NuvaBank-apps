@@ -3,7 +3,7 @@
 // Prueba de punta a punta del BLOQUEO de la app, SIN celular: funciones puras de
 // lib/api/blockPayload.js, claimPayload.js y loginLookup.js contra mi_bloqueo,
 // mis_novedades, crear_solicitud_desbloqueo, crear_pqr y login_lookup REALES (PGlite).
-// Uso: npm run test:block (en android/ o ios/).
+// Uso: npm run test:block (en movil/).
 // =============================================================
 
 import fs from 'node:fs';

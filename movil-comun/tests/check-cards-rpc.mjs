@@ -24,7 +24,7 @@
 //     Gold (8 gratis y el 9.º con cobro), Premium (cuota de manejo en el
 //     corte, ilimitados), otra red, cobro cambiado / sin confirmar, avance +
 //     cobro sobre el disponible y cambio de tipo programado.
-// Uso: npm run test:cards (en android/ o ios/). Requiere supabase/tests con PGlite.
+// Uso: npm run test:cards (en movil/). Requiere supabase/tests con PGlite.
 // =============================================================
 
 import fs from 'node:fs';

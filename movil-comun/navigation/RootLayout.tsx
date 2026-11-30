@@ -83,6 +83,8 @@ function RootStack() {
         {/* Sin gesto de "deslizar para volver": el registro maneja su propio "Atrás" */}
         <Stack.Screen name="registro" options={{ gestureEnabled: false }} />
         <Stack.Screen name="recuperar" />
+        {/* Código de 6 dígitos para verificar el correo (después del registro) */}
+        <Stack.Screen name="verificar-correo" options={{ gestureEnabled: false }} />
       </Stack.Protected>
       {/* Con sesión: pestañas y pantallas apiladas encima */}
       <Stack.Protected guard={signedIn}>

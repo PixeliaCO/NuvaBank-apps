@@ -1,5 +1,5 @@
 {
-  "name": "globitifib-android",
+  "name": "globitifib-movil",
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
@@ -47,11 +47,17 @@
   },
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "typecheck": "tsc --noEmit",
-    "test:i18n": "node ../movil-comun/tests/check-i18n.mjs",
+    "android": "node scripts/plataforma.mjs android npx expo start --android",
+    "ios": "node scripts/plataforma.mjs ios npx expo start --ios",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.ios.json",
     "doctor": "expo-doctor",
-    "export:android": "expo export --platform android",
+    "export:android": "node scripts/plataforma.mjs android npx expo export --platform android",
+    "export:ios": "node scripts/plataforma.mjs ios npx expo export --platform ios",
+    "build:android": "node scripts/plataforma.mjs android npx eas-cli build -p android --profile production",
+    "build:android:apk": "node scripts/plataforma.mjs android npx eas-cli build -p android --profile preview",
+    "build:ios": "node scripts/plataforma.mjs ios npx eas-cli build -p ios --profile production",
+    "actualizar": "node scripts/publicar-actualizacion.mjs",
+    "test:i18n": "node ../movil-comun/tests/check-i18n.mjs",
     "test:security": "node ../movil-comun/tests/check-deeplink-inactivity.mjs",
     "test:signup": "node ../movil-comun/tests/check-signup-payload.mjs",
     "test:accounts": "node ../movil-comun/tests/check-accounts-core.mjs",

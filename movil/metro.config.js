@@ -1,5 +1,5 @@
 // =============================================================
-// GlobitiFib · metro.config.js (app de Android)
+// GlobitiFib · metro.config.js (app de clientes: Android e iPhone)
 // Metro (el empaquetador de Expo) debe ver, además de esta carpeta,
 // el código común de las apps (../movil-comun) y las reglas puras
 // (../shared):

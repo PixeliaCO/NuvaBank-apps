@@ -1,10 +1,9 @@
 # movil-comun/ — Código común de las apps de clientes (Android e iPhone)
 
-Código **React Native** que comparten [`../android/`](../android/) y
-[`../ios/`](../ios/) para no escribirlo dos veces. No es un proyecto Expo: no
-tiene `package.json` ni `node_modules`. Cada app lo importa con el alias
-`@comun/...` (tsconfig.json + metro.config.js) y resuelve las librerías desde
-su propio `node_modules`.
+Código **React Native** de la app de clientes [`../movil/`](../movil/) (una
+sola para Android e iPhone). No es un proyecto Expo: no tiene `package.json` ni
+`node_modules`. La app lo importa con el alias `@comun/...` (tsconfig.json +
+metro.config.js) y resuelve las librerías desde `movil/node_modules`.
 
 ```
 movil-comun/
@@ -38,6 +37,6 @@ movil-comun/
 └── tests/check-money-rpc.mjs         # Paso 7: transfer/deposit/withdraw/get_receipt contra schema.sql real (npm run test:money)
 ```
 
-Reglas: lo específico de una plataforma va en su carpeta (`android/`, `ios/`) o
-en archivos `.android.tsx` / `.ios.tsx`. Las reglas de validación se importan de
+Reglas: lo específico de una plataforma va en archivos `.android.tsx` / `.ios.tsx`
+(o en `movil/app.config.js` si es configuración). Las reglas de validación se importan de
 `../shared/validation.js` (no se copian aquí).

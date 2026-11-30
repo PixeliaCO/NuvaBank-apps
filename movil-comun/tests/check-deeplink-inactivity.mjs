@@ -1,7 +1,7 @@
 // =============================================================
 // GlobitiFib · movil-comun/tests/check-deeplink-inactivity.mjs
 // Prueba (Node, sin red ni React Native) de dos reglas de seguridad del Paso 5:
-//   node movil-comun/tests/check-deeplink-inactivity.mjs   (o "npm run test:security" en android/ o ios/)
+//   node movil-comun/tests/check-deeplink-inactivity.mjs   (o "npm run test:security" en movil/)
 //
 //  1. Enlaces profundos (lib/api/authLink.js, M1): solo el prefijo propio de
 //     la app + ruta nueva-contrasena (o la raíz) + ?code= de PKCE. Se

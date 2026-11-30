@@ -1,11 +1,34 @@
-# android/ — App de clientes para Android
+# movil/ — App de clientes (Android e iPhone)
 
-App de clientes de **GlobitiFib para Android**, hecha con **Expo (SDK 58) +
-React Native + expo-router** e interfaz **nativa**. La versión para iPhone va
-aparte, en [`../ios/`](../ios/). Las pantallas, la conexión con Supabase, la
-sesión, los textos (español/inglés) y los componentes son **comunes** y viven en
-[`../movil-comun/`](../movil-comun/); aquí solo hay rutas delgadas y la
-configuración propia de Android.
+La **única** app de clientes de **GlobitiFib**, para **Android y iPhone**, hecha
+con **Expo (SDK 58) + React Native + expo-router** e interfaz **nativa**. Hasta
+el 28 nov 2026 eran dos carpetas (`android/` e `ios/`) con las mismas pantallas;
+ahora es una sola. Las pantallas, la conexión con Supabase, la sesión, los textos
+(español/inglés) y los componentes viven en [`../movil-comun/`](../movil-comun/);
+aquí solo hay rutas delgadas y la configuración.
+
+## Un código, dos proyectos de Expo
+Cada sistema sigue con **su propio proyecto de Expo**, para que los celulares ya
+instalados sigan recibiendo las actualizaciones automáticas:
+
+| Sistema | Proyecto Expo | Paquete / bundle |
+|---|---|---|
+| Android | `globitifib-android` (`e1f4c57a-…`) | `com.globitifib.app` |
+| iPhone | `globitifib-ios` (`9f61a65f-…`) | `com.globitifib.app` |
+
+`app.config.js` elige el proyecto con la variable `GB_PLATFORM` (`android` o
+`ios`), que ponen los scripts de `package.json`. **No corras `eas update` ni
+`eas build` a mano**: usa los scripts, que eligen el proyecto bien.
+
+```powershell
+npm run actualizar -- "Qué cambió"   # actualización automática: Android e iPhone, production y preview
+npm run build:android                # AAB para Google Play (perfil production)
+npm run build:android:apk            # APK para instalar directo (perfil preview)
+npm run build:ios                    # app de iPhone (se compila en la nube)
+npm run export:android               # revisar que el bundle de Android arma
+npm run export:ios                   # revisar que el bundle de iPhone arma
+npm run typecheck                    # tipos de Android y de iPhone (*.android.tsx y *.ios.tsx)
+```
 
 ## Reglas (ver CLAUDE.md, sección Arquitectura)
 - Interfaz **nativa**. **Prohibido** usar WebView o empaquetar la web como app.
@@ -18,7 +41,7 @@ configuración propia de Android.
 
 ## Estructura
 ```
-android/
+movil/
 ├── app/                 # Rutas de expo-router: cada archivo solo re-exporta una pantalla de movil-comun
 │   ├── _layout.tsx      # → movil-comun/navigation/RootLayout (rutas protegidas)
 │   ├── ingresar.tsx     # Pantalla de entrada: bienvenida + inicio de sesión ("/ingresar"; "/" es la pestaña Inicio)
@@ -39,21 +62,25 @@ android/
 │   ├── comprobante/[code].tsx # Paso 7: comprobante (get_receipt) con compartir
 │   └── +not-found.tsx   # Rutas desconocidas → bienvenida
 ├── assets/images/       # Ícono y pantalla de carga con el logo "G" de GlobitiFib
-├── app.json             # Nombre "GlobitiFib", slug globitifib-android, scheme globitifib, package com.globitifib.app
+├── app.config.js        # Nombre "GlobitiFib", scheme globitifib, com.globitifib.app; proyecto de Expo según GB_PLATFORM
+├── languages/           # Textos de los permisos de iPhone (es/en)
+├── scripts/             # plataforma.mjs (pone GB_PLATFORM) y publicar-actualizacion.mjs (npm run actualizar)
+├── eas.json             # Perfiles de compilación (preview = APK, production = AAB) y canales
 ├── metro.config.js      # Incluye ../movil-comun y ../shared; alias @comun/* y @shared/*
 ├── tsconfig.json        # TypeScript estricto; alias y archivos *.android.tsx
+├── tsconfig.ios.json    # Lo mismo con archivos *.ios.tsx (npm run typecheck revisa los dos)
 └── package.json
 ```
 
 ## Requisitos
 - **Node.js 24 LTS** (recomendado; Metro pide `^22.13`, `^24.3` o `>=26`).
-- En el celular Android: la app **Expo Go** (Play Store), versión para el **SDK 58**.
+- En el celular: la app **Expo Go** (Play Store o App Store), versión para el **SDK 58**.
 - El archivo `../movil-comun/lib/config.ts` con la URL y la Publishable key
   (si no existe, cópialo de `config.example.ts` y llénalo; está fuera de git).
 
 ## Correr la app con Expo Go (terminal de VS Code en Windows)
 ```powershell
-cd C:\Users\HP\Downloads\GlobitiFib\GlobitiFib\android
+cd repos\NuvaBank-apps\movil
 npm install
 npx expo start
 ```
@@ -71,9 +98,10 @@ Si algo queda en caché: `npx expo start -c`.
 
 ## Verificaciones
 ```powershell
-npx tsc --noEmit                         # tipos (TypeScript estricto)
+npm run typecheck                        # tipos de Android y de iPhone (TypeScript estricto)
 npx expo-doctor                          # dependencias y configuración
-npx expo export --platform android       # Metro resuelve el bundle (crea dist/, ignorada en git)
+npm run export:android                   # Metro arma el bundle de Android (crea dist/, ignorada en git)
+npm run export:ios                       # lo mismo para iPhone
 npm run test:i18n                        # español/inglés completos y mensajes de error traducidos
 npm run test:security                    # enlaces profundos (PKCE) e inactividad
 npm run test:signup                      # registro de punta a punta contra schema.sql (PGlite)
@@ -113,5 +141,6 @@ Mientras no se aplique, el servidor ignora los datos nuevos (y confía en el `is
 no publiques la app sin la 10.
 
 ## Compilación y publicación (Paso 9, ver CLAUDE.md)
-- **EAS Build** para el **AAB** (`npx eas-cli@latest build -p android`) y **EAS Submit**.
-- Distribución por el canal de **prueba interna** de Google Play Console.
+- **Android:** `npm run build:android` (AAB) y **EAS Submit**; distribución por el canal de **prueba interna** de Google Play Console.
+- **iPhone:** `npm run build:ios` (se compila en la nube, no requiere Mac); TestFlight o ad hoc con cuenta Apple Developer.
+- **Actualizaciones sin reinstalar:** `npm run actualizar -- "Qué cambió"`. Solo para JavaScript; nombre, ícono, paquete, permisos o módulos nativos nuevos exigen compilar e instalar otra vez.

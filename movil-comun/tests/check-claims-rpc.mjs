@@ -14,7 +14,7 @@
 //  - mis_reclamos y detalle_reclamo (plazo en días hábiles), cancelar_reclamo
 //    solo radicado, respuesta del banco con comprobante de corrección;
 //  - los mensajes se traducen con lib/errors/table.json (es y en).
-// Uso: npm run test:claims (en android/ o ios/).
+// Uso: npm run test:claims (en movil/).
 // =============================================================
 
 import fs from 'node:fs';

@@ -50,7 +50,6 @@ import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import AppScreen from '../components/AppScreen';
-import SimulatorNote from '../components/SimulatorNote';
 import Button from '../components/Button';
 import ChoiceGroup from '../components/ChoiceGroup';
 import FilterChips from '../components/FilterChips';
@@ -596,7 +595,6 @@ export default function LoanRequestScreen() {
       title={op.step === 'confirm' ? t('loans.confirmTitle') : (refiParam ? t('loans.refiScreenTitle') : t('loans.requestTitle'))}
       onBack={op.submitting ? undefined : (op.step === 'form' && phase === 'details' && !refi ? () => setPhase('sim') : op.back)}
     >
-      <SimulatorNote detail="loan" />
       {body}
     </AppScreen>
   );

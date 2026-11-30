@@ -1,13 +1,12 @@
-# GlobitiFib · lo que NO se envía a EAS Build (compilación del APK de Android).
-# Se compila desde la raíz para incluir android/, movil-comun/ y shared/.
+# GlobitiFib · lo que NO se envía a EAS Build (compilación de la app, Android e iPhone).
+# Se compila desde la raíz para incluir movil/, movil-comun/ y shared/.
 # OJO: movil-comun/lib/config.ts SÍ se envía (la app lo necesita; solo tiene la
 # URL y la llave publicable de Supabase).
 node_modules/
 **/node_modules/
 dist/
-android/dist/
-android/.expo/
-ios/
+movil/dist/
+movil/.expo/
 web/
 legacy/
 supabase/

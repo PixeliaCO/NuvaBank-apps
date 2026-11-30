@@ -38,6 +38,6 @@ yarn-error.*
 
 
 # Carpetas nativas que genera "expo prebuild" DENTRO de este proyecto
-# (p. ej. ios/android/ o ios/ios/). No se editan a mano: se configuran en app.json.
+# (p. ej. movil/android/ o movil/ios/). No se editan a mano: se configuran en app.config.js.
 /ios
 /android

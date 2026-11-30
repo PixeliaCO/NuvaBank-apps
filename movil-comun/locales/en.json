@@ -49,8 +49,9 @@
     "forgot": "Forgot your password?",
     "noAccount": "Don't have an account?",
     "register": "Sign up",
-    "usernameRequired": "Enter your username.",
-    "usernameInvalid": "Your username has 8 to 32 letters (no accents) and numbers."
+    "usernameRequired": "Enter your username or email.",
+    "usernameInvalid": "Your username has 8 to 32 letters (no accents) and numbers. You can also sign in with your email.",
+    "emailInvalid": "Check the email you entered."
   },
   "forgot": {
     "title": "Reset your password",
@@ -1612,7 +1613,8 @@
     "serverRejected": "The bank rejected the operation and no money was moved. Check the details and try again.",
     "serverRejectedDetail": "The bank rejected the operation and no money was moved (details in Spanish): %{detail}",
     "deletionReasonLong": "The reason can have at most 300 characters.",
-    "deletionNoPending": "You have no pending deletion request."
+    "deletionNoPending": "You have no pending deletion request.",
+    "codeInvalid": "The code is invalid or has expired. Check the latest email or request a new one."
   },
   "entry": {
     "brand": "GLOBITIFIB",
@@ -1637,7 +1639,7 @@
     "moreOptions": "More options",
     "biometricIconIos": "Face ID, coming soon",
     "biometricIconAndroid": "Fingerprint or biometrics, coming soon",
-    "usernamePlaceholder": "Enter your username",
+    "usernamePlaceholder": "Username or email",
     "forgotUsername": "Forgot your username?",
     "tagline": "Your banking, simple and at hand"
   },
@@ -2843,5 +2845,21 @@
     "transfer": "Transfers are simulated: they do not reach real banks or accounts.",
     "loan": "Loans are simulated: no real money is lent.",
     "card": "Cards are simulated: they cannot be used at real stores."
+  },
+  "verifyEmail": {
+    "title": "Verify your email",
+    "subtitle": "We sent a 6-digit code to {{email}}. Enter it here to activate your account.",
+    "codeA11y": "6-digit verification code",
+    "verify": "Verify",
+    "verifying": "Verifying…",
+    "noCode": "Didn't get the code?",
+    "resend": "Resend code",
+    "resendIn": "Resend code in {{seconds}} s",
+    "resent": "We sent you a new code. Use the latest one you receive.",
+    "spamHint": "If you don't see it, check your junk or spam folder.",
+    "doneTitle": "Email verified!",
+    "doneBody": "Your account is active. Now sign in with your username and password.",
+    "goLogin": "Go to sign in",
+    "noEmail": "We don't know which email to send the code to. Sign in to get a new one."
   }
 }

@@ -14,7 +14,7 @@
 //     solo COP; límite por transferencia y límite diario (uno solo);
 //  6. comprobante con get_receipt.transfer enmascarado (pantalla, PDF y texto,
 //     es y en) y movimientos con la contraparte nueva.
-// Uso: npm run test:transfers (en android/ o ios/). Requiere supabase/tests con PGlite.
+// Uso: npm run test:transfers (en movil/). Requiere supabase/tests con PGlite.
 // =============================================================
 
 import fs from 'node:fs';

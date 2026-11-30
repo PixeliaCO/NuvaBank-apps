@@ -2,7 +2,7 @@
 // GlobitiFib · movil-comun/tests/check-accounts-core.mjs
 // Prueba (Node, sin red ni React Native) de las funciones puras de los
 // Pasos 6 y 7 (lib/accounts/core.js):
-//   node movil-comun/tests/check-accounts-core.mjs   (o "npm run test:accounts" en android/ o ios/)
+//   node movil-comun/tests/check-accounts-core.mjs   (o "npm run test:accounts" en movil/)
 //
 //  1. Saldos a centavos enteros (número JSON o texto de PostgREST).
 //  2. Suma del saldo total sin errores de coma flotante.

@@ -23,7 +23,7 @@ import { File } from 'expo-file-system';
 import * as Linking from 'expo-linking';
 import { AppState } from 'react-native';
 
-import { looksLikeUsername, normEmail, normUsername } from '../../../shared/validation.js';
+import { looksLikeUsername, normEmail, normUsername, validateEmail } from '../../../shared/validation.js';
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_URL } from '../config';
 import { currencyOf, currencyOfCountry, normalizeAlias, sortAccounts, toCents } from '../accounts/core.js';
 import { NON_DEFINITIVE_KEYS } from '../accounts/pendingRequests.js';
@@ -121,6 +121,9 @@ function authError(err: unknown, context?: 'signup'): AppError {
     over_request_rate_limit: ['errors.rateLimit', 'SERVER'],
     over_email_send_rate_limit: ['errors.rateLimit', 'SERVER'],
     email_not_confirmed: ['errors.emailNotConfirmed', 'VALIDATION'],
+    // Código de verificación del correo malo o vencido
+    otp_expired: ['errors.codeInvalid', 'VALIDATION'],
+    otp_disabled: ['errors.codeInvalid', 'VALIDATION'],
     same_password: ['errors.samePassword', 'VALIDATION'],
     email_address_invalid: ['errors.emailInvalid', 'VALIDATION'],
     validation_failed: ['errors.emailInvalid', 'VALIDATION'],
@@ -205,6 +208,47 @@ export async function signUp(input: SignUpInput): Promise<{ needsConfirmation: b
   return { needsConfirmation: !result.data?.session };
 }
 
+/**
+ * Verifica el correo con el código de 6 dígitos que llegó al registrarse.
+ * Se usa un cliente de Supabase APARTE, sin guardar nada: la verificación abre
+ * una sesión, pero la usuaria quiere que después se inicie sesión a mano, así
+ * que esa sesión se cierra enseguida y la app nunca la ve.
+ */
+export async function verifySignupCode(email: string, code: string): Promise<void> {
+  const token = String(code).replace(/\D/g, '');
+  if (token.length !== SIGNUP_CODE_LENGTH) throw new AppError('errors.codeInvalid', 'VALIDATION');
+  const temp = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
+  let result;
+  try {
+    result = await temp.auth.verifyOtp({ email: normEmail(email), token, type: 'signup' });
+  } catch (err) {
+    throw authError(err);
+  }
+  if (result.error) {
+    const e = authError(result.error);
+    // Un código malo puede llegar como 403 sin código conocido
+    throw e.key === 'errors.generic' ? new AppError('errors.codeInvalid', 'VALIDATION') : e;
+  }
+  // Cierra la sesión que abrió la verificación (también en el servidor)
+  await temp.auth.signOut().catch(() => {});
+}
+
+/** Vuelve a enviar el código de verificación del correo. */
+export async function resendSignupCode(email: string): Promise<void> {
+  let result;
+  try {
+    result = await supabase.auth.resend({ type: 'signup', email: normEmail(email) });
+  } catch (err) {
+    throw authError(err);
+  }
+  if (result.error) throw authError(result.error);
+}
+
+/** Dígitos del código de verificación del correo (GOTRUE_MAILER_OTP_LENGTH, 6 por defecto). */
+export const SIGNUP_CODE_LENGTH = 6;
+
 // =============================================================
 // Inicio y cierre de sesión
 // =============================================================
@@ -252,6 +296,12 @@ export async function checkSignupTaken(q: {
  * Paso 2: signInWithPassword con ese correo, como siempre.
  */
 export async function signIn(username: string, password: string): Promise<Session> {
+  // Con "@" es un CORREO (30 nov 2026, decisión de la usuaria: se entra con correo o
+  // con usuario): va directo a Supabase Auth, con los mismos mensajes neutros.
+  if (username.includes('@')) {
+    if (validateEmail(username) || !password) throw new AppError('errors.invalidCredentials', 'VALIDATION');
+    return signInWithEmail(normEmail(username), password);
+  }
   // Sin forma de usuario o sin contraseña: mismo mensaje, sin llamar al servidor
   if (!looksLikeUsername(username) || !password) throw new AppError('errors.invalidCredentials', 'VALIDATION');
   const args = { p_username: normUsername(username), p_password: password };
@@ -291,14 +341,23 @@ export async function signIn(username: string, password: string): Promise<Sessio
     throw new AppError('errors.generic', 'SERVER');
   }
   if (!email) throw new AppError('errors.invalidCredentials', 'VALIDATION');
+  return signInWithEmail(normEmail(email), finalPassword);
+}
 
+/** Último paso del ingreso (con usuario o con correo): Supabase Auth con el correo. */
+async function signInWithEmail(email: string, password: string): Promise<Session> {
   let result;
   try {
-    result = await supabase.auth.signInWithPassword({ email: normEmail(email), password: finalPassword });
+    result = await supabase.auth.signInWithPassword({ email, password });
   } catch (err) {
     throw authError(err);
   }
-  if (result.error || !result.data.session) throw authError(result.error);
+  if (result.error || !result.data.session) {
+    const e = authError(result.error);
+    // Correo sin verificar: se lleva el correo para abrir la pantalla del código
+    if (e.key === 'errors.emailNotConfirmed') throw new AppError(e.key, e.code, { email });
+    throw e;
+  }
   // Un inicio de sesión normal descarta cualquier recuperación pendiente
   await clearRecoveryPending();
   return result.data.session;

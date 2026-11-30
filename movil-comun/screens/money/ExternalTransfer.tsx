@@ -24,7 +24,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 
 import AppScreen from '../../components/AppScreen';
-import SimulatorNote from '../../components/SimulatorNote';
 import Button from '../../components/Button';
 import Notice from '../../components/Notice';
 import SelectField from '../../components/SelectField';
@@ -558,7 +557,6 @@ export function ExternalTransferScreen({ type, onChangeType }: { type: 'llave' |
       title={op.step === 'confirm' ? t('money.confirmTitle') : type === 'llave' ? t('transfers.brebTitle') : t('transfers.bankTitle')}
       onBack={op.submitting ? undefined : op.step === 'form' ? onChangeType : op.back}
     >
-      <SimulatorNote detail="transfer" />
       {body}
       <Modal visible={favOpen} animationType="slide" onRequestClose={() => setFavOpen(false)} presentationStyle="pageSheet">
         <View style={styles.modal}>

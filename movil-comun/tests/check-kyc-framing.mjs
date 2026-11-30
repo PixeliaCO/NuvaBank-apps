@@ -3,7 +3,7 @@
 // Prueba de lib/kyc/framing.js (guía de encuadre de la verificación de identidad):
 // documento dentro/fuera del recuadro y cara centrada o no en la silueta, con
 // fotos de tamaños reales (retrato 3:4 de la cámara trasera y frontal).
-// Correr desde android/ o ios/: node ../movil-comun/tests/check-kyc-framing.mjs
+// Correr desde movil/: node ../movil-comun/tests/check-kyc-framing.mjs
 // =============================================================
 import { checkDocument, checkFace, guideRect, toFrame } from '../lib/kyc/framing.js';
 

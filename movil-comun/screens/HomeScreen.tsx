@@ -31,7 +31,6 @@ import Logo from '../components/Logo';
 import LogoutButton from '../components/LogoutButton';
 import { ACTION_LABEL, TONE } from '../components/MoneyActions';
 import Notice from '../components/Notice';
-import SimulatorNote from '../components/SimulatorNote';
 import { EmptyState, ErrorState, LoadingState } from '../components/StateViews';
 import { canOpenMore, formatMoney, greetingName, sumBalancesByCurrency } from '../lib/accounts/core.js';
 import { accountName } from '../lib/accounts/labels';
@@ -168,7 +167,6 @@ export default function HomeScreen() {
               {primary ? ` · ${accountName(primary, t)} ••••${primary.number.slice(-4)}` : ''}
             </Text>
           </View>
-          <SimulatorNote />
 
           {/* Aviso pendiente (p. ej. "Tu contraseña se cambió") */}
           {notice ? (

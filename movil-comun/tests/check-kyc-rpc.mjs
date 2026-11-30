@@ -11,7 +11,7 @@
 //  3. en revisión (sin aviso amarillo); doble envío rechazado;
 //  4. rechazada con motivo → aviso amarillo con el motivo; reenvío en una carpeta nueva;
 //  5. aprobada: ya no sube ni envía; todos los mensajes traducidos (es y en).
-// Uso: npm run test:kyc (en android/ o ios/). Requiere supabase/tests con PGlite.
+// Uso: npm run test:kyc (en movil/). Requiere supabase/tests con PGlite.
 // =============================================================
 
 import fs from 'node:fs';

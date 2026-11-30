@@ -20,7 +20,6 @@ import { useCallback, useEffect, useRef, useState, type ComponentProps } from 'r
 import { StyleSheet, Text, View } from 'react-native';
 
 import AppScreen from '../components/AppScreen';
-import SimulatorNote from '../components/SimulatorNote';
 import Button from '../components/Button';
 import Checkbox from '../components/Checkbox';
 import ChoiceGroup from '../components/ChoiceGroup';
@@ -440,7 +439,6 @@ export default function CardRequestScreen() {
 
   return (
     <AppScreen title={op.step === 'confirm' ? t('cards.confirmTitle') : t('cards.requestTitle')} onBack={op.submitting ? undefined : goBack}>
-      <SimulatorNote detail="card" />
       {body}
     </AppScreen>
   );

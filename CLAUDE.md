@@ -17,16 +17,16 @@ GlobitiFib es una **plataforma web de simulación bancaria con dinero ficticio**
 7. **Saldo e historial** detallado de movimientos (entradas y salidas).
 8. **Comprobante** de cada operación con código único, imprimible o guardable como PDF.
 9. **Panel administrativo privado:** usuarios, cuentas, fondos, monitoreo de transacciones, bloqueo de usuarios y cuentas, límites, abrir/cerrar el banco.
-10. **Responsivo:** celular y computador. **Panel (decisión de la usuaria, 23 nov 2026):** en celular y tablet se ve IGUAL que en el portátil (`<meta name="viewport" content="width=1280">` en admin.html, terminos.html e index.html; se amplía con los dedos). `web/abrir-app.html` sigue adaptable. Los clientes usan **apps nativas hechas con Expo + React Native**, una para Android (`android/`) y otra para iOS (`ios/`) (decisión del cliente, reemplaza al plan anterior de Capacitor/APK), que usa el **mismo backend de Supabase** (Auth y las mismas funciones RPC). El panel admin queda **solo en web**.
+10. **Responsivo:** celular y computador. **Panel (decisión de la usuaria, 23 nov 2026):** en celular y tablet se ve IGUAL que en el portátil (`<meta name="viewport" content="width=1280">` en admin.html, terminos.html e index.html; se amplía con los dedos). `web/abrir-app.html` sigue adaptable. Los clientes usan una **app nativa hecha con Expo + React Native**, **una sola para Android e iPhone** en `movil/` (decisión de la usuaria, 28 nov 2026; antes eran `android/` e `ios/` con las mismas pantallas), que usa el **mismo backend de Supabase** (Auth y las mismas funciones RPC). El panel admin queda **solo en web**.
 11. **Despliegue:** publicada en Internet con un enlace (Netlify o Vercel).
 
 ## Arquitectura (no cambiar sin consultar)
 **Interfaces independientes, cada una en su carpeta, con el MISMO backend (Supabase)** (organización pedida por el cliente el 10 de noviembre de 2026):
 - **a) Panel administrativo web** (`web/`, entrada `web/admin.html`): HTML, CSS y JavaScript puro con módulos ES (`type="module"`), **sin frameworks ni build**. Se prueba con Live Server. Es la única interfaz web; **no se reconstruye ni cambia de tecnología**.
-- **b) App de clientes para Android** (`android/`) y **c) app de clientes para iPhone** (`ios/`): **Expo (SDK 58) + React Native + expo-router + TypeScript**, interfaz **nativa**, cada una en su carpeta y con su propio proyecto Expo (`package.json`, `app.json`, `node_modules`) (decisión del cliente). **Prohibido** usar WebView o empaquetar la web como app. Se construyen desde el Paso 5. Las hace el agente `movil`.
+- **b) App de clientes para Android e iPhone** (`movil/`, una sola desde el 28 nov 2026): **Expo (SDK 58) + React Native + expo-router + TypeScript**, interfaz **nativa**, un solo `package.json` y `node_modules`. **Dos proyectos de Expo** (`globitifib-android` y `globitifib-ios`), para que los celulares ya instalados sigan recibiendo las actualizaciones: `movil/app.config.js` elige el proyecto con `GB_PLATFORM` (android | ios). Publicar y compilar SOLO con los scripts: `npm run actualizar -- "…"` (los dos sistemas, canales production y preview), `npm run build:android`, `npm run build:ios`; nunca `eas update`/`eas build` a mano. **Prohibido** usar WebView o empaquetar la web como app. Se construyen desde el Paso 5. Las hace el agente `movil`.
   - **Código común de las dos apps: `movil-comun/`** (React Native, sin `package.json` propio): `lib/api` (ÚNICO módulo que habla con Supabase), `lib/config` (URL + Publishable key, fuera de git), `lib/i18n` (español/inglés), `lib/errors` (traducción de los mensajes en español del servidor y de `shared/`), `lib/session` (sesión cifrada AES-256-GCM con la llave en `expo-secure-store`, cierre por 15 min de inactividad), `navigation/`, `screens/`, `components/`, `theme/` y `locales/es.json` / `en.json` (todos los textos de la interfaz).
-  - `android/app/` e `ios/app/` (rutas de expo-router) son **rutas delgadas** que solo re-exportan pantallas de `movil-comun/`. Cada app lo importa con el alias `@comun/*` (y `@shared/*` para `shared/`), definido en su `tsconfig.json` y resuelto en su `metro.config.js` (`watchFolders` + `nodeModulesPaths` hacia su propio `node_modules`, para una sola copia de react/react-native/expo-*).
-  - Lo específico de una plataforma va en `android/` o `ios/`, o en archivos `.android.tsx` / `.ios.tsx` de `movil-comun/` (p. ej. el selector de fecha).
+  - `movil/app/` (rutas de expo-router) son **rutas delgadas** que solo re-exportan pantallas de `movil-comun/`. La app lo importa con el alias `@comun/*` (y `@shared/*` para `shared/`), definido en `movil/tsconfig.json` y resuelto en `movil/metro.config.js` (`watchFolders` + `nodeModulesPaths` hacia `movil/node_modules`, para una sola copia de react/react-native/expo-*).
+  - Lo específico de una plataforma va en archivos `.android.tsx` / `.ios.tsx` de `movil-comun/` (p. ej. el selector de fecha) o en `movil/app.config.js` (configuración). `npm run typecheck` revisa los dos (`tsconfig.json` con `.android`, `tsconfig.ios.json` con `.ios`).
   - Las reglas puras (validaciones) siguen en `shared/validation.js` y se importan tal cual.
 - Los **clientes NO usan la web**: `index.html` en la raíz solo redirige a `web/admin.html`. La antigua app web de clientes quedó en `legacy/` como referencia para el Paso 5.
 
@@ -44,7 +44,7 @@ GlobitiFib es una **plataforma web de simulación bancaria con dinero ficticio**
 - **Entradas:**
   - `index.html` (raíz) → solo redirige a `web/admin.html`.
   - `web/admin.html` → panel del administrador web (responsivo). Live Server: `http://127.0.0.1:5500/web/admin.html`.
-  - `android/` y `ios/` → apps de clientes (Expo + React Native), desde el Paso 5.
+  - `movil/` → app de clientes para Android e iPhone (Expo + React Native), desde el Paso 5.
 
 ## Estructura de carpetas
 ```
@@ -63,24 +63,22 @@ GlobitiFib/
 │       ├── ui.js             # Utilidades (pantallas, formularios, inactividad); re-exporta shared/validation.js
 │       ├── admin.js          # Arranque, sesión, inactividad y navegación del panel
 │       └── admin/            # Secciones: dashboard, users, money, transactions, receipt, settings, audit (+ dom.js, format.js)
-├── android/                  # ===== APP DE CLIENTES ANDROID ===== (Expo SDK 58 + React Native, desde el Paso 5)
+├── movil/                    # ===== APP DE CLIENTES, ANDROID E iPHONE ===== (Expo SDK 58 + React Native; una sola desde el 28 nov 2026)
 │   ├── app/                  # Rutas de expo-router (delgadas: re-exportan pantallas de movil-comun/)
 │   │                         #   _layout, ingresar (bienvenida + login, "/ingresar"), registro, recuperar, nueva-contrasena, terminos, accesibilidad, +not-found;
 │   │                         #   Paso 6: (tabs)/_layout + index (Inicio, "/"), cuentas, mi-perfil (pestañas), cuenta/[id] (detalle), abrir-cuenta.
 │   │                         #   Paso 7: transferir, consignar, retirar (sin gesto de volver) y comprobante/[code] (apiladas, con sesión; no son pestañas).
 │   │                         #   OJO: "/" es SOLO la pestaña Inicio y la bienvenida va en /ingresar; con dos pantallas en "/" o sin index en (tabs)
 │   │                         #   expo-router entra en ciclo ("Maximum update depth exceeded"). Ver comentarios de RootLayout y TabsLayout.
-│   ├── assets/images/        # Ícono, ícono adaptable y pantalla de carga con la "G"
-│   ├── app.json              # "GlobitiFib", slug globitifib-android, scheme globitifib, package com.globitifib.app
+│   ├── assets/images/        # Ícono, ícono adaptable (Android) y pantalla de carga con la "G"
+│   ├── languages/            # Textos de los permisos de iPhone (es/en)
+│   ├── app.config.js         # "GlobitiFib", scheme globitifib, com.globitifib.app; proyecto Expo globitifib-android o globitifib-ios según GB_PLATFORM
+│   ├── scripts/              # plataforma.mjs (pone GB_PLATFORM) y publicar-actualizacion.mjs (npm run actualizar)
+│   ├── eas.json              # Perfiles preview (APK) y production (AAB) con sus canales
 │   ├── metro.config.js       # watchFolders ../movil-comun y ../shared; alias @comun/* y @shared/*
-│   ├── tsconfig.json         # TS estricto; alias; moduleSuffixes .android
+│   ├── tsconfig.json         # TS estricto; alias; moduleSuffixes .android (tsconfig.ios.json: .ios)
 │   └── package.json · README.md (cómo correrla con Expo Go)
-├── ios/                      # ===== APP DE CLIENTES iPHONE ===== (Expo SDK 58 + React Native, desde el Paso 5)
-│   ├── app/                  # Mismas rutas delgadas que android/app/
-│   ├── assets/images/        # Ícono y pantalla de carga con la "G"
-│   ├── app.json              # "GlobitiFib", slug globitifib-ios, scheme globitifib, bundleIdentifier com.globitifib.app
-│   ├── metro.config.js · tsconfig.json (moduleSuffixes .ios) · package.json · README.md
-├── movil-comun/              # ===== CÓDIGO COMÚN DE LAS DOS APPS ===== (React Native, sin package.json)
+├── movil-comun/              # ===== CÓDIGO COMÚN DE LA APP ===== (React Native, sin package.json)
 │   ├── lib/receipts/         # Paso 8: receiptHtml.js (escape + HTML del PDF), receiptPdf.ts (PDF enmascarado, sin saldos), pdfFiles.ts (archivo temporal y limpieza)
 │   ├── lib/api/              # rpcTimeout.js (T2: tiempo máximo de 20 s en las RPC con abortSignal → NETWORK) · ÚNICO módulo de las apps que usa supabase-js (registro, sesión, recuperación, perfil, cuentas: listMyAccounts, getBankRules, openAccount, setAccountAlias, subscribeMyAccounts por Realtime; Paso 7: lookupAccount, transfer, deposit, withdraw, getReceipt); signupData.ts arma los metadatos del registro y moneyPayload.js los argumentos/respuestas de las RPC de dinero (funciones puras)
 │   ├── lib/accounts/         # pendingRequests.js (operaciones en duda: anotadas ANTES de enviar, olvidadas solo con respuesta definitiva; T2) + pendingStore.ts (el almacén de la app, cifrado con encryptedStorage, por usuario) · core.js (puro: centavos, saldo total, formato "$ 1.250.000", ••••1234, alias ≤ 40; Paso 7: monto escrito → centavos, número destino, descripción ≤ 160, operationKey/requestIdFor para p_request_id), labels.ts (también tipos y textos del servidor en el comprobante), dates.ts (fecha local con zona)
@@ -264,7 +262,9 @@ Solo estas tienen `grant execute` al rol `authenticated`; el resto (las que empi
 - **Terminología:** nunca usar la palabra "estudiante" en la interfaz ni en el código; usar "cliente" o "usuario". El rol en la base de datos se llama `client`.
 
 ### Avisos de simulación
-**Decisión de la usuaria (28 nov 2026, reemplaza la anterior):** la app dice que es un SIMULADOR en las partes principales, para que Google Play y el App Store no la rechacen: componente `components/SimulatorNote.tsx` (textos `simulator.*`) en Bienvenida, primer paso del Registro, Inicio (debajo del saldo), Transferir (propias, llave y otros bancos), Solicitar crédito y Solicitar tarjeta; en la web, la etiqueta de la portada de `inicio.html` y el pie. Nunca se usa la palabra "educativa". Además siguen:
+**Decisión de la usuaria (30 nov 2026, reemplaza la del 28 nov):** el aviso `SimulatorNote` va SOLO en la pantalla de inicio de sesión (`WelcomeScreen`); se quitó de Registro, Inicio, Transferir (y otros bancos), Solicitar crédito y Solicitar tarjeta. El aviso del comprobante sigue. **Inicio de sesión (30 nov 2026):** con usuario O con correo (`api.signIn`: con "@" va directo a `signInWithPassword`, sin `login_lookup`, así que el límite de 5 fallos por usuario no aplica al correo; quedan los límites de Supabase Auth). Correo sin verificar → `/verificar-correo` (código de 6 dígitos).
+
+**Decisión anterior (28 nov 2026):** la app dice que es un SIMULADOR en las partes principales, para que Google Play y el App Store no la rechacen: componente `components/SimulatorNote.tsx` (textos `simulator.*`) en Bienvenida, primer paso del Registro, Inicio (debajo del saldo), Transferir (propias, llave y otros bancos), Solicitar crédito y Solicitar tarjeta; en la web, la etiqueta de la portada de `inicio.html` y el pie. Nunca se usa la palabra "educativa". Además siguen:
 1. **Cada comprobante:** "Comprobante de simulación · Sin validez financiera".
 2. **Página de términos** (solo en el texto de las cláusulas).
 - App (decisión de la usuaria, 22 nov 2026): sin aviso de simulación en Inicio ni en Transferir (Bre-B / otros bancos). **24 nov 2026:** se quitó de app, PDF y panel web el aviso "GlobitiFib es una plataforma de simulación. Los saldos no representan dinero real."; no volver a ponerlo.
@@ -370,7 +370,7 @@ Observaciones de la revisión de seguridad-qa del Paso 1, para aplicar en el pas
   - **N2 · letras parecidas:** un nombre puede mezclar letras latinas con griegas o cirílicas parecidas ("Lаura" con "а" cirílica). Aceptado (bajo).
   - **R1 · espacios raros en el documento:** un documento escrito con espacio de no separación (NBSP) puede pasar la validación de la web y ser rechazado por el servidor con un mensaje genérico. Solo afecta la experiencia, no la seguridad. Aceptado (bajo).
 - **Paso 9:** inicializar el repositorio git en la carpeta raíz `GlobitiFib/` (el nombre de la carpeta ya quedó alineado con la estructura de este documento).
-- **Paso 9 · apps de clientes (plataformas):** una app Expo en `android/` y otra en `ios/` (interfaz nativa en ambas, lógica común en `shared/`); compilación con **EAS Build** (iOS se compila en la nube, no requiere Mac); en desarrollo se prueba con **Expo Go** en Android e iPhone.
+- **Paso 9 · apps de clientes (plataformas):** una sola app Expo en `movil/` para Android e iPhone (interfaz nativa, lógica común en `movil-comun/` y `shared/`; un proyecto de Expo por sistema); compilación con **EAS Build** (iOS se compila en la nube, no requiere Mac); en desarrollo se prueba con **Expo Go** en Android e iPhone.
   - **Android:** Google Play Console (USD 25, pago único). Distribución por el canal de **prueba interna** (hasta 100 testers por correo). Generar **AAB** con EAS Build y enviarlo con **EAS Submit**. Llenar la declaración de funciones financieras indicando que es una **simulación sin dinero real**.
   - **Publicación abierta en producción:** solo después de revisar las políticas vigentes de suplantación y servicios financieros. El nombre anterior ("Global Bank") coincidía con un banco real; por eso se cambió a GlobitiFib (28 nov 2026).
   - **iOS:** distribución **ad hoc** (hasta 100 dispositivos) o **TestFlight**, con cuenta **Apple Developer** (USD 99/año).

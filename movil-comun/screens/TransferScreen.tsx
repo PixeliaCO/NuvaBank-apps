@@ -37,7 +37,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, StyleSheet, View } from 'react-native';
 
 import AppScreen from '../components/AppScreen';
-import SimulatorNote from '../components/SimulatorNote';
 import Button from '../components/Button';
 import Checkbox from '../components/Checkbox';
 import ChoiceGroup from '../components/ChoiceGroup';
@@ -697,7 +696,6 @@ function InternalTransferScreen({ onChangeType }: { onChangeType: () => void }) 
       title={op.step === 'confirm' ? t('money.confirmTitle') : t('transfers.whoInternal')}
       onBack={op.submitting ? undefined : op.step === 'form' ? onChangeType : op.back}
     >
-      <SimulatorNote detail="transfer" />
       {body}
     </AppScreen>
   );

@@ -19,7 +19,7 @@
 //
 // Uso (Node 22.18+ o 23.6+, que leen TypeScript sin compilar):
 //   cd supabase/tests && npm install   (solo la primera vez: trae PGlite)
-//   node ../../movil-comun/tests/check-history.mjs   (o "npm run test:history" en android/ o ios/)
+//   node ../../movil-comun/tests/check-history.mjs   (o "npm run test:history" en movil/)
 // =============================================================
 
 import fs from 'node:fs';

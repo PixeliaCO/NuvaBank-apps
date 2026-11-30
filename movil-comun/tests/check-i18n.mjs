@@ -1,7 +1,7 @@
 // =============================================================
 // GlobitiFib · movil-comun/tests/check-i18n.mjs
 // Prueba de traducciones de las apps (Node, sin dependencias):
-//   node movil-comun/tests/check-i18n.mjs     (o "npm run test:i18n" en android/ o ios/)
+//   node movil-comun/tests/check-i18n.mjs     (o "npm run test:i18n" en movil/)
 //
 // Verifica que:
 //  1. locales/es.json y locales/en.json tienen exactamente las mismas claves
@@ -124,7 +124,9 @@ const ADMIN_ONLY_FNS = ['aprobar_prestamo', 'aprobar_prestamo_usd', 'rechazar_pr
   // 62: enlace del botón de los correos (solo panel o SQL Editor)
   'set_correo_enlace_app',
   // 65: regla de roles en profiles (solo la ve un administrador o una función con error)
-  '_guard_roles'];
+  '_guard_roles',
+  // 70: envío de correos desde Supabase (solo SQL Editor y pg_cron)
+  'configurar_envio_correos', '_enviar_correos_disparar'];
 // Mensajes SOLO del panel o del SQL Editor aunque aparezcan en el texto de una
 // función de cliente o en un bloque "do $$" de una migración (que corre una vez
 // en el SQL Editor y nunca lo ve un cliente). Se excluyen por texto exacto:

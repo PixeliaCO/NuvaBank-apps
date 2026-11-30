@@ -51,7 +51,6 @@ import {
   COUNTRY_DEPENDENT, EMPTY_FORM, isMinor, sectionsOf, stepsFor, stepTextKey, toSignUpInput, validateStep,
   type FieldErrors, type RegisterForm, type StepId,
 } from './register/form';
-import SimulatorNote from '../components/SimulatorNote';
 
 // Ancho máximo del contenido en pantallas grandes (igual que la entrada)
 const MAX_WIDTH = 480;
@@ -85,7 +84,6 @@ export default function RegisterScreen() {
   const [submitError, setSubmitError] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState(false);   // revisando datos en uso (38)
-  const [needsConfirmation, setNeedsConfirmation] = useState(false);
   const sending = useRef(false);
 
   const steps = useMemo(() => stepsFor(form), [form]);
@@ -238,7 +236,11 @@ export default function RegisterScreen() {
     setSubmitError(null);
     try {
       const { needsConfirmation: confirm } = await api.signUp(toSignUpInput(form));
-      if (confirm) setNeedsConfirmation(true);
+      if (confirm) {
+        // Correo por verificar: pantalla de las 6 casillas con el código
+        router.replace({ pathname: '/verificar-correo', params: { correo: form.email.trim().toLowerCase() } });
+        return;
+      }
       // Si Supabase ya abrió la sesión, las rutas protegidas llevan a "inicio"
     } catch (e) {
       setSubmitError(e);
@@ -246,20 +248,6 @@ export default function RegisterScreen() {
       sending.current = false;
     }
   };
-
-  // ---------- Correo de confirmación (si algún día se activa "Confirm email") ----------
-  if (needsConfirmation) {
-    return (
-      <View style={[styles.root, { paddingTop: insets.top + spacing.xl }]}>
-        <StatusBar style="light" />
-        <View style={styles.inner}>
-          <Text style={styles.subtitle} accessibilityRole="header">{t('register.done.confirmTitle')}</Text>
-          <EntryNotice text={t('register.done.confirmBody')} />
-          <Button square label={t('register.done.goLogin')} onPress={() => router.replace('/ingresar')} />
-        </View>
-      </View>
-    );
-  }
 
   const isLast = index === steps.length - 1;
   const placeholder = t('register.selectPlaceholder');
@@ -282,7 +270,6 @@ export default function RegisterScreen() {
         </View>
         <View style={[styles.inner, styles.progress]}>
           <StepSegments current={index + 1} total={steps.length} />
-          {index === 0 ? <SimulatorNote tone="dark" /> : null}
           <Text style={styles.stepOf} importantForAccessibility="no">
             {t('register.stepOf', { current: index + 1, total: steps.length })}
           </Text>

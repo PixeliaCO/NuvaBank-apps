@@ -7,14 +7,12 @@ node_modules/
 # El archivo de ejemplo (sin valores reales) sí se sube al repositorio
 !.env.example
 
-# Builds y empaquetado (las carpetas android/ e ios/ SÍ se suben: son las apps)
+# Builds y empaquetado (la carpeta movil/ SÍ se sube: es la app)
 dist/
 build/
 www/
-android/build/
-android/.expo/
-ios/build/
-ios/.expo/
+movil/build/
+movil/.expo/
 
 # Logs
 *.log

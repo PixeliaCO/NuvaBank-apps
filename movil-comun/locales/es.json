@@ -49,8 +49,9 @@
     "forgot": "¿Olvidaste tu contraseña?",
     "noAccount": "¿No tienes una cuenta?",
     "register": "Regístrate",
-    "usernameRequired": "Escribe tu nombre de usuario.",
-    "usernameInvalid": "Tu nombre de usuario tiene de 8 a 32 letras sin tildes y números."
+    "usernameRequired": "Escribe tu usuario o tu correo.",
+    "usernameInvalid": "Tu nombre de usuario tiene de 8 a 32 letras sin tildes y números. También puedes entrar con tu correo.",
+    "emailInvalid": "Revisa el correo escrito."
   },
   "forgot": {
     "title": "Recupera tu contraseña",
@@ -1612,7 +1613,8 @@
     "serverRejected": "El banco rechazó la operación y no se movió dinero. Revisa los datos e inténtalo de nuevo.",
     "serverRejectedDetail": "El banco rechazó la operación y no se movió dinero: %{detail}",
     "deletionReasonLong": "El motivo puede tener máximo 300 caracteres.",
-    "deletionNoPending": "No tienes una solicitud de eliminación pendiente."
+    "deletionNoPending": "No tienes una solicitud de eliminación pendiente.",
+    "codeInvalid": "El código no es válido o ya venció. Revisa el último correo o pide uno nuevo."
   },
   "entry": {
     "brand": "GLOBITIFIB",
@@ -1637,7 +1639,7 @@
     "moreOptions": "Más opciones",
     "biometricIconIos": "Face ID, próximamente",
     "biometricIconAndroid": "Huella o biometría, próximamente",
-    "usernamePlaceholder": "Escribe tu nombre de usuario",
+    "usernamePlaceholder": "Usuario o correo electrónico",
     "forgotUsername": "¿Olvidaste tu usuario?",
     "tagline": "Tu banca, simple y a la mano"
   },
@@ -2843,5 +2845,21 @@
     "transfer": "Las transferencias son simuladas: no llegan a bancos ni a cuentas reales.",
     "loan": "Los créditos son simulados: no se presta dinero real.",
     "card": "Las tarjetas son simuladas: no sirven para pagar en comercios reales."
+  },
+  "verifyEmail": {
+    "title": "Verifica tu correo",
+    "subtitle": "Te enviamos un código de 6 dígitos a {{email}}. Escríbelo aquí para activar tu cuenta.",
+    "codeA11y": "Código de verificación de 6 dígitos",
+    "verify": "Verificar",
+    "verifying": "Verificando…",
+    "noCode": "¿No te llegó el código?",
+    "resend": "Reenviar código",
+    "resendIn": "Reenviar código en {{seconds}} s",
+    "resent": "Te enviamos un código nuevo. Usa el último que recibas.",
+    "spamHint": "Si no lo ves, revisa la carpeta de correo no deseado o spam.",
+    "doneTitle": "¡Correo verificado!",
+    "doneBody": "Tu cuenta está activa. Ahora inicia sesión con tu usuario y contraseña.",
+    "goLogin": "Ir a iniciar sesión",
+    "noEmail": "No sabemos a qué correo enviar el código. Inicia sesión para recibir uno nuevo."
   }
 }

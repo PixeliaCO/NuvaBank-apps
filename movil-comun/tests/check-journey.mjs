@@ -7,7 +7,7 @@
 // supabase/schema.sql real (PGlite, con el rol authenticated y la sesión de
 // cada persona; el admin hace lo del panel). Cada paso que falla se anota con
 // el mensaje del servidor y el recorrido sigue.
-// Uso (desde android/ o ios/):  node ../movil-comun/tests/check-journey.mjs
+// Uso (desde movil/):  node ../movil-comun/tests/check-journey.mjs
 // =============================================================
 
 import * as h from '../../web/tests/harness.mjs';

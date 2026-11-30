@@ -9,7 +9,7 @@
 
 import * as SecureStore from 'expo-secure-store';
 
-import { looksLikeUsername, normUsername } from '../../../shared/validation.js';
+import { looksLikeUsername, normEmail, normUsername, validateEmail } from '../../../shared/validation.js';
 
 const KEY = 'gb_remember_username';
 // Clave de versiones anteriores (guardaba el correo): ya no se usa
@@ -24,7 +24,8 @@ export async function loadRememberedUser(): Promise<string | null> {
   SecureStore.deleteItemAsync(LEGACY_EMAIL_KEY, OPTS).catch(() => {});
   try {
     const v = await SecureStore.getItemAsync(KEY, OPTS);
-    return v && looksLikeUsername(v) ? v : null;
+    // Desde el 30 nov 2026 también se entra con correo: se recuerda lo que se escribió
+    return v && (looksLikeUsername(v) || !validateEmail(v)) ? v : null;
   } catch {
     return null;
   }
@@ -33,7 +34,8 @@ export async function loadRememberedUser(): Promise<string | null> {
 /** Recuerda el usuario. Si falla, no impide el ingreso. */
 export async function rememberUser(username: string): Promise<void> {
   try {
-    await SecureStore.setItemAsync(KEY, normUsername(username), OPTS);
+    const value = username.includes('@') ? normEmail(username) : normUsername(username);
+    await SecureStore.setItemAsync(KEY, value, OPTS);
   } catch { /* se ignora: solo es una comodidad */ }
 }
 
