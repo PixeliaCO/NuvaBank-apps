@@ -137,6 +137,13 @@ function authError(err: unknown, context?: 'signup'): AppError {
   if (/invalid login credentials/i.test(msg)) return new AppError('errors.invalidCredentials', 'VALIDATION');
   if (/already registered|already exists/i.test(msg)) return new AppError('errors.emailExistsNeutral', 'VALIDATION');
   if (status === 429 || /rate limit/i.test(msg)) return new AppError('errors.rateLimit', 'SERVER');
+  // supabase-js convierte CUALQUIER respuesta 5xx en AuthRetryableFetchError (el mismo
+  // error que un corte de red). Si hubo respuesta (status >= 500), el internet funciona:
+  // falló el servidor (p. ej. el SMTP o la plantilla al enviar la recuperación).
+  if (typeof status === 'number' && status >= 500) {
+    if (/sending|email|smtp|mail/i.test(msg)) return new AppError('errors.emailSend', 'SERVER');
+    return new AppError('errors.serverDown', 'SERVER');
+  }
   if (e.name === 'AuthRetryableFetchError' || status === 0
       || /network request failed|failed to fetch|networkerror|load failed|timeout/i.test(msg)) {
     return new AppError('errors.network', 'NETWORK');

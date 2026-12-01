@@ -1093,6 +1093,8 @@
   "errors": {
     "generic": "Ocurrió un error. Intenta de nuevo.",
     "network": "Sin conexión o el servidor no respondió. Revisa tu internet e intenta de nuevo.",
+    "emailSend": "No pudimos enviar el correo en este momento. Intenta de nuevo más tarde.",
+    "serverDown": "El servidor no respondió. Intenta de nuevo en unos minutos.",
     "internal": "No pudimos completar la operación. Intenta de nuevo o comunícate con el banco.",
     "signupNeutral": "No pudimos crear tu cuenta: tu nombre de usuario, correo, celular, documento o empresa ya está en uso. Revisa esos datos o inicia sesión.",
     "emailExistsNeutral": "Ese correo electrónico ya está en uso. Si es tuyo, inicia sesión o recupera tu contraseña.",

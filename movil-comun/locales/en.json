@@ -1093,6 +1093,8 @@
   "errors": {
     "generic": "Something went wrong. Please try again.",
     "network": "No connection or the server did not respond. Check your internet and try again.",
+    "emailSend": "We could not send the email right now. Please try again later.",
+    "serverDown": "The server did not respond. Please try again in a few minutes.",
     "internal": "We couldn't complete the operation. Try again or contact the bank.",
     "signupNeutral": "We couldn't create your account: your username, email, phone, ID document or company is already in use. Check those details or log in.",
     "emailExistsNeutral": "That email address is already in use. If it is yours, log in or reset your password.",
