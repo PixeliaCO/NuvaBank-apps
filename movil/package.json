@@ -55,7 +55,7 @@
     "export:ios": "node scripts/plataforma.mjs ios npx expo export --platform ios",
     "build:android": "node scripts/plataforma.mjs android npx eas-cli build -p android --profile production",
     "build:android:apk": "node scripts/plataforma.mjs android npx eas-cli build -p android --profile preview",
-    "build:ios": "node scripts/plataforma.mjs ios npx eas-cli build -p ios --profile production",
+    "build:ios":"node scripts/plataforma.mjs ios npx eas-cli build -p ios --profile production",
     "actualizar": "node scripts/publicar-actualizacion.mjs",
     "test:i18n": "node ../movil-comun/tests/check-i18n.mjs",
     "test:security": "node ../movil-comun/tests/check-deeplink-inactivity.mjs",
