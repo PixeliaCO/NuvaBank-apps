@@ -50,7 +50,7 @@ module.exports = () => {
     userInterfaceStyle: 'light',
     ...(target !== "ios" ? { android: {
       package: 'com.globitifib.app',
-      versionCode: 4,
+      versionCode: 5,
       adaptiveIcon: {
         backgroundColor: '#0B1A2C',
         foregroundImage: './assets/images/android-icon-foreground.png',
