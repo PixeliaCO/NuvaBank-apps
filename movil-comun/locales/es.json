@@ -67,7 +67,8 @@
     "usernameSubmit": "Enviar mi usuario",
     "usernameSent": "Si el correo está registrado, te enviaremos tu nombre de usuario.",
     "switchToUsername": "¿Olvidaste tu usuario?",
-    "switchToPassword": "¿Olvidaste tu contraseña?"
+    "switchToPassword": "¿Olvidaste tu contraseña?",
+    "noAccess": "¿Ya no tienes acceso a tu correo?"
   },
   "newPassword": {
     "title": "Crea una contraseña nueva",
@@ -931,7 +932,7 @@
             "h": "Responsable del tratamiento"
           },
           {
-            "p": "Responsable: [NOMBRE DEL RESPONSABLE]. Correo de contacto: [CORREO DE CONTACTO]."
+            "p": "Responsable: Maicol Stiven Cardoso. Correo de contacto: cardosorodriguezmaicolstiven@gmail.com."
           },
           {
             "h": "Datos que guardamos y para qué los usamos"
@@ -1054,7 +1055,7 @@
             "h": "Tus derechos"
           },
           {
-            "p": "Como titular de los datos puedes **conocer, actualizar, rectificar y suprimir** tus datos, y **revocar** la autorización que diste. También puedes **solicitar prueba de la autorización** que otorgaste, salvo cuando la ley exima de ese deber (Ley 1581 de 2012, art. 8 b). Para ejercer estos derechos escribe a [CORREO DE CONTACTO]."
+            "p": "Como titular de los datos puedes **conocer, actualizar, rectificar y suprimir** tus datos, y **revocar** la autorización que diste. También puedes **solicitar prueba de la autorización** que otorgaste, salvo cuando la ley exima de ese deber (Ley 1581 de 2012, art. 8 b). Para ejercer estos derechos escribe a cardosorodriguezmaicolstiven@gmail.com."
           },
           {
             "h": "Cómo respondemos tus solicitudes"
@@ -1616,7 +1617,12 @@
     "serverRejectedDetail": "El banco rechazó la operación y no se movió dinero: %{detail}",
     "deletionReasonLong": "El motivo puede tener máximo 300 caracteres.",
     "deletionNoPending": "No tienes una solicitud de eliminación pendiente.",
-    "codeInvalid": "El código no es válido o ya venció. Revisa el último correo o pide uno nuevo."
+    "codeInvalid": "El código no es válido o ya venció. Revisa el último correo o pide uno nuevo.",
+    "accessDocInvalid": "Revisa el tipo y el número de documento.",
+    "accessPhoneInvalid": "Revisa el número de celular.",
+    "accessMessageLength": "Cuéntanos qué pasó (de 10 a 1000 caracteres).",
+    "accessBusy": "Hay muchas solicitudes en este momento. Inténtalo de nuevo más tarde.",
+    "accessAlreadySent": "Ya recibimos tu solicitud. El banco te contactará; no hace falta enviarla otra vez."
   },
   "entry": {
     "brand": "GLOBITIFIB",
@@ -1652,7 +1658,7 @@
     "readers": "Etiquetas y roles para los lectores de pantalla (TalkBack en Android y VoiceOver en iPhone), con los avisos y errores anunciados en voz alta.",
     "contrast": "Colores con buen contraste entre el texto y el fondo, y textos que respetan el tamaño de letra que elijas en tu celular.",
     "language": "La app está en español y en inglés; puedes cambiar el idioma en cualquier momento.",
-    "contact": "Si encuentras una barrera de accesibilidad, escríbenos a [CORREO DE CONTACTO].",
+    "contact": "Si encuentras una barrera de accesibilidad, escríbenos a cardosorodriguezmaicolstiven@gmail.com.",
     "languageTitle": "Idioma / Language",
     "languageHint": "La app usa el idioma de tu celular. Aquí puedes cambiarlo; la elección se recuerda."
   },
@@ -2863,5 +2869,24 @@
     "doneBody": "Tu cuenta está activa. Ahora inicia sesión con tu usuario y contraseña.",
     "goLogin": "Ir a iniciar sesión",
     "noEmail": "No sabemos a qué correo enviar el código. Inicia sesión para recibir uno nuevo."
+  },
+  "noEmail": {
+    "title": "¿Ya no tienes acceso a tu correo?",
+    "subtitle": "Si escribiste mal tu correo al registrarte o ya no lo usas, el enlace para recuperar la contraseña no te llega. Escríbenos tus datos: el banco verifica que eres tú, corrige tu correo y te contacta por tu celular.",
+    "country": "País de residencia",
+    "docType": "Tipo de documento",
+    "docNumber": "Número de documento",
+    "fullName": "Nombre completo",
+    "fullNameHint": "Tal como lo registraste.",
+    "phone": "Celular",
+    "phoneHint": "El que registraste: por ahí te contactamos.",
+    "newEmail": "Tu correo correcto",
+    "newEmailHint": "El correo que sí usas, para que el banco lo deje en tu cuenta.",
+    "message": "¿Qué pasó?",
+    "messageHint": "Por ejemplo: \"Escribí mal mi correo y olvidé la contraseña\". No escribas contraseñas.",
+    "submit": "Enviar solicitud",
+    "sentTitle": "Recibimos tu solicitud",
+    "sent": "Tu radicado es %{radicado}. Guárdalo por si nos contactas.",
+    "next": "El banco verificará tus datos y te contactará por el celular que escribiste. Cuando corrijamos tu correo, podrás recuperar tu contraseña desde \"¿Olvidaste tu contraseña?\"."
   }
 }

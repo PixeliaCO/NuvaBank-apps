@@ -83,6 +83,9 @@ function RootStack() {
         {/* Sin gesto de "deslizar para volver": el registro maneja su propio "Atrás" */}
         <Stack.Screen name="registro" options={{ gestureEnabled: false }} />
         <Stack.Screen name="recuperar" />
+        {/* "¿Ya no tienes acceso a tu correo?" (74): solicitud al banco sin sesión.
+            Nombre largo a propósito: no debe quedar antes que "ingresar" (ver arriba). */}
+        <Stack.Screen name="sin-acceso-correo" />
         {/* Código de 6 dígitos para verificar el correo (después del registro) */}
         <Stack.Screen name="verificar-correo" options={{ gestureEnabled: false }} />
       </Stack.Protected>

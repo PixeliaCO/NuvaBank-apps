@@ -423,7 +423,12 @@
     "La contraseña nueva debe ser distinta de la actual.": "errors.passwordSameAsCurrent",
     "Inicia sesión para cambiar tu contraseña.": "errors.signInToChangePassword",
     "El motivo puede tener máximo 300 caracteres.": "errors.deletionReasonLong",
-    "No tienes una solicitud de eliminación pendiente.": "errors.deletionNoPending"
+    "No tienes una solicitud de eliminación pendiente.": "errors.deletionNoPending",
+    "Revisa el tipo y el número de documento.": "errors.accessDocInvalid",
+    "Revisa el número de celular.": "errors.accessPhoneInvalid",
+    "Cuéntanos qué pasó (de 10 a 1000 caracteres).": "errors.accessMessageLength",
+    "Hay muchas solicitudes en este momento. Inténtalo de nuevo más tarde.": "errors.accessBusy",
+    "Ya recibimos tu solicitud. El banco te contactará; no hace falta enviarla otra vez.": "errors.accessAlreadySent"
   },
   "patterns": [
     {

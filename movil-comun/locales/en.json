@@ -67,7 +67,8 @@
     "usernameSubmit": "Send my username",
     "usernameSent": "If the email is registered, we will send you your username.",
     "switchToUsername": "Forgot your username?",
-    "switchToPassword": "Forgot your password?"
+    "switchToPassword": "Forgot your password?",
+    "noAccess": "No longer have access to your email?"
   },
   "newPassword": {
     "title": "Create a new password",
@@ -931,7 +932,7 @@
             "h": "Data controller"
           },
           {
-            "p": "Controller: [NOMBRE DEL RESPONSABLE]. Contact email: [CORREO DE CONTACTO]."
+            "p": "Controller: Maicol Stiven Cardoso. Contact email: cardosorodriguezmaicolstiven@gmail.com."
           },
           {
             "h": "Data we keep and what we use it for"
@@ -1054,7 +1055,7 @@
             "h": "Your rights"
           },
           {
-            "p": "As the data subject you can **access, update, correct and delete** your data, and **revoke** the authorization you gave. You can also **request proof of the authorization** you granted, except when the law exempts that duty (Law 1581 of 2012, art. 8 b). To exercise these rights, write to [CORREO DE CONTACTO]."
+            "p": "As the data subject you can **access, update, correct and delete** your data, and **revoke** the authorization you gave. You can also **request proof of the authorization** you granted, except when the law exempts that duty (Law 1581 of 2012, art. 8 b). To exercise these rights, write to cardosorodriguezmaicolstiven@gmail.com."
           },
           {
             "h": "How we answer your requests"
@@ -1616,7 +1617,12 @@
     "serverRejectedDetail": "The bank rejected the operation and no money was moved (details in Spanish): %{detail}",
     "deletionReasonLong": "The reason can have at most 300 characters.",
     "deletionNoPending": "You have no pending deletion request.",
-    "codeInvalid": "The code is invalid or has expired. Check the latest email or request a new one."
+    "codeInvalid": "The code is invalid or has expired. Check the latest email or request a new one.",
+    "accessDocInvalid": "Check the ID type and number.",
+    "accessPhoneInvalid": "Check the phone number.",
+    "accessMessageLength": "Tell us what happened (10 to 1000 characters).",
+    "accessBusy": "There are many requests right now. Please try again later.",
+    "accessAlreadySent": "We already received your request. The bank will contact you; there's no need to send it again."
   },
   "entry": {
     "brand": "GLOBITIFIB",
@@ -1652,7 +1658,7 @@
     "readers": "Labels and roles for screen readers (TalkBack on Android and VoiceOver on iPhone), with notices and errors announced aloud.",
     "contrast": "Colors with good contrast between text and background, and text that follows the font size you choose on your phone.",
     "language": "The app is available in Spanish and English; you can change the language at any time.",
-    "contact": "If you find an accessibility barrier, write to us at [CORREO DE CONTACTO].",
+    "contact": "If you find an accessibility barrier, write to us at cardosorodriguezmaicolstiven@gmail.com.",
     "languageTitle": "Language / Idioma",
     "languageHint": "La app usa el idioma de tu celular. Aquí puedes cambiarlo; la elección se recuerda."
   },
@@ -2863,5 +2869,24 @@
     "doneBody": "Your account is active. Now sign in with your username and password.",
     "goLogin": "Go to sign in",
     "noEmail": "We don't know which email to send the code to. Sign in to get a new one."
+  },
+  "noEmail": {
+    "title": "No longer have access to your email?",
+    "subtitle": "If you mistyped your email when you signed up or no longer use it, the password reset link won't reach you. Send us your details: the bank will verify it's you, fix your email and contact you by phone.",
+    "country": "Country of residence",
+    "docType": "ID type",
+    "docNumber": "ID number",
+    "fullName": "Full name",
+    "fullNameHint": "As you registered it.",
+    "phone": "Mobile phone",
+    "phoneHint": "The one you registered: we'll contact you there.",
+    "newEmail": "Your correct email",
+    "newEmailHint": "The email you actually use, so the bank can set it on your account.",
+    "message": "What happened?",
+    "messageHint": "For example: \"I mistyped my email and forgot my password.\" Do not write passwords.",
+    "submit": "Send request",
+    "sentTitle": "We received your request",
+    "sent": "Your reference number is %{radicado}. Keep it in case you contact us.",
+    "next": "The bank will verify your details and contact you at the phone number you entered. Once we fix your email, you can reset your password from \"Forgot your password?\"."
   }
 }

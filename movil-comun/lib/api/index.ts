@@ -2092,6 +2092,28 @@ export async function remindUsername(email: string): Promise<void> {
   await callRpc('recordar_usuario', { p_email: email.trim().toLowerCase() });
 }
 
+/** Datos de "¿Ya no tienes acceso a tu correo?" (migración 74). */
+export type AccessHelpInput = {
+  country: string; docType: string; docNumber: string; fullName: string;
+  phone: string; newEmail: string; message: string;
+};
+
+/**
+ * "¿Ya no tienes acceso a tu correo?" (sin sesión, migración 74): radica una
+ * solicitud para que el banco verifique la identidad y corrija el correo.
+ * El servidor responde SIEMPRE igual (solo el radicado SA-…), exista o no un
+ * cliente con ese documento.
+ */
+export async function requestAccessHelp(input: AccessHelpInput): Promise<string> {
+  const r = await callRpc('solicitar_acceso_sin_correo', {
+    p_country: input.country, p_doc_type: input.docType, p_doc_number: input.docNumber.trim(),
+    p_full_name: input.fullName.trim(), p_phone: input.phone.trim(),
+    p_new_email: input.newEmail.trim().toLowerCase() || null, p_message: input.message.trim(),
+  }) as { radicado?: unknown } | null;
+  if (!r || typeof r.radicado !== 'string') throw new AppError('errors.network', 'NETWORK');
+  return r.radicado;
+}
+
 /** Datos editables del cliente con sesión (RLS: solo su perfil). */
 export async function getMyDetails(): Promise<Record<string, string>> {
   const session = await getSession();

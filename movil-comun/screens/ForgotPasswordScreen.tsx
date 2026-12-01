@@ -103,6 +103,13 @@ export default function ForgotPasswordScreen() {
               disabled={busy}
               onPress={() => { setMode(isUser ? 'password' : 'username'); setError(''); setFormError(null); }}
             />
+            {/* 74: si escribió mal su correo o ya no lo tiene, el enlace no le llega */}
+            <Button
+              label={t('forgot.noAccess')}
+              variant="link"
+              disabled={busy}
+              onPress={() => router.push('/sin-acceso-correo')}
+            />
           </View>
         </>
       )}
