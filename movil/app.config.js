@@ -60,7 +60,9 @@ module.exports = () => {
       softwareKeyboardLayoutMode: 'resize',
       predictiveBackGestureEnabled: false,
       allowBackup: false,
-      blockedPermissions: ['android.permission.RECORD_AUDIO'],
+      // SYSTEM_ALERT_WINDOW ("mostrar sobre otras apps") solo sirve en desarrollo;
+      // en la versión de Play Store Google podría pedir justificarlo (1 dic 2026).
+      blockedPermissions: ['android.permission.RECORD_AUDIO', 'android.permission.SYSTEM_ALERT_WINDOW'],
       permissions: ['android.permission.CAMERA'],
     } } : {}),
     ...(target !== "android" ? { ios: {

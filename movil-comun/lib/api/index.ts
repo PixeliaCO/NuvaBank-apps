@@ -211,8 +211,20 @@ export async function signUp(input: SignUpInput): Promise<{ needsConfirmation: b
   if (user && Array.isArray(user.identities) && user.identities.length === 0) {
     throw new AppError('errors.emailExistsNeutral', 'VALIDATION');
   }
-  if (result.data?.session) await clearRecoveryPending();
-  return { needsConfirmation: !result.data?.session };
+  if (result.data?.session) {
+    await clearRecoveryPending();
+    return { needsConfirmation: false };
+  }
+  // Sin sesión: Supabase Auth cree que falta confirmar el correo. Desde la
+  // migración 73 la base lo confirma al registrarse (1 dic 2026, sin código por
+  // correo), así que se intenta entrar de una vez. Si el servidor aún no tiene la
+  // 73 (o se vuelve a exigir la verificación), sigue la pantalla del código.
+  try {
+    await signInWithEmail(normEmail(input.email), input.password);
+    return { needsConfirmation: false };
+  } catch {
+    return { needsConfirmation: true };
+  }
 }
 
 /**
